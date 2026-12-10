@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Parekoy/playlist in shared storage: Android 7-10 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- Android 11 and newer: "All files access", so .json files copied in from a PC can be read -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <application
+        android:name=".ParekoyApp"
+        android:supportsRtl="true"
+        android:allowBackup="false"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:extractNativeLibs="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ServerEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".LogActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".EqualizerActivity"
+            android:exported="false"
+            android:label="@string/setup_equalizer"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".ListenActivity"
+            android:exported="false"
+            android:label="Premium Feature"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".MergeActivity"
+            android:exported="false"
+            android:label="Merge Server (Bridge)"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".ServerViewActivity"
+            android:exported="false"
+            android:label="Full Server View"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".ListenActivity" />
+
+        <service
+            android:name=".BotService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
+        <activity android:name=".ProxyActivity" android:exported="false" />
+        <activity android:name=".GeminiKeyActivity" android:exported="false" />
+        <activity android:name=".AhangifyActivity" android:exported="false" />
+        <activity android:name=".AudioVaultActivity" android:exported="false" />
+        <activity android:name=".BackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <receiver android:name=".AppUpdater$InstallResult" android:exported="false" />
+    </application>
+</manifest>

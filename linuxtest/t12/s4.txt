@@ -1,0 +1,18 @@
+2 CH p http://127.0.0.1:8126/s12a.mp3
+4 CH q http://127.0.0.1:8126/s12b.mp3
+5 CH q http://127.0.0.1:8126/s12c.mp3
+6 CH m 3
+8 CH n
+14 CH m 2
+15 CH sh
+16 CH pn http://127.0.0.1:8126/s12e.mp3
+17 CH pn http://127.0.0.1:8126/s12d.mp3
+19 CH n
+25 CH n
+31 CH sh
+32 CH un on
+33 CH ss
+34 CH pn sb19 gento
+46 CH n
+60 CH np
+62 CH un off

@@ -1,0 +1,17 @@
+# 0.25 x then s (Python: the next song loads but stays paused and silent until x)
+2 CH p http://127.0.0.1:8125/song1.mp3
+8 CH q http://127.0.0.1:8125/song2.mp3
+10 CH q http://127.0.0.1:8125/song3.mp3
+14 CH x
+16 CH s
+24 CH np
+26 CH q
+30 CH x
+40 CH np
+42 CH x
+44 CH s
+45 CH x
+55 CH np
+57 CH s
+65 CH np
+67 CH ss

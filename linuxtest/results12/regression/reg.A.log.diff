@@ -1,0 +1,23 @@
+9a10
+> REPLY PM from X: Okay, Tester, your requested song "Kathang Isip" is on number 2. Please wait.
+12,13c13
+< REPLY CH from X: Queue (1 song): |  1. Walang Iba - Ezra Band (Music Video)▶ [by Tester] | Use 'qd <number>' to remove.
+< REPLY PM from X: Okay, Tester, your requested song "Kathang Isip" is on number 2. Please wait.
+---
+> REPLY CH from X: Queue (2 songs): |  1. Walang Iba - Ezra Band (Music Video)▶ [by Tester] |  2. Kathang Isip [by Tester] | Use 'qd <number>' to remove.
+47a48
+> REPLY PM from X: Okay, Tester, your requested song "Kathang Isip" is on number 1. Please wait.
+50d50
+< REPLY PM from X: Okay, Tester, your requested song "Kathang Isip" is on number 1. Please wait.
+60c60
+< REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  8. Tones (3 tracks) |  | Use 'pl <number>' to play.
+---
+> REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  | Use 'pl <number>' to play.
+63c63
+< REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  8. Tones (3 tracks) |  | Reply with the number of the playlist to send.
+---
+> REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  | Reply with the number of the playlist to send.
+69c69
+< REPLY CH from X: ❌ Could not play Ezra Band - Walang Iba(Lyrics): Bilibili.tv won't play this video from this phone's location
+---
+> REPLY CH from X: ❌ Could not play Ezra Band - Walang Iba(Lyrics): full: no playable format

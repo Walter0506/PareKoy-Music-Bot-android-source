@@ -1,0 +1,13 @@
+# 0.16 pause, part 2: rs while paused, nothing playing after s, a radio stream paused for a minute
+2 PM p Ed Sheeran Perfect
+20 PM x
+22 PM rs
+24 PM 1
+55 PM x
+70 PM s
+72 PM x
+74 PM p
+77 PM u https://ice1.somafm.com/groovesalad-128-mp3
+95 PM x
+155 PM x
+175 PM s

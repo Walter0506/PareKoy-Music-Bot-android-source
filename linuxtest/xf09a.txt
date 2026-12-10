@@ -1,0 +1,7 @@
+1 CH q http://127.0.0.1:8099/a.mp3
+4 CH q http://127.0.0.1:8099/b.mp3
+7 CH q http://127.0.0.1:8099/c.mp3
+9 CH q
+10 CH xf
+11 CH pq
+50 CH q

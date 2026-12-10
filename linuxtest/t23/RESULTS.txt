@@ -1,0 +1,38 @@
+Parekoy Android 0.23 - Linux test results (nothing has run on a real phone)
+
+Screen tests (Robolectric): 46 of 46 passed, 0 skipped.
+Signing: same certificate as 0.22 (SHA-256 436bbb34...15ef). versionCode 23, versionName 0.23.
+
+Empty channel pause (run23ap.sh, t23/ap): bot in /AP23/ with only u1.
+  u1 leaves at 35 s -> auto-pause about 1 s later; back at 60 s -> resumed from the same spot about 3 s later.
+  x while u1 there, then u1 leaves and comes back: no auto-pause / auto-resume (the user's pause is left alone).
+  x again (resume), u1 leaves at 110 s -> auto-pause; n -> new song starts, paused again 2.3 s later;
+  u1 back at 140 s -> resumed. Radio: u1 leaves at 165 s -> paused; back at 215 s -> resumed.
+
+Clock without ducking (run23clock.sh, 440 Hz tone as the song, recorded by u1):
+  0.22 build: tone -22 dBFS, drops to -38 dBFS (16.5 dB) for both announcements.
+  0.23 build: tone stays at -22 dBFS through both announcements (one 0.1 s block at -25, the voice
+  overlapping the tone). Mix23Check unit check: music unchanged under the voice, loud sums soft-limited, no wrap.
+
+YouTube Live (user's error: "Error opening input files: Invalid data found when processing input"):
+  Cause reproduced with the APK's own arm64 ffmpeg 7.1.1 run under qemu with an Android (bionic) runtime:
+  YouTube live HLS segments are AAC in files named seg.ts; ffmpeg 7.1.1's hls demuxer refuses that
+  (extension_picky) -> exit 183, 0 bytes. With -f hls -extension_picky 0: exit 0, 5 s of audio.
+  Desktop ffmpeg 7.1.4 and 8.0 accept it without the option.
+  Bot runs with the phone's ffmpeg (-Dffmpeg=/tmp/aff.sh), live23p and live23q:
+    search "lofi girl live", search "dzmm teleradyo live", watch link rBcrkifqD6k (DZMM),
+    watch link 4t4AQ15yj1M (Lofi Girl), /live link @LofiGirl: all played, t = Live, j refused.
+    Somafm radio after it still played. 180 s recording: sound in 97% of 0.1 s blocks, one 2.7 s
+    gap while switching streams. No "Invalid data" in either log.
+  Kapamilya Online: its live stream and @ABSCBNEntertainment/live are geo-blocked on this machine
+    ("This video is available in ..."), so it could not be tested here; the search played a Daily Mass video.
+  Python 3.3: same failure with ffmpeg 7.1.1 (yt-dlp hands the live playlist to ffmpeg: "ffmpeg exited
+    with code 183"); plays with desktop ffmpeg 8.0. Not changed.
+
+0.15-0.22 checks again (batch23all.sh):
+  Command test vs 0.22: differences only in YouTube titles, radio song names, the version line, and
+    the known timing-sensitive q09d song-end race.
+  Crossfade: 96 s, gaps before the end 0, with and without EQ.
+  0.16-0.18 (move, pause, ytm, 18a/b/c) and jail: every reply identical to 0.22 (times ignored).
+  Autoplay: 28/28/27 picks, 28/27/27 artists, no artist back within 6, no song twice (bot3's last pick
+    was cut off when the test ended; its listener left, so it auto-paused).

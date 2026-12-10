@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE teamtalk>
+<teamtalk version="5.0">
+ <host>
+  <name>TeamTalk Made</name>
+  <address>127.0.0.1</address>
+  <tcpport>10333</tcpport>
+  <udpport>10334</udpport>
+  <encrypted>false</encrypted>
+  <auth>
+   <username>tester2</username>
+   <password>pw&amp;&lt;x&gt;</password>
+   <nickname>Elle TT</nickname>
+   <statusmsg>listening</statusmsg>
+  </auth>
+  <join>
+   <channel>/Music/</channel>
+   <password>chpw</password>
+   <join-last-channel>false</join-last-channel>
+  </join>
+  <clientsetup>
+   <nickname>Elle TT</nickname>
+   <gender>2</gender>
+  </clientsetup>
+ </host>
+ <host>
+  <name>TT Made Test Server</name>
+  <address>127.0.0.1</address>
+  <tcpport>10333</tcpport>
+  <udpport>10333</udpport>
+  <encrypted>false</encrypted>
+  <auth>
+   <username>bot</username>
+   <password>botpass</password>
+   <nickname>TT Made Bot</nickname>
+   <statusmsg>listening</statusmsg>
+  </auth>
+  <join>
+   <channel>/</channel>
+   <password></password>
+   <join-last-channel>false</join-last-channel>
+  </join>
+  <clientsetup>
+   <nickname>TT Made Bot</nickname>
+   <gender>2</gender>
+  </clientsetup>
+ </host>
+</teamtalk>

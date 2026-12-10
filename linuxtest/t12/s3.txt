@@ -1,0 +1,11 @@
+2 CH p http://127.0.0.1:8126/s12a.mp3
+6 CH rf love radio
+24 CH n
+27 CH nn
+42 CH bb
+57 CH b
+67 CH n
+82 CH q http://127.0.0.1:8126/s12b.mp3
+84 CH n
+92 CH bb
+95 CH nn

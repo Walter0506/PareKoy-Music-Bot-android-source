@@ -1,0 +1,65 @@
+# 0.25 s test: the same commands, at the same times, for the Python bot and the Android bot.
+# A: a saved YouTube playlist (pl 1), s pressed several times (twice in a row once)
+2 CH pl 1
+25 CH q
+27 CH np
+29 CH s
+45 CH np
+47 CH q
+49 CH s
+65 CH np
+67 CH q
+69 CH s
+70 CH s
+90 CH np
+92 CH q
+94 CH ss
+# B: a normal queue (mode 2), s on a paused song, s on the last song, s with nothing playing
+97 CH p http://127.0.0.1:8125/song1.mp3
+105 CH q http://127.0.0.1:8125/song2.mp3
+108 CH q http://127.0.0.1:8125/song3.mp3
+112 CH q
+114 CH s
+124 CH np
+126 CH q
+128 CH x
+130 CH s
+140 CH np
+142 CH q
+144 CH s
+150 CH np
+152 CH q
+154 CH s
+# C: one song, repeat one (m 3) then mode 2
+157 CH p http://127.0.0.1:8125/song4.mp3
+165 CH m 3
+167 CH s
+177 CH np
+179 CH m 2
+181 CH s
+189 CH np
+# D: autoplay on, a YouTube song, s
+191 CH un on
+193 CH p keane somewhere only we know
+215 CH np
+217 CH s
+235 CH np
+237 CH q
+239 CH un off
+# E: radio alone, then radio with a song queued behind it
+241 CH rf groove salad
+262 CH np
+264 CH s
+274 CH np
+276 CH rf groove salad
+295 CH q http://127.0.0.1:8125/song5.mp3
+299 CH s
+309 CH np
+311 CH q
+313 CH ss
+# F: YouTube Live, s
+316 CH p lofi girl live
+346 CH np
+348 CH s
+366 CH np
+368 CH ss

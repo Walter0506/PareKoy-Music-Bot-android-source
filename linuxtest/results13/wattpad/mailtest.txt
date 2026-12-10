@@ -1,0 +1,12 @@
+OK   local STARTTLS 587
+OK   local SSL 4650
+FAIL local wrong password: (535, '5.7.8 Authentication credentials invalid')
+FAIL local certificate not for 127.0.0.1: (certificate_unknown) No subject alternative names matching IP address 127.0.0.1 found
+FAIL no smtp_host: SMTP host not configured. Please set smtp_host in global_settings.json.
+FAIL real Gmail 465, made-up login: (535, '5.7.8 Username and Password not accepted. For more information, go to
+5.7.8  https://support.google.com/mail/?p=BadCredentials 006d021491bc7-714f287d04fsm10204771eaf.0 - gsmtp')
+FAIL real Gmail 587, made-up login: (535, '5.7.8 Username and Password not accepted. For more information, go to
+5.7.8  https://support.google.com/mail/?p=BadCredentials 46e09a7af769-85d354d2059sm11922759a34.18 - gsmtp')
+FAIL real Telegram, made-up token: Telegram HTTP 401: Unauthorized
+FAIL local Telegram, token GOODTOKEN: Telegram HTTP 404: {"ok":false,"error_code":404,"description":"Not Found"}
+OK   local Telegram, token GOODTOKEN

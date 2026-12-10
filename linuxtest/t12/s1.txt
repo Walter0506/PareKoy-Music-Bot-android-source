@@ -1,0 +1,21 @@
+2 CH b
+3 CH n
+4 CH pn http://127.0.0.1:8126/s12a.mp3
+12 CH q http://127.0.0.1:8126/s12b.mp3
+14 CH q http://127.0.0.1:8126/s12c.mp3
+16 CH pn http://127.0.0.1:8126/s12d.mp3
+19 CH q
+21 CH b
+23 CH n
+31 CH n
+39 CH b
+47 CH n
+55 CH n
+63 CH b
+71 CH b
+79 CH n
+87 CH n
+95 CH n
+103 CH b
+111 CH s
+116 CH q

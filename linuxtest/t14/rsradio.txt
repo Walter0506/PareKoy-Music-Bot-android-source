@@ -1,0 +1,7 @@
+3 CH u https://ice1.somafm.com/groovesalad-128-mp3
+25 CH rs
+27 CH 1
+29 CH radio test
+55 CH np
+57 CH st
+75 CH s

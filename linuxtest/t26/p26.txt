@@ -1,0 +1,27 @@
+# 0.26 paused skip: the same commands, at the same times, for the Python bot and the Android bot.
+# A: saved playlist (mode 2), x then s -> next song loads paused; x resumes it
+2 CH pl 1
+20 CH np
+22 CH x
+25 CH s
+37 CH np
+39 CH q
+41 CH x
+49 CH np
+# B: s without x still plays the next song at once
+51 CH s
+63 CH np
+# C: m 3, x then s: the same song starts again, paused
+65 CH m 3
+67 CH x
+70 CH s
+82 CH np
+84 CH x
+92 CH m 2
+94 CH ss
+# D: last song paused, s: queue empty, stays stopped; then p plays (not held)
+97 CH p http://127.0.0.1:8125/song1.mp3
+105 CH x
+107 CH s
+113 CH p http://127.0.0.1:8125/song2.mp3
+123 CH np

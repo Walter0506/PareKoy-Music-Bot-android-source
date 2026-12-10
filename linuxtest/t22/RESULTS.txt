@@ -1,0 +1,32 @@
+Parekoy Android 0.22 - Linux results (no phone)
+
+Screen tests (Robolectric, app/src/test): 46 of 46 passed, 0 skipped (passwords given through env).
+  New MergeMenuTest (6): More options = Import/Export, Setup Equalizer, Merge Server (Bridge);
+  Notice -> Password Required -> wrong = Access Denied / Incorrect password.; Premium Feature password
+  refused here; right password unlocks, stays unlocked, needs two running servers, then opens
+  MergeActivity; 30-tap unlock also skips the password; Merge screen title/intro/Note/order/TalkBack names.
+
+Bridge (run22premium.sh, t22/premium): 37 of 37 checks passed.
+  Same server as A and B refused, Listen Mode refused, same pair twice refused, B->A refused,
+  new bridge at volume 20, volume 40 both sides, mute both sides (shows 1), unmute back to 40,
+  stop from B's side, stop with no bridge = "There's no active bridge here."
+  Audio (listener seconds, offset 8 s from the test clock):
+    server1 hears u2 (server2): vol 20 -27.1 dBFS; vol 40 -9.0 dBFS (+18.1 dB, cubic 8x = 18.06);
+      muted -112 (silent); unmuted -9.2; after Stop Bridge nothing received.
+    server2 hears tester (server1): -27.1 dBFS at vol 20; muted -112.
+    No echo: neither side received its own tone back.
+  Mic Talk-Through, Listen Mode, file upload, server browser checks: as 0.21.
+
+Re-checks (batch22all.sh):
+  Command test vs 0.21: same replies except changed YouTube titles/occasional different failing song;
+    q09d song-end race went back to the 0.20 order (same timing-sensitive test as 0.21).
+    Help text: version line only.
+  Crossfade: 96 s no gaps, with and without EQ.
+  Filter: identical to 0.21.
+  Jail: same as 0.19 apart from one second of rounding.
+  0.16-0.18 (move, pause, ytm, 18a/b/c): same replies ignoring times. Pause first hit a YouTube 403 on
+    one song; re-run identical.
+  Autoplay: 3 bots, 28/28/28 picks, 28/25/28 artists, no artist back within 6, no song twice.
+  YouTube Live: Kapamilya Online was not live at test time (search fell back to the normal video,
+    the /live link failed). Re-tested on Lofi Girl: search and /live link both played live, t = Live,
+    j refused, ~32 s and ~31 s with no silent second.

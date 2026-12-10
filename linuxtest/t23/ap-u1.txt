@@ -1,0 +1,10 @@
+# 0.23: u1 is the only person in the bot's channel; leaving it empties the channel
+3 JOIN /AP23/
+35 JOIN /
+60 JOIN /AP23/
+80 JOIN /
+90 JOIN /AP23/
+110 JOIN /
+140 JOIN /AP23/
+165 JOIN /
+215 JOIN /AP23/

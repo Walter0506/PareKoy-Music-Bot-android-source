@@ -1,0 +1,31 @@
+start Thu Nov  5 03:41:22 AM UTC 2026
+done q09b
+done qd09
+done q09c
+done q09d
+done nr09
+done reg
+done st
+done rs
+done u8a
+done u8b
+done xf1
+done xf1eq
+ALLDONE
+== filter 04:10:21
+== live 04:11:38
+== run19jail 04:13:10
+== run16move 04:15:35
+== run16pause 04:17:25
+== run17ytm 04:22:31
+== run18a 04:25:17
+== run18b 04:28:13
+== run18c 04:30:13
+== run19ap 04:31:23
+BATCH25ALL DONE Thu Nov  5 04:37:10 AM UTC 2026
+== empty channel 04:37:10
+== clock 04:41:21
+ALL25 DONE Thu Nov  5 04:42:36 AM UTC 2026
+./batch25all.sh: line 21: ==: command not found
+./run24qq.sh: line 17: bc: command not found
+QQ DONE Thu Nov  5 04:43:37 AM UTC 2026

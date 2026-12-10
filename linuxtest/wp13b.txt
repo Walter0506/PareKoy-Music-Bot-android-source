@@ -1,0 +1,13 @@
+# 0.13 wp: email and Telegram with a global_settings.json (local test mail and Telegram servers)
+2 PM wp
+3 PM https://www.wattpad.com/story/241909052
+4 PM 2
+5 PM 1
+6 PM 1
+7 PM reader@example.com
+30 PM wp
+31 PM https://www.wattpad.com/story/241909052
+32 PM 1
+33 PM 2
+34 PM 123456789
+55 PM st

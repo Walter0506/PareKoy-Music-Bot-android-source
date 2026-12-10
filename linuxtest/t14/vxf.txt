@@ -1,0 +1,9 @@
+3 CH p http://127.0.0.1:8907/tone2.mp3
+4 CH q http://127.0.0.1:8907/tone3.mp3
+5 CH xf 4
+9 CH v 30
+12 CH v 90
+19 CH v 40
+21 CH v 100
+30 CH v 50
+36 CH v

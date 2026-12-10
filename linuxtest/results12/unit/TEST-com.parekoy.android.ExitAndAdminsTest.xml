@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.parekoy.android.ExitAndAdminsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-03T12:37:37.359Z" hostname="019f5a47-8b47-7000-af44-6c1f53acb00f" time="1.562">
+  <properties/>
+  <testcase name="crossfadeFromXfIsKeptAndOldServersStartAtTen" classname="com.parekoy.android.ExitAndAdminsTest" time="0.399"/>
+  <testcase name="volumeFromVIsKeptByTheEditForm" classname="com.parekoy.android.ExitAndAdminsTest" time="0.269"/>
+  <testcase name="minimizeSendsTheAppToTheBackground" classname="com.parekoy.android.ExitAndAdminsTest" time="0.178"/>
+  <testcase name="botAdminsBoxIsSavedAndKeepsTheStatus" classname="com.parekoy.android.ExitAndAdminsTest" time="0.193"/>
+  <testcase name="backAsksTheExitQuestion" classname="com.parekoy.android.ExitAndAdminsTest" time="0.109"/>
+  <testcase name="exitQuestionPassesAccessibilityChecks" classname="com.parekoy.android.ExitAndAdminsTest" time="0.109"/>
+  <testcase name="noClosesTheQuestion" classname="com.parekoy.android.ExitAndAdminsTest" time="0.132"/>
+  <testcase name="yesStopsEverythingAndCloses" classname="com.parekoy.android.ExitAndAdminsTest" time="0.172"/>
+  <system-out><![CDATA[crossfade after Save: 4.5
+Volume box: label=Volume (0 to 250) text=40
+round 0: opened at 40, saved 25
+Volume box: label=Volume (0 to 250) text=25
+round 1: opened at 25, saved 70
+Bot admins box: label=Bot admins (usernames or nicknames, separated by commas) hint=Only they can use st, lock, unlock and rs
+Exit question: Are you sure you want to exit Parekoy Music Bot? buttons [Yes, No, Minimize]
+ATF exit question: 0 problems
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+{
+ "query": "Sana by Up Dharma Down",
+ "artist": "Up Dharma Down",
+ "title": "Sana",
+ "found": [
+  [
+   "Lyrics.ovh",
+   "Nilibot na ang buong mundo\nDi pa rin ako nakukuntento\nMakakahanap ng ipapalit\nNang walang babala\nLumipas ay nagbabalik pala\n\nNalilito na ako\nHindi na dapat gan'to\nNakaraan ay natapos at napagdaanan na\nBakit na sisindak pa\nSa t'wing naaalala\nMatatauhan na wala ka na pala\n\nAko sila'y nandito na\nIkaw na lang ang kulang\nAnong lunod o lalim ba't 'di na lang lumutang\nAnong pait ang matamis at aking susubukan\nAnong silbi ng narito\n'Di mo na kailangan\n\nHindi nga nagtagal ang pagpapanggap na 'to\nKaliwa at kanan harap at likod ano mang anggulo\nTitigan ay bumibigay ako\n\nDamdamin ay kay bigat\nNaisip na ang lahat\nWala na ba talaga akong magagawa pa\n\nAko sila'y nandito na\nIkaw na lang ang kulang\nAnong lunod o lalim ba't 'di na lang lumutang\nAnong tamis ang mapait at aking iiwasan\nWalang silbi ang narito\n'Di mo na kailangan\n\nWala na bang makakapantay at di na ba dapat pang\nmaghintay\nAko lang ba ang nagkasala?\nKumakapit sa natitirang sana.\n\nKung babalik ka pa hanggang kailan kaya?\nAko dito mag aabang na magdutong na ang patlang\nAng kulang ay mapupunan wala nang makahahadlang\nWala na yatang hihigit sa pangungulila ko\nIba na bang nagbibigay ng mga kailangan mo?\n\nOh sana\nKay higpit ng kapit sa unan katabi ko\nOh sana\nInaasam muling makatabi at mahalik sana"
+  ]
+ ],
+ "logs": [
+  "Genius fetch error: HTTP Error 403: Forbidden",
+  "Musixmatch fetch error: HTTP Error 403: Forbidden"
+ ]
+}

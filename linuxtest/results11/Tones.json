@@ -1,0 +1,5 @@
+{"name": "Tones", "items": [
+ {"title": "Tone A", "url": "http://127.0.0.1:8099/a.mp3", "source": "YouTube", "added_by": "tester", "timestamp": 1},
+ {"title": "Tone B", "url": "http://127.0.0.1:8099/b.mp3", "source": "YouTube", "added_by": "tester", "timestamp": 2},
+ {"title": "Tone C", "url": "http://127.0.0.1:8099/c.mp3", "source": "YouTube", "added_by": "tester", "timestamp": 3}
+]}

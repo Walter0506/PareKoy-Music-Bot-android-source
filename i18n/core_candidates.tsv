@@ -1,0 +1,1913 @@
+"https://ahangify.com"	Ahangify.java:63
+"Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"	Ahangify.java:64
+"{0}/songs/{1}"	Ahangify.java:80
+"enter the Ahangify username (or email) and password"	Ahangify.java:109
+"GET"	Ahangify.java:113,Ahangify.java:124,Ahangify.java:151,Ahangify.java:158
+"Ahangify's sign-in page has changed (no form found)"	Ahangify.java:115
+"_token={0}&url={1}&username={2}&password={3}&remember=1"	Ahangify.java:116
+"POST"	Ahangify.java:118,Ahangify.java:372,Ahangify.java:373,Ahangify.java:400
+"Ahangify refused the sign-in (page expired); try again"	Ahangify.java:120
+"too many sign-in tries; wait a minute and try again"	Ahangify.java:121
+">\\s*([^<>]*(?:credentials|Too many login attempts|incorrect|not match)[^<>]*)<"	Ahangify.java:125
+"Ahangify says: {0}"	Ahangify.java:126
+"Ahangify didn't accept that username and password"	Ahangify.java:126
+"signed in, but Ahangify still says the account isn't signed in"	Ahangify.java:129
+"those cookies aren't signed in to Ahangify (sign in on ahangify.com in the browser, then export cookies.txt again)"	Ahangify.java:141
+"Ahangify answered {0}"	Ahangify.java:160
+"username"	Ahangify.java:167,Aparat.java:220,Wattpad.java:134
+"name"	Ahangify.java:167,Aparat.java:198,Aparat.java:265,Radio.java:125
+"email"	Ahangify.java:167,ParekoyBot.java:2354
+"your account"	Ahangify.java:171
+"Ahangify search"	Ahangify.java:178
+"this copy is the same file as one already tried"	Ahangify.java:220
+"not an Ahangify song link"	Ahangify.java:224
+"Ahangify"	Ahangify.java:231,Ahangify.java:364,Ahangify.java:376,Ahangify.java:404
+"Ahangify song"	Ahangify.java:253
+"Ahangify needs an account for full songs. Add one on the phone in More options, Ahangify account."	Ahangify.java:259
+"url"	Ahangify.java:271,Aparat.java:253,Filo.java:80,ParekoyBot.java:2552
+"file_status"	Ahangify.java:271
+"market"	Ahangify.java:271
+"searchable"	Ahangify.java:271
+"details of {0}: the player's url differs from the public one ({1} vs {2}); using the player's"	Ahangify.java:274
+"Ahangify has no file for this copy of the song (Ahangify marks it as unavailable)"	Ahangify.java:320,Ahangify.java:349
+"{0}/app-api/tracks/{1}/file{2}"	Ahangify.java:327
+"?url={0}"	Ahangify.java:327
+"Ahangify answered, but gave no file link for this song"	Ahangify.java:332
+"Ahangify still says the account isn't signed in. Sign in again on the phone in More options, Ahangify account."	Ahangify.java:337
+"(none)"	Ahangify.java:347,Jail.java:605
+"Ahangify only plays this song for listeners in Iran (403)"	Ahangify.java:361
+"Ahangify refused the file for this copy of the song (403)"	Ahangify.java:362
+"Ahangify couldn't find the file for this copy of the song (404)"	Ahangify.java:363
+"Ahangify didn't give the file for this song"	Ahangify.java:366
+"Ahangify has no file for this copy of the song (it answered {0} when asked to prepare it)"	Ahangify.java:374
+"Ahangify says too many songs were asked for at once; wait a minute and try again (429)"	Ahangify.java:375
+"Ahangify tried to prepare this song, but has no file for it"	Ahangify.java:392
+"Ahangify took too long to prepare this song; try again in a minute"	Ahangify.java:394,Ahangify.java:420
+"Ahangify can't prepare this copy of the song (404)"	Ahangify.java:402,Ahangify.java:412
+"Ahangify is already preparing another song for this account; wait a minute and try again (429)"	Ahangify.java:403
+"Ahangify tried to prepare this copy of the song and failed"	Ahangify.java:418
+"bytes=0-1"	Ahangify.java:440
+"Ahangify's file server refused the song's file (403); it may only send files to Iran"	Ahangify.java:447
+"Ahangify gave a file link that doesn't work any more ({0})"	Ahangify.java:448
+"the Ahangify sign-in has run out. Sign in again on the phone in More options, Ahangify account."	Ahangify.java:455
+"the Ahangify sign-in ran out and signing in again failed: {0}"	Ahangify.java:458
+"{0} says too many requests; wait a minute and try again (429)"	Ahangify.java:464
+"{0} refused this (403); it may only work from Iran, or not for this account"	Ahangify.java:465
+"{0} blocks this from the bot's country (451)"	Ahangify.java:466
+"{0}'s server had a problem ({1}); try again later"	Ahangify.java:467
+"{0} answered {1}"	Ahangify.java:468
+"Ahangify says it has been updated and the bot can't keep up with the change yet (418)"	Ahangify.java:475
+"Ahangify couldn't be reached (no answer in time; it may be slow or blocked from here)"	Ahangify.java:478
+"Ahangify couldn't be reached (the phone can't find ahangify.com; check the internet)"	Ahangify.java:480
+"Ahangify couldn't be reached ({0})"	Ahangify.java:482
+"src=\"(/[A-Za-z0-9_/\\-]*app\\.js(?:\\?id=[0-9a-zA-Z]+)?)\""	Ahangify.java:515
+"/appAssets/js/app.js"	Ahangify.java:516
+"X-JS-APP-VERSION\"\\]\\s*=\\s*\"([^\"]+)\""	Ahangify.java:518
+"app version on the site: {0} (was {1})"	Ahangify.java:519
+"couldn't read the site's app version: {0}"	Ahangify.java:524
+"ahangify_debug.log"	Ahangify.java:540
+"ahangify_debug.old.log"	Ahangify.java:542
+"yyyy-MM-dd HH:mm:ss"	Ahangify.java:546,Player.java:243
+"no cookies"	Ahangify.java:568
+"remember_web"	Ahangify.java:572
+"{0} cookies: {1}"	Ahangify.java:574
+"account ({0})"	Ahangify.java:582
+"no account"	Ahangify.java:582
+"sign-in check ({0})"	Ahangify.java:582
+"no answer"	Ahangify.java:583,Radio.java:211
+"(a web page)"	Ahangify.java:584
+"XMLHttpRequest"	Ahangify.java:616
+"UTF-8"	Ahangify.java:623,Ahangify.java:646,Ahangify.java:702,Aparat.java:384
+"application/x-www-form-urlencoded"	Ahangify.java:626
+"https://gemini-3-flash-api-sujan.vercel.app/"	Ai.java:18
+"'{0}' object has no attribute 'get'"	Ai.java:28
+"response"	Ai.java:29
+"Gemini attempt {0} failed: {1}"	Ai.java:32
+"list"	Ai.java:41,YouTube.java:221
+"str"	Ai.java:42
+"float"	Ai.java:43
+"bool"	Ai.java:44
+"NoneType"	Ai.java:45
+"aparat"	Aparat.java:39,ParekoyBot.java:2550
+"https://aparatmusic.com/tracks/{0}"	Aparat.java:59,Aparat.java:201
+"https://www.aparat.com/v/{0}"	Aparat.java:61,Aparat.java:218
+"Aparat Music"	Aparat.java:68,ParekoyBot.java:4056,ParekoyBot.java:4093
+"Aparat"	Aparat.java:68,ParekoyBot.java:4056,ParekoyBot.java:4093
+"Aparat Music: "	Aparat.java:86
+"Aparat: "	Aparat.java:87
+"Aparat couldn't be searched: {0}"	Aparat.java:134
+"Aparat Music couldn't be searched: {0}"	Aparat.java:157
+"/api/v1/search/tracks?q={0}"	Aparat.java:186
+"type"	Aparat.java:192,Aparat.java:214
+"slug"	Aparat.java:194,Aparat.java:199
+"title"	Aparat.java:201,Aparat.java:218,Aparat.java:260,Aparat.java:315
+"duration"	Aparat.java:202,Aparat.java:219,Aparat.java:269,Aparat.java:317
+"https://www.aparat.com/api/fa/v1/video/video/search/text/{0}"	Aparat.java:208
+"uid"	Aparat.java:216
+"sender_name"	Aparat.java:218,Aparat.java:316,Filo.java:83
+"tags"	Aparat.java:220,Radio.java:139
+"description"	Aparat.java:220,Mailer.java:314,Wattpad.java:130
+"not an Aparat Music link"	Aparat.java:251
+"/api/v1/tracks/{0}"	Aparat.java:252
+"error"	Aparat.java:255,ParekoyBot.java:3634,Player.java:679,TimeClock.java:158
+"Aparat Music has no file for this song"	Aparat.java:256
+"Aparat Music: {0}"	Aparat.java:256
+"not an Aparat link"	Aparat.java:277
+"https://www.aparat.com/api/fa/v1/video/video/show/videohash/{0}"	Aparat.java:280
+"this Aparat video doesn't exist or was removed"	Aparat.java:282,Aparat.java:288
+"profile"	Aparat.java:299
+"hls_link"	Aparat.java:306
+"file_link"	Aparat.java:308
+"live"	Aparat.java:310,Aparat.java:310,SongKey.java:41
+"Aparat gave no file for this video (it may still be processing)"	Aparat.java:312
+"https://aparatmusic.com{0}"	Aparat.java:328,Aparat.java:334,Aparat.java:347
+"Aparat Music wants a newer app version"	Aparat.java:332
+"https://aparatmusic.com/"	Aparat.java:341
+"HTTP Error {0}"	Aparat.java:366,Filo.java:275
+"no answer from {0} (it may be slow or blocked from here)"	Aparat.java:375
+"can't reach {0}"	Aparat.java:377
+"no answer in time (it may be slow or blocked from here)"	Aparat.java:389
+"Walter0506/PareKoy-Music-Bot.apk"	AppUpdate.java:23
+"^https?://(www\\.)?github\\.com/"	AppUpdate.java:32
+"(?i)\\.git$"	AppUpdate.java:33
+"/releases.*$"	AppUpdate.java:33
+"no update repository is set"	AppUpdate.java:34
+"an APK or Gofile link can't say which version it is; host a version.json next to the APK"	AppUpdate.java:57
+"{0}version.json"	AppUpdate.java:58
+"version.json isn't valid JSON"	AppUpdate.java:61
+"version.json isn't a JSON object"	AppUpdate.java:62
+"version.json has no version"	AppUpdate.java:70
+"version.json has no apk"	AppUpdate.java:71
+"https://api.github.com/repos/{0}/{1}/releases/latest"	AppUpdate.java:87
+"GitHub gave no release"	AppUpdate.java:97
+"the latest GitHub release has no version in its tag or name"	AppUpdate.java:104
+"the latest GitHub release has no .apk file"	AppUpdate.java:118
+"no release in the update repository yet"	AppUpdate.java:124
+"no-cache"	AppUpdate.java:157
+"no update info at {0} (404)"	AppUpdate.java:165
+"GitHub's limit of checks per hour was reached ({0}); trying again later"	AppUpdate.java:167
+"the update site answered {0}"	AppUpdate.java:168
+"too many redirects"	AppUpdate.java:177
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"	Bilibili.java:21,Radio.java:41
+"https://www.bilibili.tv/en/video/{0}"	Bilibili.java:38,Bilibili.java:70
+"https://www.bilibili.com/video/{0}"	Bilibili.java:40
+"https://www.bilibili.tv/en/search-result?q={0}"	Bilibili.java:47
+"HTTP Error {0}: {1}"	Bilibili.java:55,PyNet.java:88
+"Parekoy"	BotConfig.java:9,ParekoyBot.java:345,ParekoyBot.java:2410,ParekoyBot.java:3176
+"{0}:{1}, nick {2}, channel {3}"	BotConfig.java:52
+" (encrypted)"	BotConfig.java:53
+"(empty: auto follow)"	BotConfig.java:54
+"1kHz"	Equalizer.java:28
+"2kHz"	Equalizer.java:28
+"4kHz"	Equalizer.java:28
+"8kHz"	Equalizer.java:28
+"16kHz"	Equalizer.java:28
+"Custom"	Equalizer.java:33,Equalizer.java:123
+"Flat"	Equalizer.java:33
+"Small Room"	Equalizer.java:33
+"Big Room"	Equalizer.java:33
+"Concert Hall"	Equalizer.java:33
+"Home Theater"	Equalizer.java:34
+"Outdoor"	Equalizer.java:34
+"In-Car"	Equalizer.java:34
+"Studio"	Equalizer.java:34
+"Cinema"	Equalizer.java:34
+"Bass Boost"	Equalizer.java:34
+"Treble Boost"	Equalizer.java:34
+"Vocal"	Equalizer.java:34
+"Electronic"	Equalizer.java:35
+"Rock"	Equalizer.java:35
+"{\"global_eq\": ["	Equalizer.java:151
+"], \"eq_preset\": "	Equalizer.java:153
+", \"dolby_atmos_enabled\": "	Equalizer.java:154
+", \"dolby_atmos_level\": "	Equalizer.java:155
+", \"dolby_atmos_spatial\": "	Equalizer.java:156
+", \"dolby_atmos_reverb\": "	Equalizer.java:157
+", \"custom_reverb_amount\": "	Equalizer.java:158
+", \"custom_reverb_width\": "	Equalizer.java:159
+"echo"	Equalizer.java:223
+"peq_o"	Equalizer.java:236
+"equalizer=f={0}:width_type=o:width=1:g={1}"	Equalizer.java:237
+"room.early"	Equalizer.java:242
+"room.tail"	Equalizer.java:243
+"atmos.hp"	Equalizer.java:247
+"highpass=f=35"	Equalizer.java:247
+"atmos.xs"	Equalizer.java:249
+"xstereo"	Equalizer.java:249,Equalizer.java:272
+"extrastereo=m={0}"	Equalizer.java:249,Equalizer.java:272
+"atmos.height"	Equalizer.java:253
+"atmos.tail"	Equalizer.java:260
+"atmos.presence"	Equalizer.java:263
+"peq_q"	Equalizer.java:263
+"equalizer=f=3200:t=q:w=1:g={0}"	Equalizer.java:263
+"atmos.bass"	Equalizer.java:265
+"lowshelf"	Equalizer.java:265
+"bass=g={0}"	Equalizer.java:265
+"atmos.treble"	Equalizer.java:266
+"highshelf"	Equalizer.java:266,Equalizer.java:267
+"treble=g={0}"	Equalizer.java:266
+"atmos.air"	Equalizer.java:267
+"treble=g=-1.0:f=11000"	Equalizer.java:267
+"room.xs"	Equalizer.java:272
+"limit"	Equalizer.java:275,Equalizer.java:275
+"alimiter=limit=0.95:attack=5:release=150"	Equalizer.java:275
+"aecho=1.0:{0}:{1}:{2}"	Equalizer.java:288
+"preset="	Equalizer.java:307
+" levels=["	Equalizer.java:309
+"] room="	Equalizer.java:311
+" atmos="	Equalizer.java:313
+"off"	Equalizer.java:313,ParekoyBot.java:1985,ParekoyBot.java:3171,ParekoyBot.java:5536
+"https://ifilo.net/v/{0}"	Filo.java:53,Filo.java:61
+"https://ifilo.net/api/v2/videos/search/{0}"	Filo.java:73
+"{\"page\":1}"	Filo.java:73
+"video_code"	Filo.java:79
+"active"	Filo.java:82
+"Filo"	Filo.java:111,ParekoyBot.java:4121,ParekoyBot.java:4158,ParekoyBot.java:5605
+"!not a Filo link"	Filo.java:127
+"!this Filo video doesn't exist or was removed"	Filo.java:163
+"!Filo gave no stream for this video (it may be private, removed or still processing)"	Filo.java:174
+"!Filo gave no stream for this video"	Filo.java:177
+"!Filo's server refused this video from here ({0}); it may be available only in Iran"	Filo.java:227
+"error "	Filo.java:227
+"!Filo has no stream for this video any more (404)"	Filo.java:228
+"none of this video's streams answer{0}"	Filo.java:258
+"application/json"	Filo.java:271
+"no answer from Filo (it may be slow or blocked from here)"	Filo.java:284
+"can't reach Filo"	Filo.java:286
+"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"	GeminiLive.java:37
+"gemini-3.8-live"	GeminiLive.java:39
+"Gemini is listening. Everyone in this channel can talk to it. Type gm stop to end the chat."	GeminiLive.java:127
+"gemini-mix"	GeminiLive.java:128
+"could not start: {0}"	GeminiLive.java:132
+"gemini-start"	GeminiLive.java:134
+"{\"realtimeInput\":{\"audioStreamEnd\":true}}"	GeminiLive.java:151,GeminiLive.java:565
+"no API key"	GeminiLive.java:186
+"Gemini couldn't be reached: the phone can't find Google's server. Check the phone's internet."	GeminiLive.java:195
+"unknown host {0}"	GeminiLive.java:195
+"Gemini couldn't be reached: Google's server didn't answer in time. Check the phone's internet and try again."	GeminiLive.java:197
+"timeout"	GeminiLive.java:197
+"Gemini couldn't be reached. Check the phone's internet and try again."	GeminiLive.java:199,GeminiLive.java:211
+"Gemini didn't answer in time. Try again in a moment."	GeminiLive.java:205
+"no setupComplete in 15 s"	GeminiLive.java:205
+"interrupted"	GeminiLive.java:209,Wattpad.java:172
+"Paste a key first."	GeminiLive.java:221
+"https://generativelanguage.googleapis.com/v1beta/models/"	GeminiLive.java:222
+"Google accepted the key. Type gm in a channel with the bot to talk to Gemini."	GeminiLive.java:230
+"Google couldn't be reached. Check the phone's internet."	GeminiLive.java:242
+"Google couldn't be reached ({0}). Check the phone's internet."	GeminiLive.java:244
+"Gemini needs a Google AI (Gemini) API key first. The bot's owner can add one in the Parekoy app: More options, Gemini API key. Type h for help."	GeminiLive.java:251
+"code {0}: {1}"	GeminiLive.java:258
+"Gemini's free limit is used up for now, try again later. (Google says this API key has reached its limit.)"	GeminiLive.java:261
+"Google doesn't offer Gemini where this phone is connecting from, so it refused the chat. A VPN on the phone may help."	GeminiLive.java:263
+"Google didn't accept the Gemini API key. The bot's owner can check it in the Parekoy app: More options, Gemini API key."	GeminiLive.java:266
+"Google refused this Gemini API key (permission denied). The bot's owner can check that the key is for the Gemini API."	GeminiLive.java:268
+"Google doesn't offer the Gemini Live model to this API key."	GeminiLive.java:270
+"Gemini's connection dropped. Try again in a moment."	GeminiLive.java:272
+"Gemini stopped: {0}"	GeminiLive.java:273
+"error {0}"	GeminiLive.java:273,ProxyBridge.java:263
+"You are Gemini, a friendly voice assistant in a TeamTalk voice channel, talking with a group of people through a music bot called Parekoy. Keep your answers short and natural, like spoken conversation: usually one to three sentences, unless someone asks for more. Always reply in the language the person is speaking (for example Tagalog, English or Persian). Several people can talk to you. When someone new starts talking you get a short note like [Elle is speaking]; use their name when it helps, and never read these notes aloud. If you can't make out what was said, ask them to say it again."	GeminiLive.java:282
+"{\"setup\":{\"model\":\"models/"	GeminiLive.java:292
+"\"generationConfig\":{\"responseModalities\":[\"AUDIO\"]},"	GeminiLive.java:293
+"\"systemInstruction\":{\"parts\":[{\"text\":\""	GeminiLive.java:294
+"\"contextWindowCompression\":{\"slidingWindow\":{}},"	GeminiLive.java:295
+"\"sessionResumption\":{"	GeminiLive.java:296
+"\"handle\":\""	GeminiLive.java:297
+"mimeType"	GeminiLive.java:343
+"data"	GeminiLive.java:345
+"newHandle"	GeminiLive.java:360
+"timeLeft"	GeminiLive.java:367
+"goAway"	GeminiLive.java:371
+"closed: {0}"	GeminiLive.java:389
+"closed {0}"	GeminiLive.java:390
+"Gemini's connection ended. Type gm to start a new chat."	GeminiLive.java:403
+"no resumption handle ({0})"	GeminiLive.java:403
+"reconnect failed: {0}"	GeminiLive.java:426
+"gemini-resume"	GeminiLive.java:432
+"{\"clientContent\":{\"turns\":[{\"role\":\"user\",\"parts\":[{\"text\":\"[{0} speaking]\"}]}],\"turnComplete\":false}}"	GeminiLive.java:554
+" are"	GeminiLive.java:555
+"{\"realtimeInput\":{\"audio\":{\"mimeType\":\"audio/pcm;rate=16000\",\"data\":\"{0}\"}}}"	GeminiLive.java:557
+"Gemini chat ended: nobody talked for {0}. Type gm to start again."	GeminiLive.java:573
+"{0} minutes"	GeminiLive.java:573
+"{0} seconds"	GeminiLive.java:573
+"silence"	GeminiLive.java:573
+"goAway again"	GeminiLive.java:577
+" and "	GeminiLive.java:586,SongKey.java:52
+"template.txt"	I18n.java:43
+"README.txt"	I18n.java:44
+"{0}.txt"	I18n.java:105,I18n.java:112,ParekoyBot.java:1008
+"English"	I18n.java:152
+"SHA-1"	I18n.java:222,WsClient.java:146
+"msg."	I18n.java:223
+"msg.{0}"	I18n.java:227
+"# Parekoy translation template (English), Parekoy "	I18n.java:240
+"# Parekoy writes this file again each time it starts, so don't translate in this file itself."	I18n.java:241
+"# How to make a translation:"	I18n.java:243
+"# 1. Copy this file in the same folder (Parekoy/language) and name the copy after your language,"	I18n.java:244
+"#    for example fa.txt (Persian), es.txt (Spanish), fil.txt (Filipino). Save it as UTF-8 text."	I18n.java:245
+"# 2. Change language.name below to your language's own name, and language.direction to rtl"	I18n.java:246
+"#    for a right-to-left language (Persian, Arabic, Urdu, Hebrew), else ltr."	I18n.java:247
+"# 3. Translate the text after the = sign on each line. Don't change anything before the = sign."	I18n.java:248
+"#    The # line above each one shows the English."	I18n.java:249
+"# 4. Keep the placeholders as they are: %1$s, %2$d, %s, %d in app.* lines, {0}, {1} in msg.* lines."	I18n.java:250
+"#    A line whose placeholders are not the same as the English is shown in English."	I18n.java:251
+"# 5. \\n is a new line. A line you delete or leave empty after = is shown in English."	I18n.java:252
+"#    Lines starting with # are notes and are skipped."	I18n.java:253
+"# 6. In Parekoy: More options, Language, for the app's screens; Edit server, Bot language,"	I18n.java:254
+"#    or the cl command, for what the bot says on a server. Parekoy reads the file again when"	I18n.java:255
+"#    you pick the language and when it starts, so no new app is needed."	I18n.java:256
+"# app.* lines are the app's screens; msg.* lines are what the bot says and other app text."	I18n.java:257
+"language.name = English"	I18n.java:259
+"language.direction = ltr"	I18n.java:260
+"# ---------------------------------------------------------------- App screens"	I18n.java:262
+"app."	I18n.java:267
+"# ---------------------------------------------------------------- Bot messages and other app text"	I18n.java:270
+"Parekoy language folder"	I18n.java:287
+"Parekoy has English built in. Put translation files in this folder, one per language,"	I18n.java:287
+"named after the language: fa.txt, es.txt, fil.txt and so on."	I18n.java:287
+"To make one, copy template.txt, rename the copy, and follow the steps at the top of it."	I18n.java:287
+"Then pick the language in Parekoy: More options, Language (the app), and Edit server,"	I18n.java:287
+"Bot language, or the cl command (the bot)."	I18n.java:287
+"Anything a file doesn't translate is shown in English."	I18n.java:287
+"{0}.tmp"	I18n.java:303
+"en.txt"	I18n.java:379
+"not loaded yet."	Jail.java:56
+"loaded"	Jail.java:99,Jail.java:233
+"{0} banned word(s)/phrase(s) {1} from {2}."	Jail.java:124
+" The file has no words in it (blank lines and lines starting with # are skipped)."	Jail.java:125
+"can't read {0} ({1}).{2}"	Jail.java:131
+" Allow All files access for Parekoy in the phone's settings."	Jail.java:132
+"playlist"	Jail.java:141,Jail.java:144,ParekoyBot.java:345,ParekoyBot.java:2410
+"filter.txt"	Jail.java:173
+"filtermessages.txt"	Jail.java:173
+"the Parekoy folder"	Jail.java:185
+"no filter.txt found in {0}, so no words are banned and nobody is jailed for a message."	Jail.java:186
+" The app isn't allowed to use {0}: allow All files access for Parekoy (the app shows a button for it), then put filter.txt there."	Jail.java:189
+" Put filter.txt next to the playlist folder, one word or phrase per line."	Jail.java:192
+"loaded again"	Jail.java:228
+"Filter: "	Jail.java:234
+" Checked: channel messages in the bot's channel, private messages to the bot, and user and nick names when people log in or join."	Jail.java:236
+" Warning: the bot's account isn't an admin and can't move users, so it can't put anyone in jail on this server."	Jail.java:237
+"User {0}"	Jail.java:278,ParekoyBot.java:530,ParekoyBot.java:5410,ParekoyBot.java:7235
+"nick:{0}"	Jail.java:288
+"uid:{0}"	Jail.java:290
+"jail"	Jail.java:365,ParekoyBot.java:2507,ParekoyBot.java:2554
+"/jail"	Jail.java:392
+"{0} has been kicked for using a banned word."	Jail.java:439
+"You have been kicked for using a banned word."	Jail.java:440
+"🔒 {0} has been sent to jail for a banned word ({1})."	Jail.java:466
+"You really think you can fool me? Wait for the right time before you come back. Fuck you."	Jail.java:472,Jail.java:811
+"⚠ You have been sent to jail for using a banned word ({0}). This is your first warning — you will be released in 5 minutes."	Jail.java:485
+"⚠ You have been sent to jail again for using a banned word ({0}). This is your second warning — you will be released in 10 minutes."	Jail.java:488
+"⛔ You have used a banned word for the third time. You are now being permanently removed from this server. Logging back in won't help — you're not welcome back until this bot restarts, and that's not happening because of you."	Jail.java:491
+"Manual jail (admin)"	Jail.java:532
+"Could not create/find the jail channel."	Jail.java:537
+"🔒 {0} has been sent to jail by {1} for {2} minute(s)."	Jail.java:541
+" Reason: {0}"	Jail.java:542
+"⚠ You are being manually jailed by {0}. You will be released in {1} minute(s)."	Jail.java:556
+"Reason: {0}"	Jail.java:557,Jail.java:579
+"{0} is in jail for {1} minute(s)."	Jail.java:559
+"{0}: not currently in jail."	Jail.java:567,Jail.java:591
+"✅ You have been released from jail early by an admin. You have been returned to your previous channel."	Jail.java:577
+"✅ You have been released from jail early by an admin."	Jail.java:578
+"extended"	Jail.java:601,SongKey.java:41
+"reduced"	Jail.java:601
+"increased"	Jail.java:602
+"decreased"	Jail.java:602
+"⚠ An admin has {0} your jail time by {1} minute(s)."	Jail.java:607
+"Reason: {2}"	Jail.java:607
+"Time remaining: {3} minute(s) {4} second(s)."	Jail.java:607
+"{0}: {1}m {2}s remaining."	Jail.java:609
+"{0} ({1}): {2}m {3}s left"	Jail.java:618
+"{0} (~{1}m {2}s left)"	Jail.java:630
+"You left already. Did you really think you could just walk back in? I told you — you can't come back. Well... unless you send some GCash first. But judging by you, you probably don't even have money for that. Ha ha ha."	Jail.java:654
+"⚠ You are still serving jail time (~{0} min left). Logging out and back in won't get you out early."	Jail.java:699
+"Are you out of your mind? You haven't done anything wrong — why would you go there? This jail doesn't accept visitors. If you really want to join them, go commit an offense first. Crazy."	Jail.java:723
+"username/nickname: '{0}'"	Jail.java:734,Jail.java:747
+"channel message: '"	Jail.java:764
+"private message: '"	Jail.java:764
+"✅ Your time in jail is over. You have been returned to your previous channel. Please follow the rules."	Jail.java:798
+"✅ Your time in jail is over. You may now move freely. Please follow the rules."	Jail.java:799
+"JSON ended early"	Json.java:45
+"Bad JSON at {0}"	Json.java:55,Json.java:67,Json.java:73,Json.java:87
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"	Lyrics.java:23
+"https://genius.com"	Lyrics.java:25
+"https://www.musixmatch.com"	Lyrics.java:26
+"https://api.lyrics.ovh"	Lyrics.java:27
+"Genius"	Lyrics.java:57
+"Musixmatch"	Lyrics.java:59
+"Lyrics.ovh"	Lyrics.java:61
+"{0}/api/search/multi?per_page=1&q={1}"	Lyrics.java:84
+"Genius: no song result found."	Lyrics.java:107
+"Genius: fetching lyrics from {0}"	Lyrics.java:110
+"Genius: could not find lyrics container."	Lyrics.java:119
+"Genius: extracted lyrics too short."	Lyrics.java:136
+"Genius: successfully fetched lyrics ({0} chars)."	Lyrics.java:139
+"Genius fetch error: {0}"	Lyrics.java:142
+"{0}/search/{1}"	Lyrics.java:150
+"https://www.musixmatch.com/"	Lyrics.java:155
+"Musixmatch: no lyrics link found in search results."	Lyrics.java:159
+"Musixmatch: fetching lyrics from {0}"	Lyrics.java:163
+"Musixmatch: could not extract lyrics from page (bot protection likely)."	Lyrics.java:169
+"Musixmatch: extracted lyrics too short, likely incomplete."	Lyrics.java:179
+"Musixmatch: successfully fetched lyrics ({0} chars)."	Lyrics.java:182
+"Musixmatch fetch error: {0}"	Lyrics.java:185
+"lyrics"	Lyrics.java:198,ParekoyBot.java:2251,ParekoyBot.java:2348,ParekoyBot.java:2398
+"Lyrics.ovh fetch error: {0}"	Lyrics.java:201
+"Expecting value: line 1 column 1 (char 0)"	Lyrics.java:210
+"gmail_sender"	Mailer.java:42
+"gmail_app_password"	Mailer.java:43
+"smtp_host"	Mailer.java:44
+"telegram_bot_token"	Mailer.java:45
+"smtp_port"	Mailer.java:46
+"Email credentials not configured. Please set gmail_sender and gmail_app_password in global_settings.json."	Mailer.java:61
+"SMTP host not configured. Please set smtp_host in global_settings.json."	Mailer.java:63
+"Hello!"	Mailer.java:64,Mailer.java:75
+"Here is your requested Wattpad story."	Mailer.java:64
+"File: {0}"	Mailer.java:64
+"Format: {1}"	Mailer.java:64
+"Enjoy reading!"	Mailer.java:64
+"— PareKoy Music Bot"	Mailer.java:64,Mailer.java:75
+"Your requested Wattpad story: {0}"	Mailer.java:66
+"please run connect() first"	Mailer.java:74
+"Here are the lyrics you requested."	Mailer.java:75
+"Song: {0}"	Mailer.java:75
+"Enjoy!"	Mailer.java:75
+"Lyrics: {0}"	Mailer.java:76,ParekoyBot.java:2385
+"EEE, dd MMM yyyy HH:mm:ss Z"	Mailer.java:84
+"Content-Type: multipart/mixed; boundary=\""	Mailer.java:86
+"MIME-Version: 1.0\r"	Mailer.java:87,Mailer.java:95,Mailer.java:98
+"From: PareKoy Bot <"	Mailer.java:88
+"Subject: "	Mailer.java:90
+"Date: "	Mailer.java:91
+"Message-ID: <"	Mailer.java:92
+"parekoy"	Mailer.java:93
+"Content-Type: text/plain; charset=\"utf-8\"\r"	Mailer.java:95
+"Content-Transfer-Encoding: base64\r"	Mailer.java:95,Mailer.java:98
+"Content-Type: application/octet-stream\r"	Mailer.java:98,Mailer.java:293
+"Content-Disposition: attachment; filename=\""	Mailer.java:99
+"=?utf-8?b?{0}?="	Mailer.java:116
+"STARTTLS extension not supported by server."	Mailer.java:159
+"STARTTLS"	Mailer.java:160
+"HTTPS"	Mailer.java:178
+"hostname '{0}' doesn't match the server's certificate"	Mailer.java:185
+"localhost"	Mailer.java:196
+"EHLO {0}"	Mailer.java:198
+"SMTP AUTH extension not supported by server."	Mailer.java:206
+"AUTH PLAIN {0}"	Mailer.java:212
+"AUTH LOGIN"	Mailer.java:215
+"MAIL FROM:<{0}>"	Mailer.java:223
+"RCPT TO:<{0}>"	Mailer.java:224
+"DATA"	Mailer.java:227
+"QUIT"	Mailer.java:236
+"Connection unexpectedly closed"	Mailer.java:252
+"https://api.telegram.org"	Mailer.java:277
+"Telegram bot token not configured. Please add 'telegram_bot_token' to global_settings.json."	Mailer.java:282
+"----TgBotBoundary{0}"	Mailer.java:289
+"chat_id"	Mailer.java:291
+"caption"	Mailer.java:292
+"Content-Disposition: form-data; name=\"document\"; filename=\"{1}\"\r"	Mailer.java:293
+"{0}/bot{1}/sendDocument"	Mailer.java:297
+"multipart/form-data; boundary={0}"	Mailer.java:302
+"Telegram HTTP {0}: {1}"	Mailer.java:310
+"Telegram API error: {0}"	Mailer.java:315
+"Unknown error"	Mailer.java:315
+"Content-Disposition: form-data; name=\"{1}\"\r"	Mailer.java:320
+"Parekoy Version {0}"	ParekoyBot.java:55
+"Created by Walter Miles the Great."	ParekoyBot.java:62
+"parekoy-lookup"	ParekoyBot.java:70
+"parekoy-prefetch"	ParekoyBot.java:76
+"parekoy-playlist-link"	ParekoyBot.java:191
+"parekoy-search"	ParekoyBot.java:198
+"parekoy-download"	ParekoyBot.java:203
+"WAITING_LINK"	ParekoyBot.java:222
+"choose_action"	ParekoyBot.java:310
+"choose_playlist"	ParekoyBot.java:316
+"Bot"	ParekoyBot.java:362
+"parekoy-dl"	ParekoyBot.java:396,ParekoyBot.java:3606
+"gltt"	ParekoyBot.java:396,ParekoyBot.java:2510,ParekoyBot.java:2558,ParekoyBot.java:6576
+", autoplay on"	ParekoyBot.java:412
+"Auto follow: ON (the Channel box is empty)"	ParekoyBot.java:413
+"Auto follow: OFF (the Channel box has \"{0}\"; empty it to turn auto follow on)"	ParekoyBot.java:414
+"Error: could not load TeamTalk ({0})"	ParekoyBot.java:422
+"Stopped"	ParekoyBot.java:493
+"Stopped following {0}."	ParekoyBot.java:534,ParekoyBot.java:3844,ParekoyBot.java:3866
+"Now following {0}."	ParekoyBot.java:543
+"file"	ParekoyBot.java:548
+"Connecting to {0}:{1}..."	ParekoyBot.java:554
+", encrypted"	ParekoyBot.java:555
+"could not connect"	ParekoyBot.java:559
+"Not connected."	ParekoyBot.java:572,ParekoyBot.java:3702,Premium.java:414,Premium.java:738
+" (song paused: {0})"	ParekoyBot.java:576
+"Reconnecting in {0} s ({1}){2}"	ParekoyBot.java:577
+"(no username)"	ParekoyBot.java:587,ParekoyBot.java:5185
+"Logging in..."	ParekoyBot.java:588
+"server did not answer"	ParekoyBot.java:592
+"failed"	ParekoyBot.java:593,ParekoyBot.java:597
+"encryption error, check the Encrypted switch"	ParekoyBot.java:596
+"lost"	ParekoyBot.java:601
+"kicked"	ParekoyBot.java:607,ParekoyBot.java:609
+"logged out"	ParekoyBot.java:612
+"login refused: {0}"	ParekoyBot.java:629
+"login refused"	ParekoyBot.java:630
+"could not join {0}: {1}"	ParekoyBot.java:637
+"Connected, but {0}"	ParekoyBot.java:638,ParekoyBot.java:751
+"The user I was following just logged out — I've stopped following them."	ParekoyBot.java:687
+"no channel {0} on this server"	ParekoyBot.java:749
+"; resuming {0}"	ParekoyBot.java:766
+"Running in {0} on {1}"	ParekoyBot.java:767,ParekoyBot.java:925
+"\\\"savedAt\\\":\\d+"	ParekoyBot.java:791
+"pmIndex"	ParekoyBot.java:808
+", {0} song(s) in the queue"	ParekoyBot.java:812
+"it didn't start ({0})"	ParekoyBot.java:835
+"audio stopped going out"	ParekoyBot.java:849
+" from {0}"	ParekoyBot.java:881,ParekoyBot.java:897
+"reconnecting the station "	ParekoyBot.java:896
+"opening again "	ParekoyBot.java:896
+" - paused: "	ParekoyBot.java:917
+" - playing "	ParekoyBot.java:917
+"ParekoyMonoCheck"	ParekoyBot.java:960
+" (autoplay)"	ParekoyBot.java:1082
+", {0} ms after it was asked for"	ParekoyBot.java:1083
+"Now Playing: {0}"	ParekoyBot.java:1091,ParekoyBot.java:1467,ParekoyBot.java:1493,ParekoyBot.java:1973
+"❌ Could not play {0}"	ParekoyBot.java:1121,ParekoyBot.java:3530,ParekoyBot.java:5683,ParekoyBot.java:5695
+"Radio"	ParekoyBot.java:1209,ParekoyBot.java:4399,ParekoyBot.java:4755,Resume.java:60
+"Your requested song \"{0}\" is coming up next!"	ParekoyBot.java:1287
+"Queue is empty."	ParekoyBot.java:1339
+"📋 Queue ({0}"	ParekoyBot.java:1341
+" song):"	ParekoyBot.java:1341
+" songs):"	ParekoyBot.java:1341
+"... and "	ParekoyBot.java:1348
+" more"	ParekoyBot.java:1348
+"Use 'qd <number>' to remove."	ParekoyBot.java:1349
+"Use 'q <song>' to add to queue."	ParekoyBot.java:1355
+"Usage: qd <number>"	ParekoyBot.java:1357,ParekoyBot.java:1374
+"The queue is empty."	ParekoyBot.java:1359
+"Invalid queue number. Queue has {0} items."	ParekoyBot.java:1360
+"Cannot remove the currently playing track."	ParekoyBot.java:1361
+"✅ Removed: {0}"	ParekoyBot.java:1365
+"Queue is empty. Add songs first."	ParekoyBot.java:1371
+"Invalid number."	ParekoyBot.java:1376
+"▶ Started queue playback."	ParekoyBot.java:1378
+"Repeat mode set to: {0}"	ParekoyBot.java:1388
+"once"	ParekoyBot.java:1388
+"repeat one"	ParekoyBot.java:1388
+"repeat all"	ParekoyBot.java:1388
+"Options: m 2 (once), m 3 (repeat one), m 4 (repeat all)"	ParekoyBot.java:1393
+"Repeat mode: {0}"	ParekoyBot.java:1396
+"🎚 Crossfade: {0}s — use 'xf <seconds>' (0 to turn it off)."	ParekoyBot.java:1405,ParekoyBot.java:1417
+"🎚 Crossfade OFF (0s)."	ParekoyBot.java:1413
+"🎚 Crossfade set to {0}s."	ParekoyBot.java:1414
+"No results found."	ParekoyBot.java:1433,ParekoyBot.java:3492
+"https://www.youtube.com/watch?v={0}"	ParekoyBot.java:1464,ParekoyBot.java:4458,ParekoyBot.java:4739,ParekoyBot.java:4757
+"user {0}"	ParekoyBot.java:1670
+"PM from "	ParekoyBot.java:1671
+"Channel, "	ParekoyBot.java:1671
+"⛔ Access denied."	ParekoyBot.java:1717
+"Bot is locked. Only admins can use it."	ParekoyBot.java:1719
+"ulc"	ParekoyBot.java:1729,ParekoyBot.java:2517,ParekoyBot.java:2558
+"Nothing"	ParekoyBot.java:1743
+"Nothing is playing yet."	ParekoyBot.java:1748,ParekoyBot.java:1956,ParekoyBot.java:1973,ParekoyBot.java:7180
+"▶ Playback resumed."	ParekoyBot.java:1751
+"🔄 Restarted current track."	ParekoyBot.java:1755
+"Usage: u <url>"	ParekoyBot.java:1778
+"🔀 Shuffle ON"	ParekoyBot.java:1796
+"🔀 Shuffle OFF"	ParekoyBot.java:1796
+"Usage: pn <song or link> — plays it right after the song that's playing."	ParekoyBot.java:1810
+"♾ Autoplay ON"	ParekoyBot.java:1841
+"♾ Autoplay OFF"	ParekoyBot.java:1841
+"Volume: {0}%"	ParekoyBot.java:1845,ParekoyBot.java:1856
+"Volume set to {0}%"	ParekoyBot.java:1854
+"Which FM radio station? Ex: rf wish 107.5"	ParekoyBot.java:1860
+"Usage: bili <url or search>"	ParekoyBot.java:1873
+"Usage: ah <search words or Ahangify link> — plays full songs from Ahangify."	ParekoyBot.java:1878
+"Usage: ap <search words or Aparat link> — searches and plays Aparat videos. For Aparat Music use apm."	ParekoyBot.java:1883
+"Usage: fl <search words or Filo link> — searches and plays Filo videos."	ParekoyBot.java:1888
+"Usage: apm <search words or Aparat Music link> — searches and plays songs from Aparat Music."	ParekoyBot.java:1893
+"No URL available. Nothing is playing right now."	ParekoyBot.java:1919
+"No URL available."	ParekoyBot.java:1920
+"⏸ Paused."	ParekoyBot.java:1959
+"▶ Resumed."	ParekoyBot.java:1962
+"Bot locked — admins only."	ParekoyBot.java:1986
+"Bot unlocked — everyone can use."	ParekoyBot.java:1986,ParekoyBot.java:1992
+"👋 Bot stopping."	ParekoyBot.java:1998
+"choose_delay"	ParekoyBot.java:2005
+"How long before I restart?"	ParekoyBot.java:2006
+"1) 10 seconds"	ParekoyBot.java:2006
+"2) 15 seconds"	ParekoyBot.java:2006
+"3) 20 seconds"	ParekoyBot.java:2006
+"4) 25 seconds"	ParekoyBot.java:2006
+"5) 30 seconds"	ParekoyBot.java:2006
+"6) 1 minute"	ParekoyBot.java:2006
+"Reply with a number (1-6), or 0 to cancel."	ParekoyBot.java:2006
+"Paste your Wattpad story link:"	ParekoyBot.java:2018
+"No recent song to search lyrics for. Use 'ly <song title>' to search for a specific song."	ParekoyBot.java:2025
+"Usage: ai <question>"	ParekoyBot.java:2037
+"Unknown command. Type h for help."	ParekoyBot.java:2041
+"Cancelled."	ParekoyBot.java:2052,ParekoyBot.java:2276,ParekoyBot.java:4811,ParekoyBot.java:4875
+"Invalid Wattpad link."	ParekoyBot.java:2058
+"WAITING_FORMAT"	ParekoyBot.java:2062
+"Format: 1. TXT  2. EPUB"	ParekoyBot.java:2063,ParekoyBot.java:2070
+"txt"	ParekoyBot.java:2068
+"epub"	ParekoyBot.java:2069
+"WAITING_IMAGES"	ParekoyBot.java:2072
+"Include images? 1. Yes  2. No"	ParekoyBot.java:2073
+"WAITING_DELIVERY"	ParekoyBot.java:2075,ParekoyBot.java:2084,ParekoyBot.java:2236,ParekoyBot.java:2284
+"Deliver via: 1. Email  2. Telegram  3. Upload to Channel"	ParekoyBot.java:2076,ParekoyBot.java:2085,ParekoyBot.java:2100
+"Include images in output?"	ParekoyBot.java:2082
+"WAITING_EMAIL"	ParekoyBot.java:2090,ParekoyBot.java:2297
+"Enter your email address:"	ParekoyBot.java:2091,ParekoyBot.java:2298
+"WAITING_TELEGRAM_ID"	ParekoyBot.java:2093,ParekoyBot.java:2300
+"Enter your Telegram username:"	ParekoyBot.java:2094,ParekoyBot.java:2301
+"⏳ Processing Wattpad story..."	ParekoyBot.java:2097
+"Invalid email address."	ParekoyBot.java:2105,ParekoyBot.java:2305
+"Sending to email..."	ParekoyBot.java:2107
+"Invalid Telegram username."	ParekoyBot.java:2113,ParekoyBot.java:2311
+"Sending via Telegram..."	ParekoyBot.java:2115
+"wattpad"	ParekoyBot.java:2130,ParekoyBot.java:2175,ParekoyBot.java:2177,ParekoyBot.java:2554
+"Error: {0}"	ParekoyBot.java:2139
+"Sending {0} to {1}... Please wait."	ParekoyBot.java:2147
+"Done! Your requested {0} has been sent to {1}. Please check your inbox."	ParekoyBot.java:2149
+"Failed to send email: {0}"	ParekoyBot.java:2152
+"Sending {0} to your Telegram... Please wait."	ParekoyBot.java:2160
+"Done! {0} has been sent to your Telegram."	ParekoyBot.java:2162
+"Failed to send to Telegram: {0}"	ParekoyBot.java:2165
+"Uploading {0}..."	ParekoyBot.java:2173
+"🤔 Thinking..."	ParekoyBot.java:2194
+"I couldn't find an answer."	ParekoyBot.java:2196
+"AI error: {0}"	ParekoyBot.java:2209
+"🔍 Searching lyrics..."	ParekoyBot.java:2225
+"Lyrics not found."	ParekoyBot.java:2229
+"I found these lyrics on {1}."	ParekoyBot.java:2239
+"WAITING_SOURCE"	ParekoyBot.java:2243
+"I found these lyrics on multiple sources: {1}."	ParekoyBot.java:2248
+"How would you like to receive it?"	ParekoyBot.java:2257
+"1. Upload to channel"	ParekoyBot.java:2257
+"2. Email"	ParekoyBot.java:2257
+"3. Telegram"	ParekoyBot.java:2257
+"(Reply with 1, 2, or 3 — or 'cancel')"	ParekoyBot.java:2257
+"Which source would you like to get the lyrics from?"	ParekoyBot.java:2262
+"(Reply with the number, or 'cancel')"	ParekoyBot.java:2262
+"Got it — using the lyrics from {0}."	ParekoyBot.java:2287
+"Sending lyrics to {0}... Please wait."	ParekoyBot.java:2307
+"Sending lyrics to your Telegram... Please wait."	ParekoyBot.java:2313
+"{0} - Lyrics.txt"	ParekoyBot.java:2341
+"Telegram"	ParekoyBot.java:2354
+"server"	ParekoyBot.java:2354,ParekoyBot.java:6575
+"[Errno 13] Permission denied: '{0}'"	ParekoyBot.java:2356
+"Failed to send lyrics email: {0}"	ParekoyBot.java:2363,ParekoyBot.java:2377
+"Failed to send lyrics to Telegram: {0}"	ParekoyBot.java:2364,ParekoyBot.java:2390
+"Error delivering lyrics: {0}"	ParekoyBot.java:2365
+"Done! Lyrics for \"{0}\" have been sent to {1}. Check your inbox."	ParekoyBot.java:2373
+"Done! Lyrics for \"{0}\" have been sent to your Telegram."	ParekoyBot.java:2386
+"Uploading lyrics for \"{0}\"..."	ParekoyBot.java:2397
+"Done! Lyrics for \"{0}\" uploaded to the channel."	ParekoyBot.java:2398
+"global_settings.json"	ParekoyBot.java:2411
+"Gemini isn't on. Type gm to start a voice chat with it."	ParekoyBot.java:2438
+"Only people in my channel can stop the Gemini chat."	ParekoyBot.java:2439
+"Gemini chat ended by {0}."	ParekoyBot.java:2440
+"gm stop by {0}"	ParekoyBot.java:2440
+"Usage: gm to start a voice chat with Gemini, gm stop to end it."	ParekoyBot.java:2444
+"Gemini is already on ({0} started it). Just talk, everyone in this channel is heard. Type gm stop to end it."	ParekoyBot.java:2449
+"Gemini is starting ({0} started it). One moment."	ParekoyBot.java:2450
+"I need to be in a channel first."	ParekoyBot.java:2453
+"Join my channel to talk to Gemini."	ParekoyBot.java:2454
+"Starting Gemini..."	ParekoyBot.java:2483
+"everyone left the channel"	ParekoyBot.java:2492
+"the bot stopped"	ParekoyBot.java:2498
+"status"	ParekoyBot.java:2506,ParekoyBot.java:2551
+"lock"	ParekoyBot.java:2506,ParekoyBot.java:2552
+"unlock"	ParekoyBot.java:2506,ParekoyBot.java:2552
+"soft_restart"	ParekoyBot.java:2506,ParekoyBot.java:2552
+"unjail"	ParekoyBot.java:2507,ParekoyBot.java:2554
+"jailtime"	ParekoyBot.java:2507,ParekoyBot.java:2554
+"jailed"	ParekoyBot.java:2507,ParekoyBot.java:2554
+"filter"	ParekoyBot.java:2508,ParekoyBot.java:2558
+"bring"	ParekoyBot.java:2509,ParekoyBot.java:2555
+"rootmove"	ParekoyBot.java:2509,ParekoyBot.java:2555
+"orasinterval"	ParekoyBot.java:2510,ParekoyBot.java:2557
+"tmm"	ParekoyBot.java:2510
+"quit"	ParekoyBot.java:2511,ParekoyBot.java:2559
+"exit"	ParekoyBot.java:2511,ParekoyBot.java:2559
+"global_qt"	ParekoyBot.java:2511,ParekoyBot.java:2559
+"setmotd"	ParekoyBot.java:2512,ParekoyBot.java:2549
+"help"	ParekoyBot.java:2516,ParekoyBot.java:2546,ParekoyBot.java:2550
+"gemini"	ParekoyBot.java:2516,ParekoyBot.java:2554
+"add"	ParekoyBot.java:2516,ParekoyBot.java:2550
+"pln"	ParekoyBot.java:2516,ParekoyBot.java:2550
+"del"	ParekoyBot.java:2516,ParekoyBot.java:2551
+"credits"	ParekoyBot.java:2517,ParekoyBot.java:2546,ParekoyBot.java:2551
+"about"	ParekoyBot.java:2517,ParekoyBot.java:2546,ParekoyBot.java:2551
+"play"	ParekoyBot.java:2548
+"queue"	ParekoyBot.java:2548
+"next"	ParekoyBot.java:2548
+"stop"	ParekoyBot.java:2548
+"autoplay"	ParekoyBot.java:2548
+"volume"	ParekoyBot.java:2548
+"radio"	ParekoyBot.java:2548,Resume.java:114,SongKey.java:41
+"download"	ParekoyBot.java:2550
+"follow"	ParekoyBot.java:2550
+"bili"	ParekoyBot.java:2550,ParekoyBot.java:4027,Resume.java:113
+"apm"	ParekoyBot.java:2550
+"aparatmusic"	ParekoyBot.java:2550
+"ahangify"	ParekoyBot.java:2550
+"glp"	ParekoyBot.java:2551
+"dlp"	ParekoyBot.java:2551,ParekoyBot.java:5018
+"getlink"	ParekoyBot.java:2551
+"play_queue"	ParekoyBot.java:2553
+"queue_delete"	ParekoyBot.java:2553
+"mode"	ParekoyBot.java:2553,ParekoyBot.java:6170
+"shuffle"	ParekoyBot.java:2553
+"crossfade"	ParekoyBot.java:2553
+"prev"	ParekoyBot.java:2553
+"pause"	ParekoyBot.java:2555
+"stop_all"	ParekoyBot.java:2556
+"ytm"	ParekoyBot.java:2556
+"ded"	ParekoyBot.java:2557
+"dedicate"	ParekoyBot.java:2557
+"oras"	ParekoyBot.java:2557,ParekoyBot.java:6244
+"lock_channel"	ParekoyBot.java:2558
+"unlock_channel"	ParekoyBot.java:2558
+"transfer_lock"	ParekoyBot.java:2558
+"No one is in jail."	ParekoyBot.java:2569
+"In jail: {0}"	ParekoyBot.java:2570
+"Usage: jail <nickname or username> <minutes> [reason]"	ParekoyBot.java:2575,ParekoyBot.java:2577
+"Minutes must be from 1 to 1440."	ParekoyBot.java:2578
+"No user named {0} is online."	ParekoyBot.java:2580
+"I can't jail myself."	ParekoyBot.java:2581,Premium.java:686
+"Usage: unjail <nickname or username> [reason]"	ParekoyBot.java:2587
+"Usage: jailtime <nickname or username> <+/-minutes> <reason>"	ParekoyBot.java:2588,ParekoyBot.java:2604,ParekoyBot.java:2607,ParekoyBot.java:2608
+"Released {0} from jail."	ParekoyBot.java:2600
+"Released {0} from jail (no time left)."	ParekoyBot.java:2611
+"Pause"	ParekoyBot.java:2617
+"Resume"	ParekoyBot.java:2617
+"Unknown"	ParekoyBot.java:2654,Playlists.java:118,Playlists.java:148,YouTube.java:387
+"You need to be inside a channel first before using this command."	ParekoyBot.java:2664
+"Channel {0}"	ParekoyBot.java:2693
+"No one else was found anywhere on the server for you to go to."	ParekoyBot.java:2697
+"No one else was found anywhere on the server to bring over."	ParekoyBot.java:2698
+"✅ Moved you to '{0}'."	ParekoyBot.java:2705,ParekoyBot.java:2767
+"Something went wrong while trying to move you there."	ParekoyBot.java:2709,ParekoyBot.java:2771
+"✅ Brought {0} user(s) from '{1}' to your channel."	ParekoyBot.java:2713
+"People are scattered across multiple channels:"	ParekoyBot.java:2718
+". Move ALL of them to you"	ParekoyBot.java:2723
+"Reply with the number of your choice."	ParekoyBot.java:2724
+"Bring"	ParekoyBot.java:2732
+"Something went wrong while trying to move you over."	ParekoyBot.java:2733
+"Something went wrong while trying to bring everyone over."	ParekoyBot.java:2734
+"That's not a valid number — the request was cancelled. Please run the command again."	ParekoyBot.java:2760
+"That number isn't one of the choices — the request was cancelled. Please run the command again."	ParekoyBot.java:2774
+"✅ Brought {0} user(s) from all channels to your channel: {1}"	ParekoyBot.java:2783
+"✅ Brought {0} user(s) from '{1}' to your channel: {2}"	ParekoyBot.java:2788
+"That number isn't one of the choices — the bring request was cancelled. Please run the command again."	ParekoyBot.java:2791
+"YouTube Music"	ParekoyBot.java:2803
+"YouTube"	ParekoyBot.java:2803,ParekoyBot.java:4401,ParekoyBot.java:4404,ParekoyBot.java:4609
+"The search provider is already {0}."	ParekoyBot.java:2804
+"Search provider switched to {0} - searches{1}"	ParekoyBot.java:2809
+" and autoplay now play official Topic songs only."	ParekoyBot.java:2810
+" now use regular YouTube."	ParekoyBot.java:2810
+"⏹ Playback stopped."	ParekoyBot.java:2844
+" (paused with x: the next song starts paused)"	ParekoyBot.java:2846
+"Nothing is queued after this station. Type nn for the next station."	ParekoyBot.java:2880
+"Nothing is playing and the queue is empty."	ParekoyBot.java:2884
+"⏭ Next: {0}"	ParekoyBot.java:2911
+"⏭ Next: back to the queue from before the link."	ParekoyBot.java:2918
+"⏭ Next (autoplay): {0}"	ParekoyBot.java:2925
+"⏭ Skipped. Autoplay is finding the next song..."	ParekoyBot.java:2932
+"⏹ That was the last song in the queue. Playback stopped."	ParekoyBot.java:2941
+"⏮ No previous song yet."	ParekoyBot.java:2955
+"; then {0} again with n"	ParekoyBot.java:2979
+"⏮ Previous: {0}"	ParekoyBot.java:2980
+"⏳ Fetching playlist/album tracks to play next..."	ParekoyBot.java:2993
+"Play next error: {0}"	ParekoyBot.java:3002,ParekoyBot.java:3038
+"No tracks found in that playlist/album."	ParekoyBot.java:3003,ParekoyBot.java:5811
+" (playing now)"	ParekoyBot.java:3013,ParekoyBot.java:3046
+"▶ Playing {0} tracks from \"{1}\" now, in order."	ParekoyBot.java:3014
+"⏭ {0} tracks from \"{1}\" will play next, in order."	ParekoyBot.java:3015
+"Link"	ParekoyBot.java:3024,ParekoyBot.java:4436,ParekoyBot.java:5831,ParekoyBot.java:6899
+"No results found for: {0}"	ParekoyBot.java:3038,ParekoyBot.java:5845,ParekoyBot.java:7102
+"⏭ Playing next: {0}"	ParekoyBot.java:3047
+"⏹ Playback stopped and queue cleared."	ParekoyBot.java:3093
+" (Man)"	ParekoyBot.java:3128
+" (Woman)"	ParekoyBot.java:3129
+"✅ Status updated."	ParekoyBot.java:3147
+"↩ Status reverted."	ParekoyBot.java:3155
+"Usage: cm on, cm off, or cm alone to switch"	ParekoyBot.java:3168
+"✅ Channel messages on: my replies to requests sent by private message now go to the channel. Errors and admin replies stay private."	ParekoyBot.java:3172
+"✅ Channel messages off: I reply by private message again."	ParekoyBot.java:3173
+"❌ That nickname is too long (100 characters at most)."	ParekoyBot.java:3182
+" (not connected, used from the next log in)"	ParekoyBot.java:3187
+"↩ Nickname back to {0}."	ParekoyBot.java:3188
+"✅ Nickname changed to {0}."	ParekoyBot.java:3189
+"Usage: bm <message>"	ParekoyBot.java:3195
+"❌ I'm not connected to the server right now."	ParekoyBot.java:3196
+"❌ I can't send broadcast messages: my account on this server doesn't have the right to send broadcasts. A server admin can give the bot's account that right."	ParekoyBot.java:3198
+"❌ The broadcast couldn't be sent."	ParekoyBot.java:3218
+"✅ Broadcast sent to the whole server."	ParekoyBot.java:3220
+"❌ The server refused the broadcast: {0}."	ParekoyBot.java:3231
+"no right to send broadcasts"	ParekoyBot.java:3231
+"No MOTD is set. Usage: setmotd <text>, or setmotd off to turn it off"	ParekoyBot.java:3253
+"MOTD: {0}"	ParekoyBot.java:3254
+"setmotd <text> changes it, setmotd off turns it off."	ParekoyBot.java:3254
+"MOTD turned off"	ParekoyBot.java:3260
+"MOTD set: {0}"	ParekoyBot.java:3260
+"↩ MOTD turned off."	ParekoyBot.java:3261
+"✅ MOTD set. People who come in are greeted with: Welcome <name>, {0}"	ParekoyBot.java:3261
+"Languages (cl <number or name>):"	ParekoyBot.java:3272
+"No translation files yet. Put them in the language folder inside the Parekoy folder."	ParekoyBot.java:3273
+"1. English"	ParekoyBot.java:3274
+"❌ There's no language {0}. Type cl to see the list."	ParekoyBot.java:3292
+"✅ Language: {0}."	ParekoyBot.java:3298
+"10 seconds"	ParekoyBot.java:3302
+"15 seconds"	ParekoyBot.java:3302
+"20 seconds"	ParekoyBot.java:3302
+"25 seconds"	ParekoyBot.java:3302
+"30 seconds"	ParekoyBot.java:3302
+"1 minute"	ParekoyBot.java:3302
+"❌ Restart cancelled."	ParekoyBot.java:3309,ParekoyBot.java:3321
+"Please reply with a number from 1 to 6, or 0 to cancel."	ParekoyBot.java:3312
+"ask_reason"	ParekoyBot.java:3313,ParekoyBot.java:7061
+"Got it — restarting in {0}. What's the reason for this restart? (e.g. stabilization, stability)"	ParekoyBot.java:3316
+"Reply 0 to cancel."	ParekoyBot.java:3316,ParekoyBot.java:6649
+"Please type a reason for the restart, or 0 to cancel."	ParekoyBot.java:3322
+"Restart scheduled in {0}. Reason: {1}"	ParekoyBot.java:3326
+"{0} minute{1}"	ParekoyBot.java:3336
+"{0} second{1}"	ParekoyBot.java:3338
+"The bot will restart in {0}. Reason: {1}"	ParekoyBot.java:3345
+"Restarting."	ParekoyBot.java:3391
+"Restarting..."	ParekoyBot.java:3395
+"radio {0}"	ParekoyBot.java:3417
+"No results found — no radio station for: {0}"	ParekoyBot.java:3426,ParekoyBot.java:3429
+"No results found — no working stream for: {0}. The stations found are offline right now."	ParekoyBot.java:3432
+"Radio Error: {0}"	ParekoyBot.java:3438
+"Now Playing Radio: {0} (Result {1}/{2})"	ParekoyBot.java:3457
+"No results found — none of the other stations in this list is playing right now."	ParekoyBot.java:3503
+"Nothing is playing to download."	ParekoyBot.java:3563
+"Can't download a live stream or radio station."	ParekoyBot.java:3564
+"Already in this channel's files: {0}"	ParekoyBot.java:3567,ParekoyBot.java:3708
+"⬇ Downloading audio..."	ParekoyBot.java:3570
+"Error downloading MP3: {0}"	ParekoyBot.java:3587
+"song"	ParekoyBot.java:3601,SongKey.java:43
+"can't write to {0}"	ParekoyBot.java:3607
+"{0}.part"	ParekoyBot.java:3610
+"can't save {0}"	ParekoyBot.java:3618,ParekoyBot.java:5033,ParekoyBot.java:5105,Playlists.java:190
+", trying a fresh link"	ParekoyBot.java:3623
+"no audio"	ParekoyBot.java:3624,ParekoyBot.java:3627,ParekoyBot.java:5104,Player.java:1100
+"-hide_banner"	ParekoyBot.java:3634,Player.java:668,Player.java:677,TimeClock.java:156
+"-loglevel"	ParekoyBot.java:3634,Player.java:673,Player.java:677,Player.java:679
+"-nostdin"	ParekoyBot.java:3634,Player.java:668
+"-user_agent"	ParekoyBot.java:3636,Player.java:683
+"-headers"	ParekoyBot.java:3637,Player.java:684
+"-reconnect"	ParekoyBot.java:3638,Player.java:686
+"-reconnect_delay_max"	ParekoyBot.java:3639,Player.java:688
+"-map"	ParekoyBot.java:3642,TimeClock.java:165
+"libmp3lame"	ParekoyBot.java:3643
+"-id3v2_version"	ParekoyBot.java:3644
+"-metadata"	ParekoyBot.java:3645,ParekoyBot.java:3646
+"title={0}"	ParekoyBot.java:3645
+"artist={0}"	ParekoyBot.java:3646
+"ffmpeg-dl-stderr"	ParekoyBot.java:3660
+"ffmpeg-dl-watchdog"	ParekoyBot.java:3668
+"took longer than 10 minutes"	ParekoyBot.java:3676
+"ffmpeg ended with code {0}"	ParekoyBot.java:3688
+"Error: Cannot identify channel to upload to."	ParekoyBot.java:3701
+"Done! '{0}' is already in this channel's files."	ParekoyBot.java:3709
+"{0} is already in this channel's files."	ParekoyBot.java:3716
+"The server did not accept the upload request."	ParekoyBot.java:3723
+"Done! Uploading '{0}'."	ParekoyBot.java:3739
+"The file transfer did not complete."	ParekoyBot.java:3746
+"✅ Playlist shared."	ParekoyBot.java:3760
+"Uploaded: {0} (128kbps MP3)"	ParekoyBot.java:3778
+"The file transfer failed or was rejected by the server."	ParekoyBot.java:3784
+"Server rejected it (Code {0}): {1}"	ParekoyBot.java:3790,Premium.java:429
+"Error sharing playlist: {0}"	ParekoyBot.java:3802,ParekoyBot.java:4859
+"Lyrics"	ParekoyBot.java:3804
+"Wattpad"	ParekoyBot.java:3804
+"Error: Upload failed. Check bot permissions."	ParekoyBot.java:3805
+"❌ Upload failed: {0}"	ParekoyBot.java:3807,ParekoyBot.java:3809
+"I'm not following anyone right now."	ParekoyBot.java:3840
+"Multiple users match '{0}': {1}. Please be more specific."	ParekoyBot.java:3856,ParekoyBot.java:6398
+"Could not find an online user named '{0}'."	ParekoyBot.java:3857
+"Now following {0}. I'll join whatever channel they move to. Send 'fw off' to stop."	ParekoyBot.java:3874
+"the command could not be sent"	ParekoyBot.java:3952
+"their channel"	ParekoyBot.java:3960
+"I couldn't follow {0} into {1}: {2}"	ParekoyBot.java:3963
+"Bilibili.tv"	ParekoyBot.java:3992,ParekoyBot.java:4025,ParekoyBot.java:4400,ParekoyBot.java:4756
+"Bilibili.tv Error: {0}"	ParekoyBot.java:4010
+"No results found on Bilibili.tv"	ParekoyBot.java:4011
+"⏭ Next song."	ParekoyBot.java:4035
+"⏮ Previous song."	ParekoyBot.java:4035
+"That isn't an Aparat link. Use u <link> for other sites."	ParekoyBot.java:4055
+"🔎 Searching {0}..."	ParekoyBot.java:4058
+"{0} Error: {1}"	ParekoyBot.java:4073
+"No results found on {0}"	ParekoyBot.java:4076
+". For Aparat videos use ap."	ParekoyBot.java:4076
+". For Aparat Music songs use apm."	ParekoyBot.java:4076
+" ({0}/{1}, nn/bb for others)"	ParekoyBot.java:4094,ParekoyBot.java:4159,ParekoyBot.java:4229
+" [Aparat Music]"	ParekoyBot.java:4095
+" [Aparat video]"	ParekoyBot.java:4095
+"⏭ Next result."	ParekoyBot.java:4108,ParekoyBot.java:4172,ParekoyBot.java:4317
+"⏮ Previous result."	ParekoyBot.java:4108,ParekoyBot.java:4172,ParekoyBot.java:4317
+"That isn't a Filo link. Use u <link> for other sites."	ParekoyBot.java:4127
+"🔎 Searching Filo..."	ParekoyBot.java:4129
+"Filo Error: {0}"	ParekoyBot.java:4143
+"No results found on Filo."	ParekoyBot.java:4144
+"Now Playing: {0} [Filo video]{1}"	ParekoyBot.java:4160
+"That isn't an Ahangify song link. Use u <link> for other sites."	ParekoyBot.java:4193
+"🔎 Searching Ahangify..."	ParekoyBot.java:4195
+"Ahangify Error: {0}"	ParekoyBot.java:4209
+"No results found on Ahangify"	ParekoyBot.java:4210
+"Now Playing: {0} [Ahangify]{1}"	ParekoyBot.java:4230
+"Ahangify couldn't play that copy ({0}). Trying another copy..."	ParekoyBot.java:4264
+"; the first one: {0}"	ParekoyBot.java:4296
+" (tried {0} copies of it on Ahangify{1})"	ParekoyBot.java:4297
+" (the other copy with the same name was the same file)"	ParekoyBot.java:4298
+". There was no other copy with the same name; nn plays the next result"	ParekoyBot.java:4307
+"No playlists. Use 'pln <name>' to create one."	ParekoyBot.java:4335
+" tracks)"	ParekoyBot.java:4342,ParekoyBot.java:4659
+"📋 Playlists:{0}"	ParekoyBot.java:4351,ParekoyBot.java:4845
+"Use 'pl <number>' to play."	ParekoyBot.java:4351
+"Usage: pl <number>"	ParekoyBot.java:4355
+"Playlist not found."	ParekoyBot.java:4356
+"Playlist is empty."	ParekoyBot.java:4363,ParekoyBot.java:4369,ParekoyBot.java:4901
+"▶ Playlist loaded: {0} ({1} tracks)"	ParekoyBot.java:4372
+"source"	ParekoyBot.java:4392,ParekoyBot.java:4769,Resume.java:110,Wattpad.java:303
+"www."	ParekoyBot.java:4430
+"https://{0}"	ParekoyBot.java:4430,Radio.java:87
+"User-Agent"	ParekoyBot.java:4459
+", {0} bytes"	ParekoyBot.java:4483
+", no length"	ParekoyBot.java:4483
+", icy"	ParekoyBot.java:4483
+"can't open that link ({0})"	ParekoyBot.java:4521
+"^can't connect \\((.*)\\)$"	ParekoyBot.java:4521
+"no audio found at that link"	ParekoyBot.java:4524
+"⏳ Loading channel..."	ParekoyBot.java:4546
+"No videos found on that channel. Please make sure the channel URL is correct."	ParekoyBot.java:4558
+"youtube_channel"	ParekoyBot.java:4562
+"Loading channel: {0} videos queued. Now playing: {1}"	ParekoyBot.java:4563
+"⏳ Fetching playlist info..."	ParekoyBot.java:4570
+"no entries"	ParekoyBot.java:4581
+"❌ Could not fetch playlist. Check the link and try again."	ParekoyBot.java:4582
+"Playlist"	ParekoyBot.java:4586,ParekoyBot.java:4666,ParekoyBot.java:5006
+"📋 \"{0}\" — {1} tracks"	ParekoyBot.java:4593
+"What do you want to do?"	ParekoyBot.java:4593
+"  1 — Play all now (add to queue)"	ParekoyBot.java:4593
+"  2 — Add to an existing playlist"	ParekoyBot.java:4593
+"  3 — Save as new playlist"	ParekoyBot.java:4593
+"  0 — Cancel"	ParekoyBot.java:4593,ParekoyBot.java:4660,ParekoyBot.java:4964,ParekoyBot.java:4977
+"❌ Cancelled."	ParekoyBot.java:4641,ParekoyBot.java:4676,ParekoyBot.java:4696,ParekoyBot.java:4950
+"⏳ Loading {0} tracks into queue..."	ParekoyBot.java:4644
+"youtube_playlist"	ParekoyBot.java:4645,ParekoyBot.java:4685,ParekoyBot.java:4708
+"📋 Playlist: {0} — {1} tracks queued. ▶ Now loading: {2}"	ParekoyBot.java:4646
+"❌ No saved playlists found. Use option 3 to create one."	ParekoyBot.java:4653
+"choose_existing"	ParekoyBot.java:4656
+"📂 Choose a playlist to add to:"	ParekoyBot.java:4657
+"confirm_new_name"	ParekoyBot.java:4667
+"💾 Save as new playlist named:"	ParekoyBot.java:4669
+"Reply 'ok' to confirm, type a different name to rename, or '0' to cancel."	ParekoyBot.java:4669
+"Please reply 1, 2, 3, or 0 to cancel."	ParekoyBot.java:4673
+"Please enter a number, or '0' to cancel."	ParekoyBot.java:4678,ParekoyBot.java:4955
+"❌ Invalid number. Try again or reply '0' to cancel."	ParekoyBot.java:4680
+"⏳ Adding {0} tracks to \"{1}\"..."	ParekoyBot.java:4683
+"✅ Added {0} tracks to \"{1}\"."	ParekoyBot.java:4687
+" ({0} skipped — already in playlist)"	ParekoyBot.java:4688
+"❌ Invalid name. Try again or reply '0' to cancel."	ParekoyBot.java:4701
+"⏳ Saving {0} tracks as \"{1}\"..."	ParekoyBot.java:4704
+"✅ Playlist \"{0}\" created with {1} tracks."	ParekoyBot.java:4710
+"Nothing is playing to add."	ParekoyBot.java:4774
+"ADDING_NEW"	ParekoyBot.java:4778,ParekoyBot.java:4886
+"Enter playlist name:"	ParekoyBot.java:4781,ParekoyBot.java:4889
+"ADDING"	ParekoyBot.java:4786
+"Which playlist? (enter number){0}"	ParekoyBot.java:4789,ParekoyBot.java:4824
+"  0. [New playlist]"	ParekoyBot.java:4789
+"✅ Added to playlist '{0}'."	ParekoyBot.java:4795
+"Error adding to playlist: {0}"	ParekoyBot.java:4795
+"CREATING_PLAYLIST"	ParekoyBot.java:4805
+"Usage: pln <name>"	ParekoyBot.java:4807
+"Error creating playlist: {0}"	ParekoyBot.java:4813
+"✅ Playlist '{0}' created."	ParekoyBot.java:4815
+"DELETING_SELECT_PL"	ParekoyBot.java:4822
+"Invalid selection."	ParekoyBot.java:4832,ParekoyBot.java:4833,ParekoyBot.java:4880,ParekoyBot.java:4891
+"GETTING_PLAYLIST"	ParekoyBot.java:4843
+"Reply with the number of the playlist to send."	ParekoyBot.java:4845
+"Error sharing playlist: {0}.json is missing"	ParekoyBot.java:4851
+"share"	ParekoyBot.java:4853
+"Which song to delete from '{0}'? (enter number)"	ParekoyBot.java:4902
+"Enter the song number to delete:"	ParekoyBot.java:4905
+"DELETING_SELECT_TRACK"	ParekoyBot.java:4907
+"Error removing track: Invalid index."	ParekoyBot.java:4917
+"✅ Removed track '{0}' from '{1}'."	ParekoyBot.java:4920
+"Error removing track: {0}"	ParekoyBot.java:4923
+"📥 Which playlist do you want to download? Reply with the number:{0}"	ParekoyBot.java:4943
+"Reply '0' to cancel."	ParekoyBot.java:4943
+"❌ Invalid number. Try again, or reply '0' to cancel."	ParekoyBot.java:4959
+"❌ Playlist \"{0}\" is empty."	ParekoyBot.java:4962
+"choose_format"	ParekoyBot.java:4963
+"🎧 \"{0}\" — {1} tracks."	ParekoyBot.java:4964
+"Download as Audio or Video?"	ParekoyBot.java:4964
+"  1 — Audio (MP3 128kbps)"	ParekoyBot.java:4964
+"  2 — Video (MP4)"	ParekoyBot.java:4964
+"audio"	ParekoyBot.java:4970,Radio.java:294,Radio.java:298,SongKey.java:39
+"video"	ParekoyBot.java:4971,ParekoyBot.java:5030,SongKey.java:39
+"Please reply 1 (Audio), 2 (Video), or 0 to cancel."	ParekoyBot.java:4972
+"confirm_download"	ParekoyBot.java:4976
+"📦 \"{0}\" — {1} track{2} ({3})."	ParekoyBot.java:4977
+"Estimated size: ~{4}"	ParekoyBot.java:4977
+"Are you sure you want to download and upload to the server?"	ParekoyBot.java:4977
+"  1 — Yes"	ParekoyBot.java:4977
+"Audio/MP3"	ParekoyBot.java:4978
+"Video/MP4"	ParekoyBot.java:4978
+"Please reply 1 (Yes) or 0 (Cancel)."	ParekoyBot.java:4983
+"⏳ A playlist download is already running. Please wait."	ParekoyBot.java:4985
+"⏳ Downloading {0} track{1} from \"{2}\" as {3}..."	ParekoyBot.java:5001
+"Audio (MP3)"	ParekoyBot.java:5002
+"Video (MP4)"	ParekoyBot.java:5002
+"track_{0}"	ParekoyBot.java:5017,ParekoyBot.java:5021
+"❌ No tracks from \"{0}\" could be downloaded."	ParekoyBot.java:5046
+"{0}_{1}.zip"	ParekoyBot.java:5049
+"Error downloading playlist: {0}"	ParekoyBot.java:5055
+"zip"	ParekoyBot.java:5067,ParekoyBot.java:6591
+"✅ Downloaded {0}/{1} track{2} from \"{3}\"."	ParekoyBot.java:5069
+"📦 Uploaded: {4} ({5} MB)"	ParekoyBot.java:5069
+"⚠ {0} track{1} failed to download."	ParekoyBot.java:5071
+"parekoy-dlp"	ParekoyBot.java:5076
+"tmp_{0}.mp3"	ParekoyBot.java:5102
+" (admin)"	ParekoyBot.java:5188
+" person"	ParekoyBot.java:5230,ParekoyBot.java:5382
+" people"	ParekoyBot.java:5230,ParekoyBot.java:5382
+". If it has a password, put it in the Channel password box"	ParekoyBot.java:5242
+"nobody else is in any channel"	ParekoyBot.java:5286
+"people per channel: "	ParekoyBot.java:5287
+"root (channel {0})"	ParekoyBot.java:5299
+"{0}(channel {1})"	ParekoyBot.java:5301
+"channel {0}"	ParekoyBot.java:5303,Premium.java:519
+"waiting: fw is following {0}"	ParekoyBot.java:5319
+"no answer from the server"	ParekoyBot.java:5326
+"staying in {0}: the bot is muted on the server"	ParekoyBot.java:5330
+" (this account only sees its own channel)"	ParekoyBot.java:5335
+"staying in {0}: the bot was brought here (by fw or by someone) and people are here; {1}"	ParekoyBot.java:5342
+"staying in {0} for now: the bot was brought here (by fw or by someone); it waits a little before leaving an empty channel"	ParekoyBot.java:5347
+"staying in {0} ({1}); {2}"	ParekoyBot.java:5373
+"1 person"	ParekoyBot.java:5374
+"{0} people"	ParekoyBot.java:5374
+"{0} here, the most of any channel"	ParekoyBot.java:5374
+"nobody is in another channel"	ParekoyBot.java:5375
+"can't move: {0} refused the bot a moment ago; {1}"	ParekoyBot.java:5379
+"{0} there"	ParekoyBot.java:5382
+"nobody is in a channel"	ParekoyBot.java:5383
+"no channel"	ParekoyBot.java:5384
+"the join wasn't sent"	ParekoyBot.java:5390
+"Parekoy Android {0}"	ParekoyBot.java:5444
+"New in 1.9: the app and the bot's messages follow the phone's language (about 75 languages, with English when the phone's language isn't one of them). The owner can pick another language in More options, Language, for the whole app or for one server. Commands stay the same in every language"	ParekoyBot.java:5444
+"New in 1.9: fl searches and plays Filo videos (ifilo.net); nn and bb go through the results, and a Filo link plays too (filo works too)"	ParekoyBot.java:5444
+"New in 1.9: ffmpeg, the music decoder, no longer crashes each time a song ends or stops (seen on some Samsung phones). It never stopped the music, but it filled the crash reports"	ParekoyBot.java:5444
+"New in 1.8.1: fixes the crash right after a Gemini voice chat (gm) starts with no music playing. ah plays the Ahangify songs that failed with \"Ahangify has no file for this song (404)\": the bot now asks Ahangify for the song the way its own player does, with your account. If a copy can't play, it tries up to 3 copies with the same name and says how many it tried. If Ahangify still fails, send ahangify_debug.log from the Parekoy folder"	ParekoyBot.java:5444
+"New in 1.8: gm starts a voice chat with Gemini, Google's AI, right in this channel: everyone here can talk to it and hear its answers, and the music goes down while it's on. gm stop ends it. The bot's owner adds a Google AI (Gemini) API key in the app first (More options, Gemini API key)"	ParekoyBot.java:5444
+"New in 1.7: ap now searches and plays Aparat videos, like YouTube; Aparat Music songs moved to apm. ah plays Ahangify songs that used to fail with \"isn't on Ahangify any more\", and says the real reason when a song can't play"	ParekoyBot.java:5444
+"New in 1.6.1: the static (crackle) that 1.6 added to the music is fixed. If the sound is ever wrong, send parekoy_audio.log from the Parekoy folder: it notes the sound every 10 seconds"	ParekoyBot.java:5444
+"New in 1.6: cleaner, fuller sound, above all with the equalizer: every preset re-tuned and kept as loud as Flat, a smoother Dolby Atmos-style preset (an effect, not real Atmos), and no more crackle or crunch at v70 to v100"	ParekoyBot.java:5444
+"New in 1.5.1: no more silence with a short crossfade (xf 0 to 3); a slow or broken new song never fades the music out; t shows the right time during a fade"	ParekoyBot.java:5444
+"New in 1.5: anything that starts a new song or station (p, u, ap, ah, rf, nn, bb, n, b, s...) never stops the music: the song playing keeps going until the new one is ready, then fades out as the new one fades in, over your crossfade time (xf)"	ParekoyBot.java:5444
+"p <song or YouTube link> - play now (empties the queue; nn and bb go through the search results); a search with \"live\" plays a live stream"	ParekoyBot.java:5444
+"p alone - resume if paused, or start the song that's playing again"	ParekoyBot.java:5444
+"x - pause or resume"	ParekoyBot.java:5444
+"u <link> - play any link: YouTube, radio stream, audio file, other sites. A YouTube playlist link asks: play, add to a playlist or save as new. When it ends, the queue comes back and the song it cut off goes on where it stopped"	ParekoyBot.java:5444
+"q <song> - add to the end of the queue (the song that's playing is number 1); q alone shows the queue"	ParekoyBot.java:5444
+"pn <song or link> - play next: puts it at the top of the queue, right after the song that's playing (a playlist link goes in as a block, in order; with nothing playing, it plays now)"	ParekoyBot.java:5444
+"pq - play the queue; pq <number> plays that song in the queue"	ParekoyBot.java:5444
+"qd <number> - remove a song from the queue"	ParekoyBot.java:5444
+"m 2/3/4 - play once / repeat one / repeat all; m alone shows the mode"	ParekoyBot.java:5444
+"sh - shuffle on or off"	ParekoyBot.java:5444
+"xf <seconds> - crossfade between songs (10 by default, 0 turns it off); xf alone shows it. It's also how long a new song or station takes to blend in over the one playing (0: a quick 0.3-second fade)"	ParekoyBot.java:5444
+"n - next song in the queue (like s; with nothing left and autoplay on, autoplay picks one)"	ParekoyBot.java:5444
+"b - back to the song that played before; n then comes back to the song you left"	ParekoyBot.java:5444
+"nn - next search result (empties the queue; with radio on: the next station)"	ParekoyBot.java:5444
+"bb - back one search result (with radio on: the station before)"	ParekoyBot.java:5444
+"s - stop this song: it leaves the queue and the next one plays (after x it loads paused, until x)"	ParekoyBot.java:5444
+"ss - stop and empty the queue"	ParekoyBot.java:5444
+"ytm - YouTube Music: searches and autoplay play official Topic songs only (saved for this server)"	ParekoyBot.java:5444
+"yt - back to regular YouTube searches"	ParekoyBot.java:5444
+"un - autoplay on or off: when the queue runs out, keeps playing YouTube's suggestions for the song, by different artists"	ParekoyBot.java:5444
+"rf <station> - play an FM radio station, e.g. rf wish 107.5"	ParekoyBot.java:5444
+"dl - upload the song that's playing to this channel's files as an MP3"	ParekoyBot.java:5444
+"fw - I follow you to whatever channel you go to; fw <name> follows someone else; fw off stops"	ParekoyBot.java:5444
+"Auto follow: when the server's Channel box is empty, I go to the channel with the most people (fw comes first)"	ParekoyBot.java:5444
+"il <search or bilibili.tv link> - play from Bilibili.tv; nn plays the next result (bili works too)"	ParekoyBot.java:5444
+"ap <search or Aparat link> - search and play Aparat videos, like YouTube (Persian or English words); nn and bb go through the results (aparat works too)"	ParekoyBot.java:5444
+"apm <search or Aparat Music link> - search and play songs from Aparat Music; nn and bb go through the results (aparatmusic works too)"	ParekoyBot.java:5444
+"fl <search or Filo link> - search and play Filo videos (ifilo.net; Persian or English words); nn and bb go through the results (filo works too)"	ParekoyBot.java:5444
+"ah <search or Ahangify link> - play full songs from Ahangify (needs an Ahangify account on the phone: More options, Ahangify account); nn and bb go through the results (ahangify works too)"	ParekoyBot.java:5444
+"pl - list playlists; pl <number> plays one"	ParekoyBot.java:5444
+"ad - add the song that's playing to a playlist"	ParekoyBot.java:5444
+"pln <name> - make a new playlist"	ParekoyBot.java:5444
+"del - remove a song from a playlist"	ParekoyBot.java:5444
+"glp - send a playlist file to the channel"	ParekoyBot.java:5444
+"dlp - download a playlist as a zip of MP3s or MP4s and upload it to the channel"	ParekoyBot.java:5444
+"wp - download a Wattpad story as TXT or EPUB, by email, Telegram or upload to this channel (cancel stops it)"	ParekoyBot.java:5444
+"ly <title> - get lyrics as a TXT file, by upload to this channel, email or Telegram (Song by Artist or Artist - Song works best; ly alone uses your last p search; cancel stops it)"	ParekoyBot.java:5444
+"ai <question> - ask the AI"	ParekoyBot.java:5444
+"gm - talk to Gemini by voice in this channel: everyone in the channel is heard and Gemini answers out loud (in your language); the music goes down while it's on. gm stop ends it (anyone in the channel can); it also ends after 2 minutes with nobody talking, or when everyone leaves. gemini and gemini stop work too. Needs the owner's Gemini API key in the app (More options, Gemini API key): a free key from aistudio.google.com works but has limits, and Google may charge for use beyond the free allowance. Gemini isn't offered in some countries (Iran, for example) without a VPN"	ParekoyBot.java:5444
+"v <0-250> - volume; v alone shows it"	ParekoyBot.java:5444
+"np - what's playing"	ParekoyBot.java:5444
+"2 to 10 - request that many songs at once (2 Double, 3 Triple, 4 Quad): just you, or a shared playlist where everyone in this channel takes turns (skip passes)"	ParekoyBot.java:5444
+"ded or ded <name> - dedicate a song to someone, with a message that's sent when it plays"	ParekoyBot.java:5444
+"j <seconds> - jump to that point in the song, e.g. j 90 goes to 1:30"	ParekoyBot.java:5444
+"+ or +<seconds> - skip ahead (15 seconds by default); - or -<seconds> goes back"	ParekoyBot.java:5444
+"t - where the song is and how long it is"	ParekoyBot.java:5444
+"ct - the title of the song that's playing"	ParekoyBot.java:5444
+"oras or c - say the time now (needs a voice pack in Parekoy/Bot Clock)"	ParekoyBot.java:5444
+"pm <name> <message> - send someone a private message; if they're offline, they get it when they log in"	ParekoyBot.java:5444
+"lc - lock your channel: anyone who walks in is sent back and you answer 1/Y or 2/N"	ParekoyBot.java:5444
+"ulc - unlock your channel (the owner or an admin)"	ParekoyBot.java:5444
+"tl <name> - hand your channel lock to someone in the channel"	ParekoyBot.java:5444
+"Admins only (the server's Bot admins box):"	ParekoyBot.java:5444
+"st <text> - set the bot's status; st alone clears it (no status while nothing plays). It shows in the app's Edit server too"	ParekoyBot.java:5444
+"cm - channel messages: cm on sends my replies to requests made by private message to the channel instead (song requests, queued and coming-up notes, now playing, search results); cm off goes back to private messages (the default). Errors, help, pm, playlists, AI chats, menus and admin replies always stay private. Saved for this server"	ParekoyBot.java:5444
+"cn <name> - change the bot's nickname now; cn alone goes back to Parekoy. Saved for this server"	ParekoyBot.java:5444
+"bm <message> - send a broadcast message to the whole server (the bot's account needs the broadcast right)"	ParekoyBot.java:5444
+"setmotd <text> - set the MOTD, the greeting for people who come in; setmotd off turns it off; setmotd alone shows it. Saved for this server"	ParekoyBot.java:5444
+"cl - list the languages for the bot's messages; cl <number or name> picks one (English, or a translation file in the Parekoy language folder). Saved for this server"	ParekoyBot.java:5444
+"lock - lock the bot to admins only (type lock again, or unlock, to unlock)"	ParekoyBot.java:5444
+"unlock - unlock the bot"	ParekoyBot.java:5444
+"jail <name> <minutes> [reason] - put someone in the jail channel"	ParekoyBot.java:5444
+"unjail <name> [reason] - let someone out of jail early"	ParekoyBot.java:5444
+"jailtime <name> <+/-minutes> <reason> - add or take away jail time"	ParekoyBot.java:5444
+"jailed - who's in jail and for how long"	ParekoyBot.java:5444
+"filter - how many banned words were loaded and from where (filter reload reads the file again)"	ParekoyBot.java:5444
+"br - bring the people in other channels to your channel (one channel: at once; more: pick one or move all). bring, rb and rootmove work too"	ParekoyBot.java:5444
+"rv - move you to where the people are (one channel: at once; more: pick one)"	ParekoyBot.java:5444
+"k <off/1/5/30/60> - say the time every 1, 5, 30 or 60 minutes; k alone shows it (saved for this server)"	ParekoyBot.java:5444
+"tm - list the voice packs in Parekoy/Bot Clock; tm <number> or tm1, tm2... picks one; tmm goes back to Time"	ParekoyBot.java:5444
+"gltt - upload a .tt file for this server and your account to this channel's files (deleted after 3 minutes)"	ParekoyBot.java:5444
+"rs - restart the bot (asks for a delay and a reason, then reconnects; the song pauses and goes on where it stopped)"	ParekoyBot.java:5444
+"qq - quit: the bot stops, and 2 seconds later the app closes with every server (quit, qt and exit work too)"	ParekoyBot.java:5444
+"gl - get the link of what's playing (YouTube page, radio stream or Bilibili page)"	ParekoyBot.java:5444
+"cr - credits"	ParekoyBot.java:5444
+"🔎 Getting {0}..."	ParekoyBot.java:5575
+"❌ Could not play {0}: {1}"	ParekoyBot.java:5619
+" (live)"	ParekoyBot.java:5629
+" paused (s after x)"	ParekoyBot.java:5629
+"❌ Could not keep playing {0}."	ParekoyBot.java:5711
+"❌ Could not keep playing {0}. {1} plays on."	ParekoyBot.java:5727
+"no working stream ({0})"	ParekoyBot.java:5752
+"no official song found on YouTube Music"	ParekoyBot.java:5777
+"Bilibili.tv won't play this video from this phone's location"	ParekoyBot.java:5790
+"⏳ Fetching playlist/album tracks to queue..."	ParekoyBot.java:5801
+"Queue error: {0}"	ParekoyBot.java:5810,ParekoyBot.java:5845
+"📋 Added {0} tracks from \"{1}\" to queue."	ParekoyBot.java:5821
+"Okay, {0}, your requested song \"{1}\" is on number {2}. Please wait."	ParekoyBot.java:5853
+" (not by: {0})"	ParekoyBot.java:5945
+"no new YouTube Music song found for autoplay"	ParekoyBot.java:5955
+"the Mix"	ParekoyBot.java:5963
+"the Mix of an earlier song"	ParekoyBot.java:5967
+"the Mix of {0}"	ParekoyBot.java:5977
+"the Mix (no other artist left)"	ParekoyBot.java:5986
+"a search"	ParekoyBot.java:5994
+"no related song left that wasn't played already"	ParekoyBot.java:5998
+"the search provider changed while picking"	ParekoyBot.java:6005
+"Autoplay"	ParekoyBot.java:6125,ParekoyBot.java:6156
+"collect"	ParekoyBot.java:6184,ParekoyBot.java:6668,ParekoyBot.java:6744
+"every {0} min"	ParekoyBot.java:6236
+"🕒 Auto time announcement: every {0} minutes"	ParekoyBot.java:6250
+"🕒 Auto time announcement: OFF"	ParekoyBot.java:6251
+"Usage: k <off/1/5/30/60> — announces the time every so often (every X minutes). 'off' to disable."	ParekoyBot.java:6262
+"✅ Auto time announcement: every {0} minutes"	ParekoyBot.java:6268
+"✅ Auto time announcement: OFF"	ParekoyBot.java:6268
+"❌ There's no such pack. Use 'tm' to see the list."	ParekoyBot.java:6278
+"✅ Time voice pack changed: {0}"	ParekoyBot.java:6283
+"⚠ '{0}' was selected, but no clips were detected in it — make sure it has hrsXX/minXX.mp3 files inside."	ParekoyBot.java:6284
+"Usage: pm <name> <message>"	ParekoyBot.java:6381
+"⏳ '{0}' is offline or not found. The message will be delivered when they come online."	ParekoyBot.java:6405
+"⚠ You can't PM yourself."	ParekoyBot.java:6409
+"Message from {0}:"	ParekoyBot.java:6410
+"✅ Message sent to {0}."	ParekoyBot.java:6411
+"Message from {0} (sent while you were offline):"	ParekoyBot.java:6426
+"⚠ Error: I can't find your channel."	ParekoyBot.java:6433
+"⚠ You can't lock the root channel."	ParekoyBot.java:6436
+"⚠ This channel is already locked by someone else. Only the owner or an admin can unlock it."	ParekoyBot.java:6440
+"Channel locked. Anyone who wants to join will need to ask you first (Y/N). Type 'ulc' to unlock."	ParekoyBot.java:6447
+"⚠ This channel isn't locked."	ParekoyBot.java:6453
+"⚠ Only the channel owner ({0}) or an admin can {1}"	ParekoyBot.java:6455
+"unlock it."	ParekoyBot.java:6455
+"transfer it."	ParekoyBot.java:6455
+"Channel unlocked. Anyone can join freely now."	ParekoyBot.java:6460
+"Usage: tl <name> — hands the channel lock over to someone else in this channel."	ParekoyBot.java:6465
+"❌ '{0}' isn't in this channel. The lock can only go to someone already inside."	ParekoyBot.java:6472
+"⚠ {0} is already the owner."	ParekoyBot.java:6473
+"✅ Lock transferred to {0}."	ParekoyBot.java:6481
+"{0} transferred the channel lock to you. You will approve or deny anyone who wants to join (Y/N). Type 'ulc' to unlock."	ParekoyBot.java:6482
+"This channel is locked. I've asked {0} if you can come in. Please wait."	ParekoyBot.java:6516
+"{0} wants to join your locked channel."	ParekoyBot.java:6517
+"Reply with:"	ParekoyBot.java:6517
+"1/Y — Allow"	ParekoyBot.java:6517
+"2/N — Deny"	ParekoyBot.java:6517
+"Denied."	ParekoyBot.java:6534
+"Sorry, your request to join was denied."	ParekoyBot.java:6535
+"The channel isn't locked anymore."	ParekoyBot.java:6540
+"That person has logged out."	ParekoyBot.java:6541
+"Allowed. They've been moved in."	ParekoyBot.java:6546
+"Your request was approved. Welcome in!"	ParekoyBot.java:6547
+"❌ Couldn't make the .tt file: {0}"	ParekoyBot.java:6580
+" not found"	ParekoyBot.java:6581
+" found"	ParekoyBot.java:6581
+"✅ '{0}' is now in this channel's files{1}"	ParekoyBot.java:6592
+"It will be deleted automatically after 3 minutes, so download it right away."	ParekoyBot.java:6592
+" (without a password: I couldn't read your account's password)."	ParekoyBot.java:6592
+"first"	ParekoyBot.java:6605
+"second"	ParekoyBot.java:6605
+"third"	ParekoyBot.java:6605
+"fourth"	ParekoyBot.java:6605
+"fifth"	ParekoyBot.java:6605
+"sixth"	ParekoyBot.java:6606
+"seventh"	ParekoyBot.java:6606
+"eighth"	ParekoyBot.java:6606
+"ninth"	ParekoyBot.java:6606
+"tenth"	ParekoyBot.java:6606
+"How would you like your request message to be delivered?"	ParekoyBot.java:6607
+"1 - Broadcast message (sent to everyone on the server)"	ParekoyBot.java:6607,ParekoyBot.java:7067
+"2 - Channel message (sent to this channel only)"	ParekoyBot.java:6607,ParekoyBot.java:7067
+"Reply 1 or 2, or 0 to cancel."	ParekoyBot.java:6607,ParekoyBot.java:6638,ParekoyBot.java:7067
+"the request"	ParekoyBot.java:6611
+"Please reply 1 (Broadcast message), 2 (Channel message), or 0 to cancel."	ParekoyBot.java:6612
+"Double"	ParekoyBot.java:6618
+"Triple"	ParekoyBot.java:6619
+"Quad"	ParekoyBot.java:6620
+"Five Song Request"	ParekoyBot.java:6621
+"{0} Song Request"	ParekoyBot.java:6622
+"zero"	ParekoyBot.java:6627
+"one"	ParekoyBot.java:6627
+"two"	ParekoyBot.java:6627
+"three"	ParekoyBot.java:6627
+"four"	ParekoyBot.java:6627
+"five"	ParekoyBot.java:6627
+"six"	ParekoyBot.java:6627
+"seven"	ParekoyBot.java:6627
+"eight"	ParekoyBot.java:6627
+"nine"	ParekoyBot.java:6628
+"ten"	ParekoyBot.java:6628
+"eleven"	ParekoyBot.java:6628
+"twelve"	ParekoyBot.java:6628
+"thirteen"	ParekoyBot.java:6628
+"fourteen"	ParekoyBot.java:6628
+"fifteen"	ParekoyBot.java:6628
+"sixteen"	ParekoyBot.java:6629
+"seventeen"	ParekoyBot.java:6629
+"eighteen"	ParekoyBot.java:6629
+"nineteen"	ParekoyBot.java:6629
+"twenty"	ParekoyBot.java:6629
+"Welcome to {0}. How would you like to take requests?"	ParekoyBot.java:6638
+"1 - Just me"	ParekoyBot.java:6638
+"2 - Shared playlist (everyone in this channel takes turns)"	ParekoyBot.java:6638
+"Please confirm your {0} songs:"	ParekoyBot.java:6645
+"Reply 1 to confirm."	ParekoyBot.java:6647
+"To change a song, reply c1 to c"	ParekoyBot.java:6648
+" (for example, c2 changes the second song)."	ParekoyBot.java:6648
+"❌ Request cancelled."	ParekoyBot.java:6665
+"Please give me your {0} song."	ParekoyBot.java:6668,ParekoyBot.java:6675,ParekoyBot.java:6745
+"Please reply 1 (Just me), 2 (Shared playlist), or 0 to cancel."	ParekoyBot.java:6670
+"confirm"	ParekoyBot.java:6676,ParekoyBot.java:6693,ParekoyBot.java:6853,ParekoyBot.java:6876
+"delivery"	ParekoyBot.java:6680,ParekoyBot.java:6862
+"change"	ParekoyBot.java:6683,ParekoyBot.java:6865
+"Please give me your new {0} song."	ParekoyBot.java:6685
+"Reply 1 to confirm, c1 to c{0} to change a song, or 0 to cancel."	ParekoyBot.java:6688,ParekoyBot.java:6870
+"broadcast"	ParekoyBot.java:6698,ParekoyBot.java:6882,ParekoyBot.java:7075
+"channel"	ParekoyBot.java:6699,ParekoyBot.java:6883,ParekoyBot.java:7076
+"⏳ Preparing your {0} requests..."	ParekoyBot.java:6702
+"A shared playlist is already in progress. Please wait until it finishes."	ParekoyBot.java:6736
+"You are the only user in this channel, so this will be a solo request."	ParekoyBot.java:6745
+"Shared {0}: there are {1} users in this channel. We will collect {2} songs, taking turns. {3} goes first."	ParekoyBot.java:6757
+"{4}, please give me your {5} song. (Say skip to pass.)"	ParekoyBot.java:6757
+"Progress: {0} of {1} songs. Given so far: {2}."	ParekoyBot.java:6778
+"❌ Shared playlist cancelled because the host left the channel."	ParekoyBot.java:6785
+"❌ Shared playlist cancelled — no one is left in the channel."	ParekoyBot.java:6795
+"{0}, please give me your {1} song. (Say skip to pass.)"	ParekoyBot.java:6799
+"❌ Shared playlist cancelled — no one is giving songs."	ParekoyBot.java:6806
+"did not respond in time"	ParekoyBot.java:6818
+"Please confirm the {0} songs:"	ParekoyBot.java:6823
+", reply 1 to confirm, c1 to c"	ParekoyBot.java:6826
+" to change a song, or 0 to cancel."	ParekoyBot.java:6827
+"❌ Shared playlist cancelled."	ParekoyBot.java:6840,ParekoyBot.java:6860
+"passed"	ParekoyBot.java:6841
+"{0} has given the {1} song request. The title is: \"{2}\"."	ParekoyBot.java:6848
+"All {1} songs are in!"	ParekoyBot.java:6855
+"Please give me the new {0} song."	ParekoyBot.java:6867
+"⏳ Preparing the {0} requests..."	ParekoyBot.java:6889
+"❌ I couldn't find any of your songs. Please try again."	ParekoyBot.java:6945
+"⚠ I couldn't find: "	ParekoyBot.java:6947
+"{0} and {1}"	ParekoyBot.java:6956
+"Shared Playlist — here are the requests of "	ParekoyBot.java:6957
+"Here are the requests of "	ParekoyBot.java:6961
+"Enjoy while listening to your request."	ParekoyBot.java:6964
+"playing now"	ParekoyBot.java:6972,ParekoyBot.java:7107
+"queued next"	ParekoyBot.java:6972,ParekoyBot.java:7107
+"▶ Now playing \"{0}\".{1}"	ParekoyBot.java:6977
+" The other {0} song{1} will play next."	ParekoyBot.java:6978
+"✅ Queued your {0} song{1} as the next songs, in order."	ParekoyBot.java:6988
+"ask_song"	ParekoyBot.java:7037,ParekoyBot.java:7056
+"What song would you like to dedicate to {0}? (Reply 0 to cancel.)"	ParekoyBot.java:7039,ParekoyBot.java:7057
+"ask_recipient"	ParekoyBot.java:7041
+"Who would you like to dedicate a song to? (Reply 0 to cancel.)"	ParekoyBot.java:7042
+"❌ Dedication cancelled."	ParekoyBot.java:7052
+"What is your message for {0}? (Reply 0 to cancel.)"	ParekoyBot.java:7062
+"ask_delivery"	ParekoyBot.java:7066
+"How would you like your dedication message to be delivered?"	ParekoyBot.java:7067
+"⏳ Looking up \"{0}\"... it'll be queued as a dedication to {1}."	ParekoyBot.java:7080
+"Dedicate error: {0}"	ParekoyBot.java:7102
+"▶ Now playing \"{0}\" — dedicated by {1} to {2}."	ParekoyBot.java:7111
+"✅ Queued \"{0}\" as the next song — dedicated by {1} to {2}."	ParekoyBot.java:7119
+"Song Dedication"	ParekoyBot.java:7130
+"From: "	ParekoyBot.java:7131
+"Someone"	ParekoyBot.java:7131,ParekoyBot.java:7132
+"Message: "	ParekoyBot.java:7133
+"Now playing: "	ParekoyBot.java:7134
+"Time: 00:00 / 00:00"	ParekoyBot.java:7159,ParekoyBot.java:7161
+"Time: {0} (Live)"	ParekoyBot.java:7161
+"Time: {0} / {1} (Remaining: {2})"	ParekoyBot.java:7163
+"Usage: + 30 (or +30) — skips ahead 30 seconds; + alone skips 15"	ParekoyBot.java:7174
+"Usage: - 30 (or -30) — goes back 30 seconds; - alone goes back 15"	ParekoyBot.java:7175
+"Usage: j 90 (jumps to 1:30; the number is seconds)"	ParekoyBot.java:7176
+"⚠ This is a live stream, so it can't jump or skip."	ParekoyBot.java:7181
+"⏩ Jumped to {0}:{1}"	ParekoyBot.java:7212
+"Welcome {0}, {1}"	ParekoyBot.java:7236
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"	Player.java:55
+"loudnorm=I=-14:TP=-1.5:LRA=11"	Player.java:56
+"asetnsamples=n=4096:p=0"	Player.java:64
+"aresample=48000:resampler=soxr:precision=24"	Player.java:66
+"aresample=48000:filter_size=128:phase_shift=12:cutoff=0.98:linear_interp=1"	Player.java:68
+"parekoy_audio.log"	Player.java:193
+"SWITCHED TO LIGHT PATH: {0}"	Player.java:204
+"soxr"	Player.java:223
+"swr"	Player.java:223
+" (light path on)"	Player.java:223
+"ffmpeg couldn't keep up ({0} underruns in 10 s)"	Player.java:235
+"parekoy_audio.old.log"	Player.java:247
+"BotClockVoice"	Player.java:402
+"Bot Clock voice"	Player.java:430
+"Gemini voice"	Player.java:431
+"live sound"	Player.java:432
+"voice-only sound stopped"	Player.java:442
+"it stopped sending (nothing for {0} s)"	Player.java:588
+"it didn't start (no audio came in {0} s)"	Player.java:598
+" (it wasn't ready in time to fade, so it starts after)"	Player.java:635
+"parekoy.test.songSeconds"	Player.java:663
+"parekoy.test.liveCut"	Player.java:664
+"level+verbose"	Player.java:673
+"-nostats"	Player.java:673,Player.java:677
+"level+info"	Player.java:677
+"-cookies"	Player.java:685
+"-reconnect_streamed"	Player.java:687
+"-reconnect_on_network_error"	Player.java:693
+"-rw_timeout"	Player.java:694
+"-http_proxy"	Player.java:697
+"hls"	Player.java:704,Radio.java:274
+"-extension_picky"	Player.java:705
+"-seekable"	Player.java:712
+"pipe:1"	Player.java:730,TimeClock.java:170
+"no audio came in {0} s"	Player.java:765
+"the player stopped without ending the song ({0})"	Player.java:771
+"ffmpeg sent no audio for {0} (the stream stalled or its link ran out)"	Player.java:773
+"TeamTalk took no audio for {0} (queue {1} ms)"	Player.java:774
+"-progress"	Player.java:793
+"pipe:2"	Player.java:793
+"-stats_period"	Player.java:793
+"pid"	Player.java:805,Player.java:808
+"ffmpeg"	Player.java:818
+"(hidden)"	Player.java:822
+"destroyForcibly"	Player.java:845
+"parekoy-player-{0}"	Player.java:920
+"the station stopped sending audio"	Player.java:1009
+"the live stream stopped sending audio"	Player.java:1037
+"ffmpeg code {0}"	Player.java:1042
+"the stream ended at {0} s of {1} s{2}"	Player.java:1046
+"ffmpeg gave no audio (code {0})"	Player.java:1072
+"the stream broke off ({0})"	Player.java:1080
+"ffmpeg-stderr"	Player.java:1156
+"mix: no block from {0} at mixPos {1}"	Player.java:1286
+"nothing sent yet"	Player.java:1324
+"paused or off the server"	Player.java:1324
+"resend: no block from {0} at mixPos {1} hold {2}"	Player.java:1356
+"Resumed (x): new TeamTalk stream, "	Player.java:1559
+"Back on the server: new TeamTalk stream, "	Player.java:1559
+" ({0} ms that listeners hadn't heard yet are sent again)"	Player.java:1561
+"feed {0} id={1} lead={2} wall={3} evtQ={4} age={5}"	Player.java:1599
+"insP {0} id={1} lead={2} wall={3} evtQ={4} age={5}"	Player.java:1637
+"{0}.json"	Playlists.java:45
+"can't make the folder {0}"	Playlists.java:50
+"Playlist '{0}' already exists."	Playlists.java:95
+"Already in {0}: \"{1}\""	Playlists.java:115
+"{0}.json.tmp"	Playlists.java:185
+"can't replace {0}"	Playlists.java:189
+"null"	Playlists.java:197,Playlists.java:239
+"true"	Playlists.java:199
+"false"	Playlists.java:199
+"This server is in a Merge Server bridge right now. Stop the bridge first."	Premium.java:80
+"Listen mode: ON (channel audio goes to this phone's speaker, volume {0})"	Premium.java:85
+"Listen mode: OFF"	Premium.java:86
+"listen-pump"	Premium.java:116
+"mic"	Premium.java:123
+"Mic Talk-Through: ON (gain {0}%)"	Premium.java:140
+"Mic Talk-Through: OFF"	Premium.java:140
+"Select TWO different servers."	Premium.java:171
+"Both servers must be CONNECTED (Running) before merging/bridging."	Premium.java:173
+"One of the servers is already bridged to another server. Unbridge that one first."	Premium.java:176
+"One of the servers is in Listen Mode (personal headphones) — turn that off first before bridging, since they share the same slot."	Premium.java:178
+"Server Bridge (Merge Server) ENABLED between '{0}' and '{1}'."	Premium.java:190
+"'{0}' and '{1}' have been merged/bridged."	Premium.java:198
+"There's no active bridge here."	Premium.java:204,Premium.java:224,Premium.java:236
+"MUTED"	Premium.java:244
+"UNMUTED"	Premium.java:244
+"listen-{0}"	Premium.java:359
+"bridge-{0}"	Premium.java:365
+"Server rejected it."	Premium.java:430
+"Private message from {0}: {1}"	Premium.java:439
+"Channel message from {0}: {1}"	Premium.java:442
+"{0} has logged in"	Premium.java:447
+"{0} has logged out"	Premium.java:454
+"{0} has left the channel and joined {1}"	Premium.java:465
+"{0} has joined {1}"	Premium.java:467
+"The command could not be sent (not connected?)."	Premium.java:496
+"[{0}] {1} → You (PM): {2}"	Premium.java:529
+"[{0}] You → {1}: {2}"	Premium.java:529
+"🗣️ Talking"	Premium.java:572
+"🔈 Not speaking"	Premium.java:572
+"🔇 Muted"	Premium.java:573
+"MSG: {0}"	Premium.java:574
+"(no name)"	Premium.java:603,Premium.java:617
+"🤖 {0} (bot is here)"	Premium.java:604
+"That user is not in a channel."	Premium.java:667
+"Released."	Premium.java:695
+"subscribed to"	Premium.java:715
+"unsubscribed from"	Premium.java:715
+"You can hear {0} again."	Premium.java:716
+"You won't hear {0} anymore."	Premium.java:716
+"The bot is not in a channel."	Premium.java:741
+"Could not find an online user matching '{0}'."	Premium.java:747
+"socks5"	ProxyBridge.java:33
+"http"	ProxyBridge.java:33,ProxyBridge.java:43,ProxyBridge.java:59
+"SOCKS5 "	ProxyBridge.java:40
+"HTTP "	ProxyBridge.java:40
+" (with login)"	ProxyBridge.java:40
+"Proxy on for YouTube: {0}"	ProxyBridge.java:63
+"Proxy off"	ProxyBridge.java:63
+"http://127.0.0.1:{0}"	ProxyBridge.java:84
+"youtube.com"	ProxyBridge.java:92
+"youtu.be"	ProxyBridge.java:92
+"googlevideo.com"	ProxyBridge.java:92
+"ytimg.com"	ProxyBridge.java:92
+"ggpht.com"	ProxyBridge.java:92
+"youtube-nocookie.com"	ProxyBridge.java:93
+"youtubei.googleapis.com"	ProxyBridge.java:93
+"youtube.googleapis.com"	ProxyBridge.java:93
+"googleusercontent.com"	ProxyBridge.java:93
+"parekoy-proxy"	ProxyBridge.java:112
+"Proxy: could not open the local proxy: {0}"	ProxyBridge.java:117
+"parekoy-proxy-conn"	ProxyBridge.java:125
+"HTTP/1.1 502 Bad Gateway\r"	ProxyBridge.java:185
+"Content-Type: text/plain\r"	ProxyBridge.java:185
+"Connection: close\r"	ProxyBridge.java:185
+"proxy: {0}"	ProxyBridge.java:185
+"can't reach the proxy {0}:{1} ({2})"	ProxyBridge.java:199
+"CONNECT {0}:{1} HTTP/1.1\r"	ProxyBridge.java:215
+"Host: {2}:{3}\r"	ProxyBridge.java:215
+"Proxy-Authorization: Basic "	ProxyBridge.java:218
+"the proxy closed the connection"	ProxyBridge.java:224
+"the proxy wants a username and password, or the ones given are wrong (407)"	ProxyBridge.java:228
+"the proxy refused: {0}"	ProxyBridge.java:229
+"that isn't a SOCKS5 proxy"	ProxyBridge.java:237
+"the proxy wants a username and password"	ProxyBridge.java:239,ProxyBridge.java:248
+"the proxy didn't accept the username and password"	ProxyBridge.java:246
+"the proxy didn't accept the login method"	ProxyBridge.java:248
+"the proxy gave a wrong answer"	ProxyBridge.java:259
+"general failure"	ProxyBridge.java:261
+"not allowed"	ProxyBridge.java:261
+"network unreachable"	ProxyBridge.java:261
+"host unreachable"	ProxyBridge.java:261
+"connection refused"	ProxyBridge.java:262
+"TTL expired"	ProxyBridge.java:262
+"command not supported"	ProxyBridge.java:262
+"address type not supported"	ProxyBridge.java:262
+"the proxy couldn't reach {0}: {1}"	ProxyBridge.java:263
+"Enter the proxy's host and port first."	ProxyBridge.java:271
+"www.youtube.com"	ProxyBridge.java:273,ProxyBridge.java:275
+"Works: YouTube answered through the proxy in {0} ms."	ProxyBridge.java:285
+"The proxy connected, but YouTube answered: {0}"	ProxyBridge.java:286
+"nothing"	ProxyBridge.java:286
+"Doesn't work: the proxy didn't answer in time. Check that the type (HTTP or SOCKS5) is the right one for it."	ProxyBridge.java:289
+"Doesn't work: {0}"	ProxyBridge.java:291
+"parekoy-proxy-up"	ProxyBridge.java:296
+"headers too long"	ProxyBridge.java:324
+"ISO-8859-1"	ProxyBridge.java:326,ProxyBridge.java:328
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"	ProxyBridge.java:333
+"identity"	PyNet.java:73
+"The read operation timed out"	PyNet.java:102
+"<urlopen error timed out>"	PyNet.java:102
+"<urlopen error [Errno 11001] getaddrinfo failed>"	PyNet.java:104
+"<urlopen error {0}>"	PyNet.java:107
+"HTTP Error 310: The HTTP server returned a redirect error that would lead to an infinite loop."	PyNet.java:112
+"Bad Request"	PyNet.java:118
+"Unauthorized"	PyNet.java:119
+"Forbidden"	PyNet.java:120
+"Not Found"	PyNet.java:121
+"Method Not Allowed"	PyNet.java:122
+"Request Timeout"	PyNet.java:123
+"Gone"	PyNet.java:124
+"Too Many Requests"	PyNet.java:125
+"Internal Server Error"	PyNet.java:126
+"Bad Gateway"	PyNet.java:127
+"Service Unavailable"	PyNet.java:128
+"Gateway Timeout"	PyNet.java:129
+"VLC/3.0.20 LibVLC/3.0.20"	Radio.java:40
+"all.api.radio-browser.info"	Radio.java:44
+"de1.api.radio-browser.info"	Radio.java:44
+"de2.api.radio-browser.info"	Radio.java:45
+"fi1.api.radio-browser.info"	Radio.java:45
+"HTTP {0} from {1}"	Radio.java:90,YtDlpUpdater.java:251,YtDlpUpdater.java:271
+"bad answer from {0}"	Radio.java:97
+"Radio Browser is not reachable"	Radio.java:100
+"/json/stations/search?name={0}&limit=100"	Radio.java:115
+"/json/stations/search?tag={0}&limit=20"	Radio.java:116
+"/json/stations/search?name={0}&limit=500"	Radio.java:123
+"countrycode"	Radio.java:140
+"votes"	Radio.java:144
+"lastcheckok"	Radio.java:145
+"Unknown Radio"	Radio.java:159
+"url_resolved"	Radio.java:160
+"parekoy-radio-check"	Radio.java:189
+"not playing"	Radio.java:199
+"OggS"	Radio.java:207
+"fLaC"	Radio.java:207
+"RIFF"	Radio.java:207
+"ftyp"	Radio.java:207
+"icy"	Radio.java:240,Radio.java:261,Radio.java:262
+"HTTP {0}"	Radio.java:243,WsClient.java:37
+"unchecked"	Radio.java:257
+"can't connect ({0})"	Radio.java:263
+"no data"	Radio.java:270
+"playlist file with no stream inside"	Radio.java:283
+"playlist inside a playlist"	Radio.java:284
+"a web page, not a stream"	Radio.java:295
+"TLS"	Radio.java:333
+"answer too big"	Radio.java:376,YtDlpUpdater.java:258
+"\"query\":"	Resume.java:39
+",\"title\":"	Resume.java:40
+",\"source\":"	Resume.java:42
+",\"link\":"	Resume.java:43
+",\"bili\":"	Resume.java:44
+",\"radio\":"	Resume.java:45
+",\"keep\":"	Resume.java:46
+",\"pos\":"	Resume.java:48
+"{\"v\":2,\"savedAt\":"	Resume.java:75
+",\"pmIndex\":"	Resume.java:76
+",\"queueSig\":\""	Resume.java:77
+",\"current\":"	Resume.java:80
+"{\"queueSig\":\""	Resume.java:88
+"\",\"queue\":["	Resume.java:88
+"query"	Resume.java:105
+"link"	Resume.java:112,Wattpad.java:303
+"keep"	Resume.java:115
+"pos"	Resume.java:117
+"savedAt"	Resume.java:130
+"queueSig"	Resume.java:144,Resume.java:144
+"music"	SongKey.java:39
+"lyric"	SongKey.java:39
+"visualizer"	SongKey.java:39
+"visualiser"	SongKey.java:39
+"uhd"	SongKey.java:40
+"remaster"	SongKey.java:40
+"remastered"	SongKey.java:40
+"explicit"	SongKey.java:40
+"clean"	SongKey.java:40
+"letra"	SongKey.java:41
+"version"	SongKey.java:41
+"acoustic"	SongKey.java:41
+"remix"	SongKey.java:41
+"edit"	SongKey.java:41
+"stripped"	SongKey.java:42
+"demo"	SongKey.java:42
+"mono"	SongKey.java:42
+"stereo"	SongKey.java:42
+"unplugged"	SongKey.java:42
+"session"	SongKey.java:42
+"performance"	SongKey.java:42
+"original"	SongKey.java:43
+"vevo"	SongKey.java:43
+"topic"	SongKey.java:43
+"new"	SongKey.java:43
+"full"	SongKey.java:43
+"with"	SongKey.java:43,SongKey.java:46
+"film"	SongKey.java:43
+"text"	SongKey.java:43
+"visuals"	SongKey.java:44
+"the"	SongKey.java:44,SongKey.java:46,YouTube.java:424
+"and"	SongKey.java:44
+"tagalog"	SongKey.java:44
+"english"	SongKey.java:44
+"single"	SongKey.java:44
+"feat"	SongKey.java:46
+"featuring"	SongKey.java:46
+"Bot Clock"	TimeClock.java:32
+"⚠ No 'Bot Clock' voice pack found. In the Parekoy folder (next to the playlist folder), make a folder named 'Bot Clock', then a folder named 'Time' inside it with the time clips (for example hrs10_o.mp3, hrs10.mp3 and min15.mp3)."	TimeClock.java:78
+"Bot Clock voice packs:"	TimeClock.java:86
+"Time"	TimeClock.java:88,TimeClock.java:103
+"Time {0}"	TimeClock.java:88,TimeClock.java:103
+"hrs{0}_o.mp3"	TimeClock.java:122
+"hrs{0}.mp3"	TimeClock.java:122
+"min{0}.mp3"	TimeClock.java:122
+"Hourly/{0}00.mp3"	TimeClock.java:125
+"Hour/{0}.mp3"	TimeClock.java:125
+"Minute/{0}.mp3"	TimeClock.java:125
+"raw/now.mp3"	TimeClock.java:142,TimeClock.java:142
+"raw/h_{0}.mp3"	TimeClock.java:142,TimeClock.java:142
+"raw/m_{0}.mp3"	TimeClock.java:142
+"voice/it is.mp3"	TimeClock.java:146
+"voice/{0}.mp3"	TimeClock.java:146,TimeClock.java:146,TimeClock.java:147
+"concat=n="	TimeClock.java:162
+":v=0:a=1[out]"	TimeClock.java:162
+"-filter_complex"	TimeClock.java:163
+"[out]"	TimeClock.java:166
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36"	Wattpad.java:46
+"https://www.wattpad.com"	Wattpad.java:47
+"{0}/api/v3/stories/{1}?fields=tags,id,title,createDate,modifyDate,language(name),description,completed,mature,url,isPaywalled,user(username,avatar,description),parts(id,title),cover,copyright"	Wattpad.java:112
+"error_code"	Wattpad.java:120
+"Story not found."	Wattpad.java:121
+"message"	Wattpad.java:123
+"{0}, message='{1}', url='{2}'"	Wattpad.java:124,Wattpad.java:171
+"createDate"	Wattpad.java:131
+"modifyDate"	Wattpad.java:132
+"cover"	Wattpad.java:135
+"mature"	Wattpad.java:136
+"completed"	Wattpad.java:137
+"isPaywalled"	Wattpad.java:138
+"{0}/apiv2/?m=storytext&group_id={1}&output=zip"	Wattpad.java:150
+"img"	Wattpad.java:191,Wattpad.java:303,Wattpad.java:422,Wattpad.java:521
+"src"	Wattpad.java:192,Wattpad.java:425
+"Could not parse Story ID from URL."	Wattpad.java:226
+"Fetched metadata for: {0}"	Wattpad.java:228
+"This story has no parts that can be read."	Wattpad.java:241
+"wbr"	Wattpad.java:303
+"input"	Wattpad.java:303
+"meta"	Wattpad.java:303
+"area"	Wattpad.java:303
+"base"	Wattpad.java:303
+"col"	Wattpad.java:303
+"embed"	Wattpad.java:303
+"track"	Wattpad.java:303
+"div"	Wattpad.java:305
+"table"	Wattpad.java:305
+"blockquote"	Wattpad.java:305
+"pre"	Wattpad.java:305
+"section"	Wattpad.java:305,Wattpad.java:408
+"body"	Wattpad.java:310
+"amp"	Wattpad.java:361
+"quot"	Wattpad.java:361
+"apos"	Wattpad.java:361
+"nbsp"	Wattpad.java:361
+"hellip"	Wattpad.java:362
+"mdash"	Wattpad.java:362
+"ndash"	Wattpad.java:362
+"lsquo"	Wattpad.java:362
+"rsquo"	Wattpad.java:362
+"ldquo"	Wattpad.java:363
+"rdquo"	Wattpad.java:363
+"copy"	Wattpad.java:363
+"reg"	Wattpad.java:363
+"trade"	Wattpad.java:363
+"laquo"	Wattpad.java:364
+"raquo"	Wattpad.java:364
+"bull"	Wattpad.java:364
+"middot"	Wattpad.java:364
+"deg"	Wattpad.java:364
+"&amp;"	Wattpad.java:392
+"&quot;"	Wattpad.java:395
+"chapter-body"	Wattpad.java:409
+"<?xml version='1.0' encoding='utf-8'?>"	Wattpad.java:490,Wattpad.java:550,Wattpad.java:569,Wattpad.java:573
+"<!DOCTYPE html>"	Wattpad.java:490,Wattpad.java:573
+"<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" epub:prefix=\"z3998: http://www.daisy.org/z3998/2012/vocab/structure/#\" lang=\"en\" xml:lang=\"en\">"	Wattpad.java:490
+"yyyy-MM-dd'T'HH:mm:ss'Z'"	Wattpad.java:496
+"UTC"	Wattpad.java:497
+"    <itemref idref=\"nav\"/>"	Wattpad.java:500
+"    <item href=\"cover.jpg\" id=\"cover-img\" media-type=\"image/jpeg\" properties=\"cover-image\"/>"	Wattpad.java:507
+"    <item href=\"cover.xhtml\" id=\"cover\" media-type=\"application/xhtml+xml\"/>"	Wattpad.java:508
+"    <item href=\"titlepage.xhtml\" id=\"chapter_0\" media-type=\"application/xhtml+xml\"/>"	Wattpad.java:509
+"{0}  <head>"	Wattpad.java:511,Wattpad.java:512
+"    <title>Cover</title>"	Wattpad.java:511,Wattpad.java:512
+"  </head>"	Wattpad.java:511,Wattpad.java:512,Wattpad.java:534,Wattpad.java:569
+"  <body><img src=\"cover.jpg\" alt=\"Cover\"/>"	Wattpad.java:511
+" </body>"	Wattpad.java:511
+"</html>"	Wattpad.java:511,Wattpad.java:512,Wattpad.java:538,Wattpad.java:573
+"  <body>"	Wattpad.java:512,Wattpad.java:573
+"    <img src=\"cover.jpg\" alt=\"Cover\"/>"	Wattpad.java:512
+"  </body>"	Wattpad.java:512,Wattpad.java:573
+"chapter_{0}"	Wattpad.java:518
+"static/{0}/{1}.{2}"	Wattpad.java:526
+"    <item href=\""	Wattpad.java:527,Wattpad.java:540
+"\" id=\"image_"	Wattpad.java:527
+"\" media-type=\""	Wattpad.java:527
+"  <head>"	Wattpad.java:534,Wattpad.java:569,Wattpad.java:573
+"    <title>"	Wattpad.java:534
+"</title>"	Wattpad.java:534
+"  <body><h1 class=\"chapter-title\" id=\""	Wattpad.java:535
+"<section class=\"chapter-body\">"	Wattpad.java:536
+"</section>"	Wattpad.java:538
+"</body>"	Wattpad.java:538
+".xhtml\" id=\""	Wattpad.java:540
+"\" media-type=\"application/xhtml+xml\"/>"	Wattpad.java:540
+"    <itemref idref=\""	Wattpad.java:541
+"    <navPoint id=\""	Wattpad.java:542
+"      <navLabel>"	Wattpad.java:542
+"        <text>"	Wattpad.java:542
+"</text>"	Wattpad.java:543
+"      </navLabel>"	Wattpad.java:543
+"      <content src=\""	Wattpad.java:543
+".xhtml\"/>"	Wattpad.java:543
+"    </navPoint>"	Wattpad.java:543
+"          <a href=\""	Wattpad.java:544
+".xhtml\">"	Wattpad.java:544
+"    <item href=\"toc.ncx\" id=\"ncx\" media-type=\"application/x-dtbncx+xml\"/>"	Wattpad.java:546
+"    <item href=\"nav.xhtml\" id=\"nav\" media-type=\"application/xhtml+xml\" properties=\"nav\"/>"	Wattpad.java:547
+"<package xmlns=\"http://www.idpf.org/2007/opf\" unique-identifier=\"id\" version=\"3.0\" prefix=\"rendition: http://www.idpf.org/vocab/rendition/#\">"	Wattpad.java:551
+"  <metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf\">"	Wattpad.java:552
+"    <meta property=\"dcterms:modified\">"	Wattpad.java:553
+"</meta>"	Wattpad.java:553
+"    <meta name=\"generator\" content=\"Parekoy Android "	Wattpad.java:554
+"    <dc:identifier id=\"id\">"	Wattpad.java:555
+"</dc:identifier>"	Wattpad.java:555
+"    <dc:creator id=\"creator\">"	Wattpad.java:556
+"</dc:creator>"	Wattpad.java:556
+"    <dc:title>"	Wattpad.java:557
+"</dc:title>"	Wattpad.java:557
+"    <dc:description>"	Wattpad.java:558
+"</dc:description>"	Wattpad.java:558
+"    <dc:date>"	Wattpad.java:559
+"</dc:date>"	Wattpad.java:559
+"    <meta name=\"modified\" content=\""	Wattpad.java:560
+"\"></meta>"	Wattpad.java:560,Wattpad.java:562,Wattpad.java:563,Wattpad.java:564
+"    <dc:language>"	Wattpad.java:561
+"</dc:language>"	Wattpad.java:561
+"    <meta name=\"tags\" content=\""	Wattpad.java:562
+"    <meta name=\"mature\" content=\""	Wattpad.java:563
+"    <meta name=\"completed\" content=\""	Wattpad.java:564
+"    <meta name=\"cover\" content=\"cover-img\"></meta>"	Wattpad.java:565
+"  </metadata>"	Wattpad.java:566
+"  <manifest>"	Wattpad.java:566
+"  </manifest>"	Wattpad.java:566
+"  <spine toc=\"ncx\">"	Wattpad.java:566
+"  </spine>"	Wattpad.java:567
+"</package>"	Wattpad.java:567
+"<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\">"	Wattpad.java:569
+"    <meta content=\"{0}\" name=\"dtb:uid\"/>"	Wattpad.java:569
+"    <meta content=\"0\" name=\"dtb:depth\"/>"	Wattpad.java:569
+"    <meta content=\"0\" name=\"dtb:totalPageCount\"/>"	Wattpad.java:569
+"    <meta content=\"0\" name=\"dtb:maxPageNumber\"/>"	Wattpad.java:569
+"  <docTitle>"	Wattpad.java:569
+"    <text>{1}</text>"	Wattpad.java:569
+"  </docTitle>"	Wattpad.java:569
+"  <navMap>"	Wattpad.java:569
+"{2}  </navMap>"	Wattpad.java:569
+"</ncx>"	Wattpad.java:569
+"<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" lang=\"en\" xml:lang=\"en\">"	Wattpad.java:573
+"    <title>{0}</title>"	Wattpad.java:573
+"    <nav epub:type=\"toc\" id=\"id\" role=\"doc-toc\">"	Wattpad.java:573
+"    </nav>"	Wattpad.java:573
+"mimetype"	Wattpad.java:580
+"META-INF/container.xml"	Wattpad.java:590
+"<?xml version=\"1.0\" encoding=\"utf-8\"?>"	Wattpad.java:590
+"<container xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" version=\"1.0\">"	Wattpad.java:590
+"  <rootfiles>"	Wattpad.java:590
+"    <rootfile media-type=\"application/oebps-package+xml\" full-path=\"EPUB/content.opf\"/>"	Wattpad.java:590
+"  </rootfiles>"	Wattpad.java:590
+"</container>"	Wattpad.java:590
+"EPUB/content.opf"	Wattpad.java:592
+"EPUB/toc.ncx"	Wattpad.java:594
+"EPUB/nav.xhtml"	Wattpad.java:595
+"gif"	Wattpad.java:602
+"image/gif"	Wattpad.java:602
+"png"	Wattpad.java:603
+"image/png"	Wattpad.java:603
+"webp"	Wattpad.java:605
+"image/webp"	Wattpad.java:605
+"jpeg"	Wattpad.java:606
+"image/jpeg"	Wattpad.java:606
+"not a ws:// or wss:// link"	WsClient.java:66
+"the server's certificate isn't for {0}"	WsClient.java:87
+"GET "	WsClient.java:96
+" HTTP/1.1\r"	WsClient.java:96
+"Host: "	WsClient.java:97
+"Upgrade: websocket\r"	WsClient.java:98
+"Connection: Upgrade\r"	WsClient.java:98
+"Sec-WebSocket-Key: "	WsClient.java:99
+"Sec-WebSocket-Version: 13\r"	WsClient.java:100
+"User-Agent: Parekoy-Android\r"	WsClient.java:101
+"the server closed the connection"	WsClient.java:112
+"bad answer from the server"	WsClient.java:114
+"{0}258EAFA5-E914-47DA-95CA-C5AB0DC85B11"	WsClient.java:147
+"bad WebSocket answer from the server"	WsClient.java:148
+"gemini-ws"	WsClient.java:151
+"closed"	WsClient.java:171
+"connection lost"	WsClient.java:215
+"message too big"	WsClient.java:228
+"connection lost ({0})"	WsClient.java:264
+"the connection ended"	WsClient.java:274,WsClient.java:282
+"ytsearch1:{0}"	YouTube.java:18
+"youtube:player_client=visionos;player_skip=configs,js"	YouTube.java:23
+"--no-warnings"	YouTube.java:27,YouTube.java:232,YouTube.java:369,YouTube.java:398
+"--quiet"	YouTube.java:27,YouTube.java:232,YouTube.java:369,YouTube.java:398
+"--encoding"	YouTube.java:27,YouTube.java:233,YouTube.java:369,YouTube.java:398
+"utf-8"	YouTube.java:27,YouTube.java:233,YouTube.java:369,YouTube.java:398
+"bestaudio/best"	YouTube.java:28
+"--extractor-args"	YouTube.java:29
+"%(title)s"	YouTube.java:31
+"%(duration)s"	YouTube.java:31
+"%(webpage_url)s"	YouTube.java:31
+"%(uploader)s"	YouTube.java:32
+"%(http_headers.User-Agent)s"	YouTube.java:32
+"%(url)s"	YouTube.java:32
+"%(is_live)s"	YouTube.java:33
+"%(http_headers)j"	YouTube.java:33
+"resolve"	YouTube.java:51
+"Nothing found, or YouTube refused the request."	YouTube.java:65,YouTube.java:89
+"ERROR: {0}"	YouTube.java:65,YouTube.java:185,YouTube.java:226,YouTube.java:360
+"--cookies"	YouTube.java:77
+"yt-dlp failed (code {0})"	YouTube.java:88
+"https://www.youtube.com/watch?v={0}&list=RD{1}"	YouTube.java:138,YouTube.java:143
+"ytsearch15:{0}"	YouTube.java:148
+"ytsearch{0}:{1}"	YouTube.java:153,YouTube.java:208
+"ytmsearch"	YouTube.java:160
+"ytmauto"	YouTube.java:171
+"YouTube Music search needs the app's yt-dlp, which isn't running"	YouTube.java:182
+"YouTube Music search timed out"	YouTube.java:184
+"--yes-playlist"	YouTube.java:232,YouTube.java:368
+"--playlist-end"	YouTube.java:232,YouTube.java:368
+"--print"	YouTube.java:233,YouTube.java:370
+"%(id)s\t%(title)s\t%(duration)s\t%(channel,uploader)s"	YouTube.java:233
+"nothing found"	YouTube.java:234
+"MPRE"	YouTube.java:305
+"OLAK"	YouTube.java:305
+"RDAM"	YouTube.java:305
+"youtube\\.com/watch\\?v="	YouTube.java:314
+"youtu\\.be/[\\w-]+"	YouTube.java:314
+"youtube\\.com/embed/"	YouTube.java:314
+"youtube\\.com/v/"	YouTube.java:314
+"youtube\\.com/shorts/"	YouTube.java:314
+"youtube\\.com/(@[^/?#]+|channel/[^/?#]+|c/[^/?#]+|user/[^/?#]+)/live/?([?#]|$)"	YouTube.java:315
+"youtube\\.com/@[\\w.-]+"	YouTube.java:317
+"youtube\\.com/channel/[\\w-]+"	YouTube.java:317
+"youtube\\.com/c/[\\w-]+"	YouTube.java:317
+"youtube\\.com/user/[\\w-]+"	YouTube.java:317
+"https://www.youtube.com/playlist?list={0}"	YouTube.java:333
+"{0}/videos"	YouTube.java:343
+"plist"	YouTube.java:356
+"--ignore-errors"	YouTube.java:368
+"%(id)s\t%(title)s\t%(duration)s\t%(playlist_title)s"	YouTube.java:370
+"https://www.youtube.com/watch?v="	YouTube.java:376
+"--no-progress"	YouTube.java:398
+"bestvideo[ext=mp4][vcodec^=avc1]+bestaudio[ext=m4a]/best[ext=mp4]/bestvideo+bestaudio/best"	YouTube.java:399
+"--merge-output-format"	YouTube.java:400
+"--no-part"	YouTube.java:400
+"{0}.%(ext)s"	YouTube.java:401
+"no video"	YouTube.java:407
+"livestream"	YouTube.java:424
+"livestreaming"	YouTube.java:424
+"stream"	YouTube.java:424
+"streaming"	YouTube.java:424
+"now"	YouTube.java:424
+"https://www.youtube.com/results?search_query={0}&sp=EgJAAQ%253D%253D"	YouTube.java:442,YouTube.java:445
+"bad json"	YouTube.java:542
+"expected {0}"	YouTube.java:550
+"yt-dlp is already up to date (version {0}, {1} channel)."	YtDlpUpdater.java:59
+"Updated yt-dlp from {0} to {1} ({2} channel)."	YtDlpUpdater.java:61
+"an unknown version"	YtDlpUpdater.java:61
+"No internet connection, so yt-dlp wasn't updated{0} Connect to the internet and try again."	YtDlpUpdater.java:64
+" (still version {0})."	YtDlpUpdater.java:65
+"Couldn't update yt-dlp: {0}"	YtDlpUpdater.java:68
+" It's still version {0}."	YtDlpUpdater.java:69
+"https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"	YtDlpUpdater.java:74
+"https://github.com/yt-dlp/yt-dlp/releases/latest"	YtDlpUpdater.java:75
+"https://github.com/yt-dlp/yt-dlp/releases/download/"	YtDlpUpdater.java:76
+"yt-dlp/yt-dlp"	YtDlpUpdater.java:83
+"yt-dlp/yt-dlp-nightly-builds"	YtDlpUpdater.java:86
+"https://api.github.com/repos/{0}/releases/latest"	YtDlpUpdater.java:90
+"https://github.com/{0}/releases/latest"	YtDlpUpdater.java:91
+"https://github.com/{0}/releases/download/"	YtDlpUpdater.java:92
+"nightly"	YtDlpUpdater.java:94
+"stable"	YtDlpUpdater.java:94
+"Nightly"	YtDlpUpdater.java:95
+"Stable"	YtDlpUpdater.java:95
+"GitHub didn't say which version is newest ({0})."	YtDlpUpdater.java:141
+"yt-dlp.download"	YtDlpUpdater.java:146
+"{0}/SHA2-256SUMS"	YtDlpUpdater.java:150
+"the release {0} has no checksum for yt-dlp."	YtDlpUpdater.java:156
+"{0}/yt-dlp"	YtDlpUpdater.java:157
+"the download was damaged (checksum didn't match)."	YtDlpUpdater.java:160
+"the new yt-dlp {0} didn't run on this device."	YtDlpUpdater.java:165
+"yt-dlp.old"	YtDlpUpdater.java:169
+"couldn't replace the old yt-dlp file."	YtDlpUpdater.java:175
+"the download failed ({0})."	YtDlpUpdater.java:185
+"no tag_name in GitHub's answer"	YtDlpUpdater.java:202
+"file too big"	YtDlpUpdater.java:279
+"SHA-256"	YtDlpUpdater.java:289
+"parekoy-ytworker"	YtWorker.java:110
+"ytworker.py"	YtWorker.java:118
+"not available on this device"	YtWorker.java:120
+"parekoy-ytworker-err"	YtWorker.java:133
+",\"proxy\":"	YtWorker.java:193
+"missing {0}"	YtWorker.java:246

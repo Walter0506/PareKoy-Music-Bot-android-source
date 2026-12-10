@@ -1,0 +1,25 @@
+Parekoy Android 0.21 - Linux test results (TeamTalk 5 test servers on this machine)
+
+Screen tests (Robolectric): 40 of 40 passed: the 32 from 0.20 plus 8 new for the About box
+  unlock and the new screens (t21/screen-tests). The password tests read the passwords from
+  environment variables, so they are not in the source.
+
+Bot side of the new screens (run21premium.sh, two bots on two servers): 31 of 31 checks passed,
+  including the file upload with a unique file name. Recordings: the microphone tone was heard
+  in the channel with nothing playing and over a song; the bridge carried each server's voice to
+  the other, with no echo of a server's own voice; muting the bridge made it silent.
+
+Against 0.20 (batch21all.sh):
+  Command test: same replies, except YouTube search titles that changed, and in q09d a song that
+    ended a few hundredths of a second after the next command instead of just before it.
+  Crossfade: 96 s of audio with no gaps, with and without the equalizer.
+  Filter: same as 0.20.
+  YouTube Live: "p kapamilya online live" and the channel's /live link both played, 33 s and
+    27 s measured with no silent second; t said Live and j was refused.
+  Jail: the Release list showed real seconds instead of the test's sped-up minutes; fixed in
+    Jail.java, re-run alone: same as 0.19 apart from one second of rounding.
+  0.16-0.18 commands: same replies, apart from radio track names and a one-second timing.
+  Autoplay: 27, 28 and 28 picks with 26, 28 and 27 artists; no artist back within 6 picks and
+    no song twice.
+
+Not tested on a real phone.

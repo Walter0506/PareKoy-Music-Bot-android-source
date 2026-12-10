@@ -1,0 +1,23 @@
+# 0.16 pause: x, bare p (resume / restart), new song clears the pause, rs while paused, s, radio
+2 PM x
+3 PM p
+4 PM pause
+6 PM p Ed Sheeran Perfect
+30 PM x
+50 PM x
+65 PM p
+80 PM pause
+92 PM p
+105 PM x
+115 PM n
+130 PM p
+140 PM x
+145 PM rs
+170 PM x
+180 PM s
+183 PM x
+185 PM p
+188 PM u https://ice1.somafm.com/groovesalad-128-mp3
+205 PM x
+265 PM x
+280 PM s

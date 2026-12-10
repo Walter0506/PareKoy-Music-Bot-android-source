@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.parekoy.android.EqualizerScreenTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-03T18:37:42.774Z" hostname="019f5a47-8b47-7000-af44-6c1f53acb00f" time="10.905">
+  <properties/>
+  <testcase name="editRoomAndAtmos_dialogsWithNamedSliders" classname="com.parekoy.android.EqualizerScreenTest" time="9.459"/>
+  <testcase name="resetAll_flattensCustom" classname="com.parekoy.android.EqualizerScreenTest" time="0.207"/>
+  <testcase name="sliderReadsNameAndValue_andMovesTheBand" classname="com.parekoy.android.EqualizerScreenTest" time="0.198"/>
+  <testcase name="savesUnderPythonKeys_onCloseAndOnLeaving_andLoadsOnStart" classname="com.parekoy.android.EqualizerScreenTest" time="0.362"/>
+  <testcase name="touchTargetsAndAtf" classname="com.parekoy.android.EqualizerScreenTest" time="0.234"/>
+  <testcase name="talkBackOrderAndLabels" classname="com.parekoy.android.EqualizerScreenTest" time="0.159"/>
+  <testcase name="presetsListInPythonOrder_andLockTheSliders" classname="com.parekoy.android.EqualizerScreenTest" time="0.282"/>
+  <system-out><![CDATA[ATF Atmos dialog: []
+31Hz SLIDER node: class=android.widget.SeekBar desc=31Hz state=3 dB range=0.0..36.0
+SAVED: {"global_eq": [3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "eq_preset": "Vocal", "dolby_atmos_enabled": false, "dolby_atmos_level": 50, "dolby_atmos_spatial": 50, "dolby_atmos_reverb": 50, "custom_reverb_amount": 0, "custom_reverb_width": 50}
+ATF Setup Equalizer: 0 problems
+EQ FOCUS ORDER: [Adjust Frequency Gain (dB), Equalizer preset, Custom, Enable Dolby Atmos, not checked, Edit Dolby Atmos settings, Select a built-in preset, or choose 'Custom' to adjust each frequency band manually. The Custom settings are never overwritten by switching presets., 31Hz, 0 dB, 62Hz, 0 dB, 125Hz, 0 dB, 250Hz, 0 dB, 500Hz, 0 dB, 1kHz, 0 dB, 2kHz, 0 dB, 4kHz, 0 dB, 8kHz, 0 dB, 16kHz, 0 dB, Reset All, Edit Custom EQ room reverb, Close]
+PRESETS: [Custom, Flat, Small Room, Big Room, Concert Hall, Home Theater, Outdoor, TV, In-Car, Studio, Cinema, Bass Boost, Treble Boost, Vocal, Electronic, Rock]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

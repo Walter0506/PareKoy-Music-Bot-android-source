@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "gender": 256,
+  "channel": "/",
+  "udpPort": 10333,
+  "crossfade": 10,
+  "autoplay": false,
+  "tcpPort": 10333,
+  "volume": 40,
+  "channelPassword": "",
+  "password": "botpass",
+  "encrypted": false,
+  "name": "TT Made Test Server",
+  "host": "127.0.0.1",
+  "nickname": "TT Made Bot",
+  "id": "f80ba201-263d-441b-8b16-3d5e771cb09d",
+  "admins": "",
+  "username": "bot",
+  "status": "listening"
+}

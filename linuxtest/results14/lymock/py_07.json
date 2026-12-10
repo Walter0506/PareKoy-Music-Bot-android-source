@@ -1,0 +1,25 @@
+{
+ "query": "  Bohemian Rhapsody   BY   Queen  ",
+ "artist": "Queen",
+ "title": "Bohemian Rhapsody",
+ "found": [
+  [
+   "Genius",
+   "506 ContributorsTranslationsDeutschTürkçeไทย (Thai)EspañolPortuguêsفارسیFrançaisPolskiРусский (Russian)Česky\n\n[Guitar Solo]\n\n[Verse 3]\nI see a little silhouetto of a man\nScaramouche, Scaramouche, will you do the Fandango?\nThunderbolt and lightning, very, very frightening me\n(Galileo) Galileo, (Galileo) Galileo, Galileo Figaro\nMagnifico (Oh-oh-oh-oh)\nBut I'm just a poor boy, nobody loves me\nHe's just a poor boy from a poor family\nSpare him his life from this monstrosity\nEasy come, easy go, will you let me go?\nBismillah, no, we will not let you go (Let him go)\nBismillah, we will not let you go (Let him go)\nBismillah, we will not let you go (Let me go)\nWill not let you go (Let me go)\n(Never, never, never, never, never, never let me go) Will not let you go\nOh-oh-oh-oh\nNo, no, no, no, no, no, no\nOh, mamma mia, mamma mia (Mamma mia, let me go)\nBeelzebub has a devil put aside for me, for me, for me\n\n[Bridge]\nSo you think you can stone me and spit in my eye?\nSo you think you can love me and leave me to die?\nOh, baby, can't do this to me, baby\nJust gotta get out, just gotta get right outta here\n\n[Outro]\n(Ooh)\n(Ooh, yeah, ooh, yeah)\nNothing really matters, anyone can see\nNothing really matters\nNothing really matters to me\nAny way the wind blows"
+  ],
+  [
+   "Musixmatch",
+   "Is this the real life? Is this just fantasy?Caught in a landslide & no escape\nOpen your eyes, \"look\" up to the skies and see 'n'"
+  ],
+  [
+   "Lyrics.ovh",
+   "Is this the real life?\r\nIs this just fantasy?\r\n\r\nCaught in a landslide, no escape from reality"
+  ]
+ ],
+ "logs": [
+  "Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_queen.html",
+  "Genius: successfully fetched lyrics (1254 chars).",
+  "Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Queen-Bohemian-Rhapsody",
+  "Musixmatch: successfully fetched lyrics (128 chars)."
+ ]
+}

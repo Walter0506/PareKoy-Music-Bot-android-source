@@ -1,0 +1,9 @@
+PASS skip  Ang Huling El Bimbo - Eraserheads (Lyrics)  -> w:ang bimbo el eraserheads huling
+PASS skip  Eraserheads - Ang Huling El Bimbo [Lyric Video] HD  -> s:ang huling el bimbo
+PASS skip  ANG HULING EL BIMBO | Eraserheads | Audio  -> w:ang bimbo el eraserheads huling
+PASS skip  Ezra Band - Walang Iba (Official Lyric Video)  -> s:walang iba
+PASS skip  Walang Iba - Ezra Band (Lyrics)  -> w:band ezra iba walang
+PASS keep  Eraserheads - Pare Ko (Official Music Video)  -> null
+PASS keep  Ezra Band - Sa Susunod Na Habang Buhay (Lyrics)  -> null
+PASS keep  Parokya Ni Edgar - Harana (Lyrics)  -> null
+8/8 passed

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<teamtalk version="5.0"><host><name></name><address>gokbu.example.net</address><tcpport>1666</tcpport><udpport>1666</udpport><encrypted>false</encrypted><auth><username>bot</username><password>p&amp;w</password></auth><join><channel></channel><password /></join></host><host><name></name><address>blindtechno.com</address><tcpport>1602</tcpport><udpport>1602</udpport><encrypted>false</encrypted><auth><username></username><password></password></auth><join><channel></channel><password /></join></host></teamtalk>

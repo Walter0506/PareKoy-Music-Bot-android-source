@@ -1,0 +1,304 @@
+=== 0.14 autoplay, seed search "Ed Sheeran Perfect"
+ 0. Ed Sheeran - Perfect (Official Music Video) [Ed Sheeran]  -> artist: ed sheeran
+ 1. Ed Sheeran - Photograph (Official Music Video) [Ed Sheeran]  -> artist: ed sheeran  (from Mix (first half))
+ 2. Ed Sheeran - Castle On The Hill [Official Music Video] [Ed Sheeran]  -> artist: ed sheeran  (from Mix (first half))
+ 3. Fun.: We Are Young ft. Janelle Monáe [OFFICIAL VIDEO] [Fueled By Ramen]  -> artist: fueled by ramen  (from Mix (first half))
+ 4. Imagine Dragons - Radioactive [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+ 5. Imagine Dragons - Believer (Official Music Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+ 6. Rag'n'Bone Man - Human (Official Video) [Rag'n'Bone Man]  -> artist: rag n bone man  (from Mix (first half))
+ 7. Imagine Dragons - Wrecked (Official Music Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+ 8. Imagine Dragons - Waves (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+ 9. Imagine Dragons - No Time For Toxic People (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+10. Imagine Dragons - It's Ok (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+11. Imagine Dragons - Dream (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+12. Imagine Dragons - Polaroid (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+13. Imagine Dragons - Easy Come Easy Go (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+14. Imagine Dragons - One Day (Official Lyric Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+15. Imagine Dragons - Bad Liar [ImagineDragons]  -> artist: imaginedragons  (from Mix (first half))
+SUMMARY 0.14 "Ed Sheeran Perfect": 16 songs, 4 different artists, most from one artist: 11 (imaginedragons), seed artist 3 time(s), longest run of one artist: 9
+
+=== 0.15 autoplay, seed search "Ed Sheeran Perfect"
+ 0. Ed Sheeran - Perfect (Official Music Video) [Ed Sheeran]  -> artist: ed sheeran
+ 1. Adele - Easy On Me (Official Lyric Video) [Adele]  -> artist: adele  (from Mix)
+ 2. Stay — Rihanna ft. Mikky Ekko || Sub. Español | Lyrics [cherry subs;;]  -> artist: stay|rihanna  (from Mix)
+ 3. Benson Boone - Beautiful Things // traducción al español [cherry on lyrics]  -> artist: benson boone|beautiful things  (from Mix)
+ 4. Control - Zoe Wees ||sub español [ᴇᴘɪꜰᴀɴÍᴀ]  -> artist: control|zoe wees  (from Mix)
+ 5. Lukas Graham - 7 Years // Traducción Al Español ; Sub. [Lyrics&Translation]  -> artist: lukas graham|7 years  (from Mix)
+ 6. One Direction - Story of My Life [One Direction]  -> artist: one direction  (from Mix)
+ 7. OneRepublic - Counting Stars [OneRepublic]  -> artist: onerepublic  (from Mix)
+ 8. Sia - Cheap Thrills (Performance Edit) [Sia]  -> artist: sia  (from Mix)
+ 9. Zara Larsson - Lush Life (Official Video) [Zara Larsson]  -> artist: zara larsson  (from Mix)
+10. Maroon 5 - Sugar (Official Music Video) [Maroon 5]  -> artist: maroon 5  (from Mix)
+11. David Guetta - Titanium ft. Sia (Official Video) [David Guetta]  -> artist: david guetta  (from Mix)
+12. Imagine Dragons - Believer (Official Music Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix)
+13. The Chainsmokers - Don't Let Me Down (Official Video) ft. Daya [ChainsmokersVEVO]  -> artist: chainsmokers  (from Mix)
+14. Dua Lipa - New Rules (Official Music Video) [Dua Lipa]  -> artist: dua lipa  (from Mix)
+15. Sabrina Carpenter - Espresso [Sabrina Carpenter]  -> artist: sabrina carpenter  (from Mix)
+SUMMARY 0.15 "Ed Sheeran Perfect": 16 songs, 16 different artists, most from one artist: 1 (ed sheeran), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Ben&Ben Kathang Isip"
+ 0. Kathang Isip [Ben&Ben]  -> artist: ben and ben
+ 1. Kundiman [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 2. 14 [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 3. Hanggang Kailan - Umuwi Ka Na Baby [Orange & Lemons]  -> artist: hanggang kailan|umuwi ka na baby  (from Mix (first half))
+ 4. Kisapmata [RivermayaTV]  -> artist: rivermayatv  (from Mix (first half))
+ 5. Minsan [Eraserheads Official Channel]  -> artist: eraserheads  (from Mix (first half))
+ 6. Ang Huling El Bimbo [Eraserheads Official Channel]  -> artist: eraserheads  (from Mix (first half))
+ 7. Antukin [Rico Blanco]  -> artist: rico blanco  (from Mix (first half))
+ 8. Wag Mo Na Sana [Parokya Ni Edgar - Topic]  -> artist: parokya ni edgar  (from Mix (first half))
+ 9. Para Sayo [Parokya Ni Edgar - Topic]  -> artist: parokya ni edgar  (from Mix (first half))
+10. Pare Ko [Eraserheads Official Channel]  -> artist: eraserheads  (from Mix (first half))
+11. Rico Blanco - You'll Be Safe Here (Official Visualizer) [Rico Blanco]  -> artist: rico blanco  (from Mix (first half))
+12. The Script - The Man Who Can’t Be Moved (Lyrics) [iReplay]  -> artist: the script|the man who can t be moved  (from Mix (first half))
+13. Bruno Mars - Just The Way You Are (lyrics) [Summer Sounds]  -> artist: bruno mars|just the way you are  (from Mix (first half))
+14. Miley Cyrus - Party In The U.S.A. (Official Video) [HollywoodRecordsVEVO]  -> artist: miley cyrus|party in the u s a  (from Mix (first half))
+15. Miley Cyrus - Flowers (Official Video) [MILEY]  -> artist: miley  (from Mix (first half))
+SUMMARY 0.14 "Ben&Ben Kathang Isip": 16 songs, 10 different artists, most from one artist: 3 (eraserheads), seed artist 1 time(s), longest run of one artist: 2
+
+=== 0.15 autoplay, seed search "Ben&Ben Kathang Isip"
+ 0. Kathang Isip [Ben&Ben]  -> artist: ben and ben
+ 1. PALAGI - TJxKZ | LIVE SESSIONS [TJ Monterde]  -> artist: palagi|tjxkz  (from Mix)
+ 2. December Avenue - Saksi Ang Langit (OFFICIAL LYRIC VIDEO) [December Avenue]  -> artist: december avenue  (from Mix)
+ 3. The Script - The Man Who Can’t Be Moved (Lyrics) [Moonlight]  -> artist: the script|the man who can t be moved  (from Mix)
+ 4. Sam Smith - I'm Not The Only One (Lyric Video) [SAM SMITH]  -> artist: sam smith  (from Mix)
+ 5. Lukas Graham - 7 Years [Official Music Video] [Lukas Graham]  -> artist: lukas graham  (from Mix)
+ 6. Lewis Capaldi - Someone You Loved [Lewis Capaldi]  -> artist: lewis capaldi  (from Mix)
+ 7. Lady Gaga, Bradley Cooper - Shallow (from A Star Is Born) (Official Music Video) [Lady Gaga]  -> artist: lady gaga  (from Mix)
+ 8. A Great Big World, Christina Aguilera - Say Something (Official Video) [A Great Big World]  -> artist: a great big world  (from Mix)
+ 9. OneRepublic - Counting Stars [OneRepublic]  -> artist: onerepublic  (from Mix)
+10. Ed Sheeran - Bad Habits [Official Video] [Ed Sheeran]  -> artist: ed sheeran  (from Mix)
+11. Ellie Goulding - Burn (Official Video) [Ellie Goulding]  -> artist: ellie goulding  (from Mix)
+12. Avicii - Wake Me Up (Official Video) [Avicii]  -> artist: avicii  (from Mix)
+13. Shawn Mendes - There's Nothing Holdin' Me Back (Official Music Video) [Shawn Mendes]  -> artist: shawn mendes  (from Mix)
+14. Dua Lipa - New Rules (Official Music Video) [Dua Lipa]  -> artist: dua lipa  (from Mix)
+15. Ariana Grande ft. Nicki Minaj - Side To Side (Official Video) ft. Nicki Minaj [Ariana Grande]  -> artist: ariana grande  (from Mix)
+SUMMARY 0.15 "Ben&Ben Kathang Isip": 16 songs, 16 different artists, most from one artist: 1 (ben and ben), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Moira Dela Torre Tagpuan"
+ 0. Tagpuan - Moira Dela Torre (Lyrics) [Vibe lyrics]  -> artist: tagpuan|moira dela torre
+ 1. Paubaya - Moira Dela Torre (Lyrics) [Vibe lyrics]  -> artist: paubaya|moira dela torre  (from Mix (first half))
+ 2. Di lang ikaw - Juris Lyrics | LyricsGeek [LyricsGeek]  -> artist: lyricsgeek  (from Mix (first half))
+ 3. Aiza Seguerra - Pakisabi Na Lang (Lyrics) [Light Music]  -> artist: aiza seguerra|pakisabi na lang  (from Mix (first half))
+ 4. Gisingin Ang Puso by Liezel Garcia (Pure Love OST) [Aaisa Persz]  -> artist: liezel garcia  (from Mix (first half))
+ 5. MUNTIK NA KITANG MINAHAL [arkieline]  -> artist: arkieline  (from Mix (first half))
+ 6. Akala mo by aiza seguerra [SuperJhe22]  -> artist: aiza seguerra  (from Mix (first half))
+ 7. Pagdating Ng Panahon [Ice Seguerra]  -> artist: ice seguerra  (from Mix (first half))
+ 8. Meron Ba? [Nikki Valdez - Topic]  -> artist: nikki valdez  (from Mix (first half))
+ 9. Bakit 'Di Totohanin [Carol Banawa - Topic]  -> artist: carol banawa  (from Mix (first half))
+10. Paligaw-Ligaw Tingin [Ashley Oficial]  -> artist: ashley oficial  (from Mix (first half))
+11. Isang Tanong, Isang Sagot [Donna Cruz - Topic]  -> artist: donna cruz  (from Mix (first half))
+12. Till My Heartaches End [Ella May Saison - Topic]  -> artist: ella may saison  (from Mix (first half))
+13. Wala Na Bang Pag-Ibig [Jaya - Topic]  -> artist: jaya  (from Mix (first half))
+14. Ikaw Lamang [Jaya - Topic]  -> artist: jaya  (from Mix (first half))
+15. Hanggang Ngayo'y Mahal [Jaya - Topic]  -> artist: jaya  (from Mix (first half))
+SUMMARY 0.14 "Moira Dela Torre Tagpuan": 16 songs, 12 different artists, most from one artist: 3 (jaya), seed artist 2 time(s), longest run of one artist: 3
+
+=== 0.15 autoplay, seed search "Moira Dela Torre Tagpuan"
+ 0. Tagpuan - Moira Dela Torre (Lyrics) [Vibe lyrics]  -> artist: tagpuan|moira dela torre
+ 1. Rico Blanco - Your Universe [Rico Blanco]  -> artist: rico blanco  (from Mix)
+ 2. Paramore: The Only Exception [OFFICIAL VIDEO] [Paramore]  -> artist: paramore  (from Mix)
+ 3. LANY - 13 (Official Audio) [LANY]  -> artist: lany  (from Mix)
+ 4. Khalid - Better (Official Video) [Khalid]  -> artist: khalid  (from Mix)
+ 5. Miguel - Sure Thing (Official Video) [Miguel]  -> artist: miguel  (from Mix)
+ 6. J. Cole - Power Trip (Lyric) ft. Miguel [J. Cole]  -> artist: j cole  (from Mix)
+ 7. Selfish [PnB Rock]  -> artist: pnb rock  (from Mix)
+ 8. You [Lloyd]  -> artist: lloyd  (from Mix)
+ 9. Me & U [Cassie]  -> artist: cassie  (from Mix)
+10. Kiss Kiss [Chris Brown]  -> artist: chris brown  (from Mix)
+11. Soldier [Destiny's Child]  -> artist: destiny s child  (from Mix)
+12. Ja Rule - Always On Time ft. Ashanti [Ja Rule]  -> artist: ja rule  (from Mix)
+13. 2Pac - Changes ft. Talent [2Pac]  -> artist: 2pac  (from Mix)
+14. Nelly - Dilemma (Official Music Video) ft. Kelly Rowland [Nelly]  -> artist: nelly  (from Mix)
+15. The Black Eyed Peas - Where Is The Love? (Official Music Video) [Black Eyed Peas]  -> artist: black eyed peas  (from Mix)
+SUMMARY 0.15 "Moira Dela Torre Tagpuan": 16 songs, 16 different artists, most from one artist: 1 (tagpuan|moira dela torre), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Eraserheads Ang Huling El Bimbo"
+ 0. Eraserheads - Ang Huling El Bimbo [Eraserheads Official Channel]  -> artist: eraserheads
+ 1. Rico Blanco - Antukin [Rico Blanco]  -> artist: rico blanco  (from Mix (first half))
+ 2. Kamikazee - Narda (Official Music Video) [Universal Records Philippines]  -> artist: kamikazee|narda  (from Mix (first half))
+ 3. Kamikazee - Halik (Official Music Video) [Universal Records Philippines]  -> artist: kamikazee|halik  (from Mix (first half))
+ 4. Parokya Ni Edgar - Para Sa'yo (Official Music Video) [Universal Records Philippines]  -> artist: parokya ni edgar|para sa yo  (from Mix (first half))
+ 5. Parokya Ni Edgar - Lagi Mong Tatandaan ( Official Music Video ) [Universal Records Philippines]  -> artist: parokya ni edgar|lagi mong tatandaan  (from Mix (first half))
+ 6. Narda [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+ 7. Tagpuan [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+ 8. Martyr Nyebera [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+ 9. Ambisyoso [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+10. 4:20 [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+11. Hanggang Tingin [🔥KAZE TV📺]  -> artist: kaze  (from Mix (first half))
+12. Alumni Homecoming [Parokya Ni Edgar - Topic]  -> artist: parokya ni edgar  (from Mix (first half))
+13. Buloy [Parokya Ni Edgar - Topic]  -> artist: parokya ni edgar  (from Mix (first half))
+14. Rivermaya - Elesi (Lyrics) [Musixa]  -> artist: rivermaya|elesi  (from Mix (first half))
+15. Rivermaya - Hinahanap-Hanap Kita (Lyrics) [Musixa]  -> artist: rivermaya|hinahanap hanap kita  (from Mix (first half))
+SUMMARY 0.14 "Eraserheads Ang Huling El Bimbo": 16 songs, 6 different artists, most from one artist: 6 (kaze), seed artist 1 time(s), longest run of one artist: 6
+
+=== 0.15 autoplay, seed search "Eraserheads Ang Huling El Bimbo"
+ 0. Eraserheads - Ang Huling El Bimbo [Eraserheads Official Channel]  -> artist: eraserheads
+ 1. Ulan [RivermayaTV]  -> artist: rivermayatv  (from Mix)
+ 2. Prinsesa [Teeth - Topic]  -> artist: teeth  (from Mix)
+ 3. the youth - multong bakla [tatang osting]  -> artist: the youth|multong bakla  (from Mix)
+ 4. Laki Sa Layaw [Mike Hanopol - Topic]  -> artist: mike hanopol  (from Mix)
+ 5. Juan de la Cruz Band - Panahon (Lyric Video) [polyeastrecords]  -> artist: juan de la cruz band|panahon  (from Mix)
+ 6. SAMPAGUITA   TAO with lyrics [Badong Alonzo GOONS - Guardians Of Our Nation Show]  -> artist: badong alonzo goons guardians of our nation show  (from Mix)
+ 7. Ang Buhay ko [Asin - Topic]  -> artist: asin  (from Mix)
+ 8. Kanlungan (Pana-panahon) - Noel Cabangon with lyrics [im Cheryl]  -> artist: kanlungan|noel cabangon  (from Mix)
+ 9. Kenny Rogers - You Decorated My Life (lyrics) [A1 Clouds]  -> artist: kenny rogers|you decorated my life  (from Mix)
+10. Sometimes When We Touch - Dan Hill (Lyrics Video) [Rodolfo Albaytar]  -> artist: sometimes when we touch|dan hill  (from Mix)
+11. Skyline Pigeon - Elton John (Lyrics Video) [Rodolfo Albaytar]  -> artist: skyline pigeon|elton john  (from Mix)
+12. Marco Sison - My Love Will See You Through (Official Lyric Video) [Universal Records Philippines]  -> artist: marco sison|my love will see you through  (from Mix)
+13. Anne Murray: I Just Fall in Love Again (2003) [happysun]  -> artist: happysun  (from Mix)
+14. You Made Me Live Again - Janet Basco [Luna Dalaga]  -> artist: you made me live again|janet basco  (from Mix)
+15. Leader Of The Band - Dan Fogelberg (Lyrics) [SimpleLyrics]  -> artist: leader of the band|dan fogelberg  (from Mix)
+SUMMARY 0.15 "Eraserheads Ang Huling El Bimbo": 16 songs, 16 different artists, most from one artist: 1 (eraserheads), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Taylor Swift Love Story"
+ 0. Taylor Swift - Love Story [Taylor Swift]  -> artist: taylor swift
+ 1. Taylor Swift - 22 [Taylor Swift]  -> artist: taylor swift  (from Mix (first half))
+ 2. Carly Rae Jepsen - Call Me Maybe [Carly Rae Jepsen]  -> artist: carly rae jepsen  (from Mix (first half))
+ 3. Katy Perry - Teenage Dream (Official Music Video) [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+ 4. Katy Perry - The One That Got Away (Official Music Video) [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+ 5. Adele - Someone Like You (Official Music Video) [Adele]  -> artist: adele  (from Mix (first half))
+ 6. Lewis Capaldi - Before You Go (Official Video) [Lewis Capaldi]  -> artist: lewis capaldi  (from Mix (first half))
+ 7. Lukas Graham - 7 Years [Official Music Video] [Lukas Graham]  -> artist: lukas graham  (from Mix (first half))
+ 8. One Direction - Story of My Life [One Direction]  -> artist: one direction  (from Mix (first half))
+ 9. One Direction - Night Changes [One Direction]  -> artist: one direction  (from Mix (first half))
+10. One Direction - You & I [One Direction]  -> artist: one direction  (from Mix (first half))
+11. One Direction - History (Official Video) [One Direction]  -> artist: one direction  (from Mix (first half))
+12. One Direction - Steal My Girl [One Direction]  -> artist: one direction  (from Mix (first half))
+13. One Direction - Kiss You (Alt. Version) [One Direction]  -> artist: one direction  (from Mix (first half))
+14. One Direction - One Way Or Another (Teenage Kicks) [One Direction]  -> artist: one direction  (from Mix (first half))
+15. One Direction - Midnight Memories [One Direction]  -> artist: one direction  (from Mix (first half))
+SUMMARY 0.14 "Taylor Swift Love Story": 16 songs, 7 different artists, most from one artist: 8 (one direction), seed artist 2 time(s), longest run of one artist: 8
+
+=== 0.15 autoplay, seed search "Taylor Swift Love Story"
+ 0. Taylor Swift - Love Story [Taylor Swift]  -> artist: taylor swift
+ 1. Avril Lavigne - Complicated (Official Video) [Avril Lavigne]  -> artist: avril lavigne  (from Mix)
+ 2. Christina Aguilera - Genie In A Bottle (Official Video) [Christina Aguilera]  -> artist: christina aguilera  (from Mix)
+ 3. The Black Eyed Peas - My Humps [Black Eyed Peas]  -> artist: black eyed peas  (from Mix)
+ 4. Sean Kingston - Beautiful Girls (Official HD Video) [seankingston]  -> artist: seankingston  (from Mix)
+ 5. Shaggy - Angel ft. Rayvon [shaggymedia]  -> artist: shaggy|angel  (from Mix)
+ 6. Cassie - Me & U (Official Music Video) [Bad Boy Entertainment]  -> artist: cassie|me  (from Mix)
+ 7. Nelly - Dilemma (Official Music Video) ft. Kelly Rowland [Nelly]  -> artist: nelly  (from Mix)
+ 8. Kardinal Offishall - Dangerous ft. Akon (Official Music Video) [KardinalOffishall416]  -> artist: kardinal offishall|dangerous  (from Mix)
+ 9. Ne-Yo - Closer [Official Video] [NE-YO]  -> artist: ne yo  (from Mix)
+10. Bobby V. - Slow Down (Official Music Video) [BOBBYVtv]  -> artist: bobby v|slow down  (from Mix)
+11. Usher - U Remind Me (Official Video) [Usher]  -> artist: usher  (from Mix)
+12. Santana - Maria Maria (Official Video) ft. The Product G&B [Santana]  -> artist: santana  (from Mix)
+13. DJ Khaled - Wild Thoughts (Official Video) ft. Rihanna, Bryson Tiller [DJ Khaled]  -> artist: dj khaled  (from Mix)
+14. Kendrick Lamar, SZA - All The Stars [Kendrick Lamar]  -> artist: kendrick lamar  (from Mix)
+15. benny blanco, Halsey & Khalid – Eastside (official video) [benny blanco]  -> artist: benny blanco  (from Mix)
+SUMMARY 0.15 "Taylor Swift Love Story": 16 songs, 16 different artists, most from one artist: 1 (taylor swift), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Linkin Park Numb"
+ 0. Numb (Official Music Video) [4K UPGRADE] – Linkin Park [Linkin Park]  -> artist: linkin park
+ 1. Crawling [Official HD Music Video] - Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 2. What I've Done (Official Music Video) [4K Upgrade] - Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 3. Can't Hear You Now - Mike Shinoda (Official Video) [Mike Shinoda]  -> artist: mike shinoda  (from Mix (first half))
+ 4. Promises I Can't Keep (Official Video) - Mike Shinoda [Mike Shinoda]  -> artist: mike shinoda  (from Mix (first half))
+ 5. Sorry For Now (Official Audio) - Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 6. Halfway Right (Official Audio) - Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 7. One More Light [Official Music Video] - Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 8. Green Day - Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade] [Green Day]  -> artist: green day  (from Mix (first half))
+ 9. Red Hot Chili Peppers - Scar Tissue [Official Music Video] [HD UPGRADE] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+10. Red Hot Chili Peppers - Dani California [Official Music Video] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+11. Red Hot Chili Peppers - Give It Away [Official Music Video] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+12. Red Hot Chili Peppers - Around The World [Official Music Video] [HD UPGRADE] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+13. Red Hot Chili Peppers - Can't Stop [Official Music Video] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+14. Red Hot Chili Peppers - By The Way [Video] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+15. Red Hot Chili Peppers - The Zephyr Song [Official Music Video] [Red Hot Chili Peppers]  -> artist: red hot chili peppers  (from Mix (first half))
+SUMMARY 0.14 "Linkin Park Numb": 16 songs, 4 different artists, most from one artist: 7 (red hot chili peppers), seed artist 6 time(s), longest run of one artist: 7
+
+=== 0.15 autoplay, seed search "Linkin Park Numb"
+ 0. Numb (Official Music Video) [4K UPGRADE] – Linkin Park [Linkin Park]  -> artist: linkin park
+ 1. twenty one pilots: Stressed Out [OFFICIAL VIDEO] [Fueled By Ramen and twenty one pilots]  -> artist: fueled by ramen and twenty one pilots  (from Mix)
+ 2. Hozier - Take Me To Church [Hozier]  -> artist: hozier  (from Mix)
+ 3. Coldplay - Yellow (Official Video) [Coldplay]  -> artist: coldplay  (from Mix)
+ 4. The Cranberries - Zombie (Official Music Video) [TheCranberriesTV]  -> artist: the cranberries|zombie  (from Mix)
+ 5. a-ha - Take On Me (Official Video) [4K] [a-ha]  -> artist: a ha  (from Mix)
+ 6. Billy Idol - Eyes Without A Face [Billy Idol]  -> artist: billy idol  (from Mix)
+ 7. Men At Work - Who Can It Be Now? (Official Video) [Men At Work]  -> artist: men at work  (from Mix)
+ 8. Dire Straits - Money For Nothing (Official Music Video) [Dire Straits]  -> artist: dire straits  (from Mix)
+ 9. Whitesnake - Here I Go Again '87 (Official Music Video) [Whitesnake TV]  -> artist: whitesnake  (from Mix)
+10. 38 Special - Caught Up In You (Official Music Video) [38 Special]  -> artist: 38 special  (from Mix)
+11. Night Ranger - Sister Christian (Official Music Video) [NightRangerOfficial]  -> artist: night ranger|sister christian  (from Mix)
+12. Tesla - Love Song [TESLA]  -> artist: tesla  (from Mix)
+13. Mötley Crüe - Home Sweet Home (Official Music Video) [Mötley Crüe]  -> artist: motley crue  (from Mix)
+14. Kiss - I Was Made For Lovin' You [KISS]  -> artist: kiss  (from Mix)
+15. Blondie - "One Way Or Another" (Audio) [BlondieMusicOfficial]  -> artist: blondie|one way or another  (from Mix)
+SUMMARY 0.15 "Linkin Park Numb": 16 songs, 16 different artists, most from one artist: 1 (linkin park), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Bruno Mars Just The Way You Are"
+ 0. Bruno Mars - Just The Way You Are (Official Music Video) [Bruno Mars]  -> artist: bruno mars
+ 1. Alicia Keys - No One (Official Music Video) [Alicia Keys]  -> artist: alicia keys  (from Mix (first half))
+ 2. Alicia Keys - Un-thinkable (I'm Ready) (Official Video) [Alicia Keys]  -> artist: alicia keys  (from Mix (first half))
+ 3. Destiny's Child - Cater 2 U [Destiny's Child]  -> artist: destiny s child  (from Mix (first half))
+ 4. Ciara - Body Party (Official Video) [Ciara]  -> artist: ciara  (from Mix (first half))
+ 5. Love in This Club, Pt. II [Usher]  -> artist: usher  (from Mix (first half))
+ 6. Mrs. Officer [Lil Wayne]  -> artist: lil wayne  (from Mix (first half))
+ 7. It Wasn't Me [shaggymedia]  -> artist: shaggymedia  (from Mix (first half))
+ 8. No Scrubs [TLC]  -> artist: tlc  (from Mix (first half))
+ 9. Pon de Replay [Rihanna]  -> artist: rihanna  (from Mix (first half))
+10. Promiscuous [Nelly Furtado]  -> artist: nelly furtado  (from Mix (first half))
+11. Disturbia [Rihanna]  -> artist: rihanna  (from Mix (first half))
+12. Don't Stop The Music [Rihanna]  -> artist: rihanna  (from Mix (first half))
+13. Umbrella [Rihanna]  -> artist: rihanna  (from Mix (first half))
+14. Only Girl (In The World) [Rihanna]  -> artist: rihanna  (from Mix (first half))
+15. Rude Boy [Rihanna]  -> artist: rihanna  (from Mix (first half))
+SUMMARY 0.14 "Bruno Mars Just The Way You Are": 16 songs, 10 different artists, most from one artist: 6 (rihanna), seed artist 1 time(s), longest run of one artist: 5
+
+=== 0.15 autoplay, seed search "Bruno Mars Just The Way You Are"
+ 0. Bruno Mars - Just The Way You Are (Official Music Video) [Bruno Mars]  -> artist: bruno mars
+ 1. Imagine Dragons - Thunder [ImagineDragons]  -> artist: imaginedragons  (from Mix)
+ 2. Shawn Mendes - Stitches (Official Music Video) [Shawn Mendes]  -> artist: shawn mendes  (from Mix)
+ 3. Benson Boone - Beautiful Things (Official Music Video) [Benson Boone]  -> artist: benson boone  (from Mix)
+ 4. Shaboozey - A Bar Song (Tipsy) [Official Visualizer] [Shaboozey]  -> artist: shaboozey  (from Mix)
+ 5. Dasha - Austin (Official Music Video) [Dasha]  -> artist: dasha  (from Mix)
+ 6. OneRepublic - Counting Stars [OneRepublic]  -> artist: onerepublic  (from Mix)
+ 7. DJ Snake - Let Me Love You (Official Music Video) ft. Justin Bieber [DJ Snake]  -> artist: dj snake  (from Mix)
+ 8. Nico & Vinz - Am I Wrong [Official Music Video] [Nico & Vinz]  -> artist: nico and vinz  (from Mix)
+ 9. Dua Lipa - Levitating Featuring DaBaby (Official Music Video) [Dua Lipa]  -> artist: dua lipa  (from Mix)
+10. Katy Perry - Roar [Katy Perry]  -> artist: katy perry  (from Mix)
+11. Coldplay - Paradise (Official Video) [Coldplay]  -> artist: coldplay  (from Mix)
+12. twenty one pilots - Ride (Official Video) [twenty one pilots]  -> artist: twenty one pilots  (from Mix)
+13. Lorde - Royals (US Version) [Lorde]  -> artist: lorde  (from Mix)
+14. Sam Smith - Stay With Me (Official Music Video) [SAM SMITH]  -> artist: sam smith  (from Mix)
+15. Imagine Dragons - Demons (Official Music Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix)
+SUMMARY 0.15 "Bruno Mars Just The Way You Are": 16 songs, 15 different artists, most from one artist: 2 (imaginedragons), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Adele Hello"
+ 0. Adele - Hello (Official Music Video) [Adele]  -> artist: adele
+ 1. Set Fire to the Rain [Adele]  -> artist: adele  (from Mix (first half))
+ 2. The One That Got Away [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+ 3. Firework [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+ 4. E.T. [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+ 5. Die Young [kesha]  -> artist: kesha  (from Mix (first half))
+ 6. We R Who We R [kesha]  -> artist: kesha  (from Mix (first half))
+ 7. Your Love Is My Drug [kesha]  -> artist: kesha  (from Mix (first half))
+ 8. Blow [kesha]  -> artist: kesha  (from Mix (first half))
+ 9. Disturbia [Rihanna]  -> artist: rihanna  (from Mix (first half))
+10. Just Dance [Lady Gaga]  -> artist: lady gaga  (from Mix (first half))
+11. Alejandro [Lady Gaga]  -> artist: lady gaga  (from Mix (first half))
+12. Love You Like A Love Song [Selena Gomez]  -> artist: selena gomez  (from Mix (first half))
+13. Don't Stop The Music [Rihanna]  -> artist: rihanna  (from Mix (first half))
+14. Promiscuous [Nelly Furtado]  -> artist: nelly furtado  (from Mix (first half))
+15. Ke$ha - Blow (Official Video) [kesha]  -> artist: ke ha|blow  (from Mix (first half))
+SUMMARY 0.14 "Adele Hello": 16 songs, 8 different artists, most from one artist: 4 (kesha), seed artist 2 time(s), longest run of one artist: 4
+
+=== 0.15 autoplay, seed search "Adele Hello"
+ 0. Adele - Hello (Official Music Video) [Adele]  -> artist: adele
+ 1. Sia - Chandelier (Official Video) [Sia]  -> artist: sia  (from Mix)
+ 2. P!nk - Just Give Me a Reason (Official Video) ft. Nate Ruess [P!NK]  -> artist: p nk  (from Mix)
+ 3. David Guetta - Titanium ft. Sia (Official Video) [David Guetta]  -> artist: david guetta  (from Mix)
+ 4. Alan Walker - Faded [Alan Walker]  -> artist: alan walker  (from Mix)
+ 5. Edward Maya & Vika Jigulina - Stereo Love (Official Music Video) [Spinnin' Records]  -> artist: edward maya|stereo love  (from Mix)
+ 6. Mr. Probz - Waves (Robin Schulz Remix Radio Edit) [Mr. Probz]  -> artist: mr probz  (from Mix)
+ 7. Tove Lo - Habits (Stay High) - Hippie Sabotage Remix [Tove Lo]  -> artist: tove lo  (from Mix)
+ 8. Disclosure - Latch ft. Sam Smith [Disclosure]  -> artist: disclosure  (from Mix)
+ 9. The Chainsmokers - Roses (Official Video) ft. ROZES [ChainsmokersVEVO]  -> artist: chainsmokers  (from Mix)
+10. ZAYN, Taylor Swift - I Don’t Wanna Live Forever (Fifty Shades Darker) [Taylor Swift]  -> artist: taylor swift  (from Mix)
+11. Martin Garrix & Dua Lipa - Scared To Be Lonely (Official Video) [Martin Garrix]  -> artist: martin garrix  (from Mix)
+12. Avicii - Waiting For Love [Avicii]  -> artist: avicii  (from Mix)
+13. Imagine Dragons - Whatever It Takes (Official Music Video) [ImagineDragons]  -> artist: imaginedragons  (from Mix)
+14. AWOLNATION - Sail (Official Music Video) [Red Bull Records]  -> artist: awolnation|sail  (from Mix)
+15. The White Stripes - Seven Nation Army (Official Music Video) [The White Stripes]  -> artist: the white stripes  (from Mix)
+SUMMARY 0.15 "Adele Hello": 16 songs, 16 different artists, most from one artist: 1 (adele), seed artist 1 time(s), longest run of one artist: 1
+

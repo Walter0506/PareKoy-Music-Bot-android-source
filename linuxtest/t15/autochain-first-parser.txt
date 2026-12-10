@@ -1,0 +1,228 @@
+=== 0.14 autoplay, seed search "Ed Sheeran Perfect"
+ 0. Ed Sheeran - Perfect (Official Music Video) [Ed Sheeran]  -> artist: ed sheeran
+ 1. Passenger - Let Her Go (Feat. Ed Sheeran - Anniversary Edition) [Official Video] [Passenger]  -> artist: passenger  (from Mix (first half))
+ 2. Tom Odell - Another Love (Official Video) [Tom Odell]  -> artist: tom odell  (from Mix (first half))
+ 3. Lewis Capaldi - Someone You Loved [Lewis Capaldi]  -> artist: lewis capaldi  (from Mix (first half))
+ 4. Billie Eilish, Khalid - lovely [Billie Eilish]  -> artist: billie eilish  (from Mix (first half))
+ 5. Selena Gomez - Lose You To Love Me (Official Music Video) [Selena Gomez]  -> artist: selena gomez  (from Mix (first half))
+ 6. Rihanna - Stay ft. Mikky Ekko [Rihanna]  -> artist: rihanna  (from Mix (first half))
+ 7. Rihanna - Love On The Brain (Lyrics) [Cakes & Eclairs]  -> artist: rihanna  (from Mix (first half))
+ 8. Rihanna - Where Have You Been [Rihanna]  -> artist: rihanna  (from Mix (first half))
+ 9. Rihanna - Only Girl (In The World) [Rihanna]  -> artist: rihanna  (from Mix (first half))
+10. Katy Perry - California Gurls (Official Music Video) ft. Snoop Dogg [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+11. Katy Perry - Hot N Cold (Official Music Video) [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+12. Katy Perry - The One That Got Away (Official Music Video) [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+13. Lady Gaga - Just Dance (Official Music Video) ft. Colby O'Donis [Lady Gaga]  -> artist: lady gaga  (from Mix (first half))
+14. Pitbull, Ke$ha - Timber (featuring Ke$ha - Official Video) [Pitbull]  -> artist: pitbull  (from Mix (first half))
+15. Pitbull - Feel This Moment (Official Video) ft. Christina Aguilera [Pitbull]  -> artist: pitbull  (from Mix (first half))
+SUMMARY 0.14 "Ed Sheeran Perfect": 16 songs, 10 different artists, most from one artist: 4 (rihanna), seed artist 1 time(s), longest run of one artist: 4
+
+=== 0.15 autoplay, seed search "Ed Sheeran Perfect"
+ 0. Ed Sheeran - Perfect (Official Music Video) [Ed Sheeran]  -> artist: ed sheeran
+ 1. Benson Boone - Beautiful Things (Official Music Video) [Benson Boone]  -> artist: benson boone  (from Mix)
+ 2. Chappell Roan - Pink Pony Club (Official Music Video) [Chappell Roan]  -> artist: chappell roan  (from Mix)
+ 3. Ella Langley - Choosin' Texas (Official Video) [Ella Langley]  -> artist: ella langley  (from Mix)
+ 4. Lady Antebellum - Need You Now [Lady A]  -> artist: lady antebellum  (from Mix)
+ 5. Keith Urban - Blue Ain't Your Color (Official Music Video) [Keith Urban]  -> artist: keith urban  (from Mix)
+ 6. Alan Jackson - Remember When (Official HD Video) [Alan Jackson]  -> artist: alan jackson  (from Mix)
+ 7. Lonestar - Amazed (Official Music Video) [Lonestar]  -> artist: lonestar  (from Mix)
+ 8. Luke Combs - Beautiful Crazy (Official Video) [Luke Combs]  -> artist: luke combs  (from Mix)
+ 9. Kid Rock - Picture feat. Sheryl Crow [Official Music Video] [Kid Rock]  -> artist: kid rock  (from Mix)
+10. Audioslave - Like a Stone (Official Video) [Audioslave]  -> artist: audioslave  (from Mix)
+11. Pearl Jam - Black (Official Audio) [Pearl Jam]  -> artist: pearl jam  (from Mix)
+12. Evanescence - Bring Me To Life (Official HD Music Video) ft. Paul McCoy [Evanescence]  -> artist: evanescence  (from Mix)
+13. System Of A Down - Toxicity (Official HD Video) [System Of A Down]  -> artist: system of a down  (from Mix)
+14. Marilyn Manson - Sweet Dreams (Are Made Of This) (Alt. Version) [Marilyn Manson]  -> artist: marilyn manson  (from Mix)
+15. Disturbed - Down With The Sickness (Official Music Video) [HD UPGRADE] [Disturbed]  -> artist: disturbed  (from Mix)
+SUMMARY 0.15 "Ed Sheeran Perfect": 16 songs, 16 different artists, most from one artist: 1 (ed sheeran), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Ben&Ben Kathang Isip"
+ 0. Kathang Isip [Ben&Ben]  -> artist: ben and ben
+ 1. Magnus Haven - Imahe (Official Lyric Video) [Magnus Haven]  -> artist: magnus haven  (from Mix (first half))
+ 2. Silent Sanctuary - 14 (Official Lyric Video) [Universal Records Philippines]  -> artist: silent sanctuary  (from Mix (first half))
+ 3. Burnout [Sugarfree Official]  -> artist: sugarfree  (from Mix (first half))
+ 4. Huwag Na Huwag Mong Sasabihin [Kitchie Nadal - Topic]  -> artist: kitchie nadal  (from Mix (first half))
+ 5. Kundiman [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 6. Ingat Ka [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 7. Bumalik Ka Na Sa'kin [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 8. Rebound [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+ 9. Migraine [Moonstar88]  -> artist: moonstar88  (from Mix (first half))
+10. Pangarap Lang Kita [Parokya Ni Edgar - Topic]  -> artist: parokya ni edgar  (from Mix (first half))
+11. Ikaw Lamang [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+12. Sa Ngalan Ng Pag-Ibig [December Avenue]  -> artist: december avenue  (from Mix (first half))
+13. Dahan [December Avenue]  -> artist: december avenue  (from Mix (first half))
+14. Bulong [December Avenue]  -> artist: december avenue  (from Mix (first half))
+15. December Avenue feat. Moira Dela Torre - Kung 'Di Rin Lang Ikaw (OFFICIAL MUSIC VIDEO) [TOWERofDOOM]  -> artist: december avenue  (from Mix (first half))
+SUMMARY 0.14 "Ben&Ben Kathang Isip": 16 songs, 8 different artists, most from one artist: 6 (silent sanctuary), seed artist 1 time(s), longest run of one artist: 4
+
+=== 0.15 autoplay, seed search "Ben&Ben Kathang Isip"
+ 0. Kathang Isip [Ben&Ben]  -> artist: ben and ben
+ 1. Mundo [IV OF SPADES]  -> artist: iv of spades  (from Mix)
+ 2. "Kahel na Langit" - Maki (Official Music Video) [Tarsier Records]  -> artist: kahel na langit  (from Mix)
+ 3. December Avenue - Saksi Ang Langit (OFFICIAL LYRIC VIDEO) [December Avenue]  -> artist: december avenue  (from Mix)
+ 4. Tensionado - Soapdish (Official Lyric Visuals) [Viva Records]  -> artist: tensionado  (from Mix)
+ 5. Eraserheads - Spoliarium (Lyrics) [7clouds Rock]  -> artist: eraserheads  (from Mix)
+ 6. Orange & Lemons - Heaven Knows (This Angel Has Flown) (Official Lyric Video) [Universal Records Philippines]  -> artist: orange  (from Mix)
+ 7. Zack Tabudlo - Habang Buhay [Zack Tabudlo]  -> artist: zack tabudlo  (from Mix)
+ 8. PALAGI - TJ Monterde | OFFICIAL MUSIC VIDEO [TJ Monterde]  -> artist: tj monterde  (from Mix)
+ 9. Silent Sanctuary - 14 (Official Lyric Video) [Universal Records Philippines]  -> artist: silent sanctuary  (from Mix)
+10. Jireh Lim - BUKO (Official Music Video) [Jireh Lim]  -> artist: jireh lim  (from Mix)
+11. Pusong Ligaw [Jericho - Topic]  -> artist: jericho  (from Mix)
+12. Imahe [Magnus Haven]  -> artist: magnus haven  (from Mix)
+13. PALAGI - TJxKZ Version | OFFICIAL LYRIC VIDEO [TJ Monterde]  -> artist: palagi  (from Mix)
+14. December Avenue - Sa Ngalan Ng Pag-Ibig [Tower of Doom Music]  -> artist: december avenue  (from Mix)
+15. Tibok - Earl Agustin (AshBin Version Music Video) [Earl Agustin and Vicor Music]  -> artist: tibok  (from Mix)
+SUMMARY 0.15 "Ben&Ben Kathang Isip": 16 songs, 15 different artists, most from one artist: 2 (december avenue), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Moira Dela Torre Tagpuan"
+ 0. Tagpuan - Moira Dela Torre (Lyrics) [Vibe lyrics]  -> artist: tagpuan
+ 1. Maldita - Porque (Lyrics) [Your Favorites]  -> artist: maldita  (from Mix (first half))
+ 2. Silent Sanctuary - 14 [Luna Dalaga]  -> artist: silent sanctuary  (from Mix (first half))
+ 3. shean - ako ang bagyo (Lyrics) [Jessie's Lounge]  -> artist: shean  (from Mix (first half))
+ 4. Libu-Libong Buwan (Uuwian) - Kyle Raphael (Official Music Video) [Viva Records and Kyle Raphael]  -> artist: libu libong buwan  (from Mix (first half))
+ 5. Na para bang by mariah deborah (lyrics) [Midnight Rose Lyrics]  -> artist: midnight rose lyrics  (from Mix (first half))
+ 6. Jolianne, Arthur Nery — Palayo Sa Mundo (Official Music Video) [Jolianne]  -> artist: jolianne  (from Mix (first half))
+ 7. Pag-ibig ng Ikaw at Ako - Earl Agustin (Visualizer) [Earl Agustin]  -> artist: earl agustin  (from Mix (first half))
+ 8. Shamrock - Alipin (Khel Pangilinan) | BRS Episode 1 Full Performance [Michael Pangilinan]  -> artist: shamrock  (from Mix (first half))
+ 9. Michael Jackson - You Are Not Alone (Khel Pangilinan) | BRS Episode 1 Full Performance [Michael Pangilinan]  -> artist: michael jackson  (from Mix (first half))
+10. George Benson - Nothing's Gonna Change My Love For You (Khel Pangilinan) | BRS Ep 3 Full Performance [Michael Pangilinan]  -> artist: george benson  (from Mix (first half))
+11. I’ll Be – Edwin McCain (Khel Pangilinan Cover) [3rdyxSkyZyn]  -> artist: i ll be  (from Mix (first half))
+12. You Are Not Alone – Michael Jackson (Khel Pangilinan Cover) [3rdyxSkyZyn]  -> artist: you are not alone  (from Mix (first half))
+13. Ako'y Sayo Ika'y Akin Lamang - IAXE (Khel Pangilinan Cover with Lyrics) [3rdyxSkyZyn]  -> artist: ako y sayo ika y akin lamang  (from Mix (first half))
+14. If Ever You’re in My Arms Again - Peabo Bryson (Khel Pangilinan Cover with Lyrics) [3rdyxSkyZyn]  -> artist: if ever you re in my arms again  (from Mix (first half))
+15. Angels Brought Me Here – Guy Sebastian (Khel Pangilinan Cover with Lyrics) [3rdyxSkyZyn]  -> artist: angels brought me here  (from Mix (first half))
+SUMMARY 0.14 "Moira Dela Torre Tagpuan": 16 songs, 16 different artists, most from one artist: 1 (tagpuan), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.15 autoplay, seed search "Moira Dela Torre Tagpuan"
+ 0. Tagpuan - Moira Dela Torre (Lyrics) [Vibe lyrics]  -> artist: tagpuan
+ 1. Na para bang by mariah deborah (lyrics) [Midnight Rose Lyrics]  -> artist: midnight rose lyrics  (from Mix)
+ 2. Tahanan (Live at The Cozy Cove) - Adie [Nine Degrees North]  -> artist: tahanan  (from Mix)
+ 3. Naiilang (Live at The Cozy Cove) - Le John [Nine Degrees North]  -> artist: naiilang  (from Mix)
+ 4. sining (Live at The Cozy Cove) - Dionela ft. Jay R [Nine Degrees North]  -> artist: sining  (from Mix)
+ 5. Multo (Live at The Cozy Cove) - Cup of Joe [Nine Degrees North]  -> artist: multo  (from Mix)
+ 6. Misteryoso (Live at The Cozy Cove) - Cup of Joe [Nine Degrees North]  -> artist: misteryoso  (from Mix)
+ 7. Bahala Na (Live at The Cozy Cove) - Kenaniah [Nine Degrees North]  -> artist: bahala na  (from Mix)
+ 8. Lifetime (Reimagined)(Live at The Cozy Cove) - Ben & Ben [Nine Degrees North and Ben&Ben]  -> artist: lifetime  (from Mix)
+ 9. This Time (Live at The Cozy Cove) - Freestyle [Nine Degrees North]  -> artist: this time  (from Mix)
+10. Palagi (Live at The Cozy Cove) - TJ Monterde [Nine Degrees North]  -> artist: palagi  (from Mix)
+11. Tensionado (Live at The Cozy Cove) - Soapdish [Nine Degrees North]  -> artist: tensionado  (from Mix)
+12. Mahal Magmahal (Live at The Cozy Cove) - Esremborak [Nine Degrees North and Esremborak Est 2015]  -> artist: mahal magmahal  (from Mix)
+13. Kay Tagal Kitang Hinintay (Live at The Cozy Cove) - Sponge Cola [Nine Degrees North]  -> artist: kay tagal kitang hinintay  (from Mix)
+14. Jopay (Live at The Cozy Cove) - Mayonnaise [Nine Degrees North]  -> artist: jopay  (from Mix)
+15. Alumni Homecoming (Live at Alpas La Union) - Parokya Ni Edgar [Nine Degrees North]  -> artist: alumni homecoming  (from Mix)
+SUMMARY 0.15 "Moira Dela Torre Tagpuan": 16 songs, 16 different artists, most from one artist: 1 (tagpuan), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Eraserheads Ang Huling El Bimbo"
+ 0. Eraserheads - Ang Huling El Bimbo [Eraserheads Official Channel]  -> artist: eraserheads
+ 1. Callalily - Magbalik [CallalilyVEVO]  -> artist: callalily  (from Mix (first half))
+ 2. Moonstar 88 - Migraine [sonyphilippinesVEVO]  -> artist: moonstar 88  (from Mix (first half))
+ 3. Pangarap Lang Kita - Parokya Ni Edgar feat. Hapee Sy  - Narrative V1 [Avid Liongoren]  -> artist: pangarap lang kita  (from Mix (first half))
+ 4. Imago - Sundo (Lyrics) [TikTokHymn]  -> artist: imago  (from Mix (first half))
+ 5. Silent Sanctuary - Kundiman (Lyrics) [7clouds Philippines]  -> artist: silent sanctuary  (from Mix (first half))
+ 6. December Avenue - Eroplanong Papel Lyric Video (Official) [TOWERofDOOM]  -> artist: december avenue  (from Mix (first half))
+ 7. December Avenue - Kahit Di Mo Alam [Tower of Doom Music]  -> artist: december avenue  (from Mix (first half))
+ 8. December Avenue - Sa Ngalan Ng Pag-Ibig (OFFICIAL MUSIC VIDEO) [TOWERofDOOM]  -> artist: december avenue  (from Mix (first half))
+ 9. December Avenue - Magkunwari ('Di Man Tayo) [TODA One I Love Official Soundtrack] [Tower of Doom Music]  -> artist: december avenue  (from Mix (first half))
+10. Kung Wala Ka [HALE]  -> artist: hale  (from Mix (first half))
+11. Blue Sky [HALE]  -> artist: hale  (from Mix (first half))
+12. Burnout [Sugarfree Official]  -> artist: sugarfree  (from Mix (first half))
+13. Bumalik Ka Na Sa'kin [Silent Sanctuary]  -> artist: silent sanctuary  (from Mix (first half))
+14. Simpleng Tulad Mo - Daniel Padilla (Music Video) [ABS-CBN Star Music]  -> artist: simpleng tulad mo  (from Mix (first half))
+15. Dahil Sa'yo - Inigo Pascual (Music Video) [ABS-CBN Star Music]  -> artist: dahil sa yo  (from Mix (first half))
+SUMMARY 0.14 "Eraserheads Ang Huling El Bimbo": 16 songs, 11 different artists, most from one artist: 4 (december avenue), seed artist 1 time(s), longest run of one artist: 4
+
+=== 0.15 autoplay, seed search "Eraserheads Ang Huling El Bimbo"
+ 0. Eraserheads - Ang Huling El Bimbo [Eraserheads Official Channel]  -> artist: eraserheads
+ 1. Siakol - Tropa (Lyric Video) [Siakol]  -> artist: siakol  (from Mix)
+ 2. Sponge Cola - Nakapagtataka (Official Lyric Video) [Universal Records Philippines]  -> artist: sponge cola  (from Mix)
+ 3. Jeepney (Live at The Cozy Cove) - Sponge Cola [Nine Degrees North]  -> artist: jeepney  (from Mix)
+ 4. Raining in Manila (Live at The Cozy Cove) - Lola Amour [Nine Degrees North]  -> artist: raining in manila  (from Mix)
+ 5. dahan-dahan (Live at The Cozy Cove) - Lola Amour [Nine Degrees North]  -> artist: dahan dahan  (from Mix)
+ 6. Tensionado (Live at The Cozy Cove) - Soapdish [Nine Degrees North]  -> artist: tensionado  (from Mix)
+ 7. Heaven Knows - This Angel Has Flown (Live at The Cozy Cove) - Orange & Lemons [Nine Degrees North]  -> artist: heaven knows  (from Mix)
+ 8. Palagi (Live at The Cozy Cove) - TJ Monterde [Nine Degrees North]  -> artist: palagi  (from Mix)
+ 9. Marilag (Live at The Cozy Cove) - Dionela [Nine Degrees North]  -> artist: marilag  (from Mix)
+10. Paraluman (Live at The Cozy Cove) - Adie [Nine Degrees North]  -> artist: paraluman  (from Mix)
+11. Ikaw Lamang (Live at The Cozy Cove) - Silent Sanctuary [Nine Degrees North]  -> artist: ikaw lamang  (from Mix)
+12. Migraine (Live at The Cozy Cove) - Moonstar88 [Nine Degrees North]  -> artist: migraine  (from Mix)
+13. Di na Babalik (Live at The Cozy Cove) - This Band [Nine Degrees North]  -> artist: di na babalik  (from Mix)
+14. Jopay (Live at The Cozy Cove) - Mayonnaise [Nine Degrees North]  -> artist: jopay  (from Mix)
+15. Kapag Lasing Malambing (Live at The Cozy Cove) - Mayonnaise [Nine Degrees North]  -> artist: kapag lasing malambing  (from Mix)
+SUMMARY 0.15 "Eraserheads Ang Huling El Bimbo": 16 songs, 16 different artists, most from one artist: 1 (eraserheads), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Taylor Swift Love Story"
+ 0. Taylor Swift - Love Story [Taylor Swift]  -> artist: taylor swift
+ 1. Avril Lavigne - Girlfriend (Official Video) [Avril Lavigne]  -> artist: avril lavigne  (from Mix (first half))
+ 2. Cher Lloyd - Want U Back (US Version) [Cher Lloyd]  -> artist: cher lloyd  (from Mix (first half))
+ 3. Zendaya - Replay [Zendaya]  -> artist: zendaya  (from Mix (first half))
+ 4. Bridgit Mendler - Ready or Not [Bridgit Mendler]  -> artist: bridgit mendler  (from Mix (first half))
+ 5. Bridgit Mendler - Hurricane (Official Video) [Bridgit Mendler]  -> artist: bridgit mendler  (from Mix (first half))
+ 6. Becky G - Shower (Official Video) [Becky G]  -> artist: becky g  (from Mix (first half))
+ 7. Carly Rae Jepsen - Call Me Maybe [Carly Rae Jepsen]  -> artist: carly rae jepsen  (from Mix (first half))
+ 8. Lady Gaga - Just Dance (Official Music Video) ft. Colby O'Donis [Lady Gaga]  -> artist: lady gaga  (from Mix (first half))
+ 9. Katy Perry - California Gurls (Official Music Video) ft. Snoop Dogg [Katy Perry]  -> artist: katy perry  (from Mix (first half))
+10. Nicki Minaj - Starships (Explicit) (Official Video) [Nicki Minaj]  -> artist: nicki minaj  (from Mix (first half))
+11. Ariana Grande - Break Free (Official Video) ft. Zedd [Ariana Grande]  -> artist: ariana grande  (from Mix (first half))
+12. Pitbull, Ke$ha - Timber (featuring Ke$ha - Official Video) [Pitbull]  -> artist: pitbull  (from Mix (first half))
+13. Ke$ha - TiK ToK (Official HD Video) [kesha]  -> artist: ke ha  (from Mix (first half))
+14. Icona Pop - I Love It (feat. Charli XCX) [OFFICIAL VIDEO] [Icona Pop]  -> artist: icona pop  (from Mix (first half))
+15. Calvin Harris - Feel So Close (Official Video) [Calvin Harris]  -> artist: calvin harris  (from Mix (first half))
+SUMMARY 0.14 "Taylor Swift Love Story": 16 songs, 15 different artists, most from one artist: 2 (bridgit mendler), seed artist 1 time(s), longest run of one artist: 2
+
+=== 0.15 autoplay, seed search "Taylor Swift Love Story"
+ 0. Taylor Swift - Love Story [Taylor Swift]  -> artist: taylor swift
+ 1. OneRepublic - Counting Stars [OneRepublic]  -> artist: onerepublic  (from Mix)
+ 2. Benson Boone - Beautiful Things (Official Music Video) [Benson Boone]  -> artist: benson boone  (from Mix)
+ 3. John Legend - All of Me (Official Video) [John Legend]  -> artist: john legend  (from Mix)
+ 4. Rihanna - Diamonds [Rihanna]  -> artist: rihanna  (from Mix)
+ 5. Christina Perri - A Thousand Years [Official Music Video] [Christina Perri]  -> artist: christina perri  (from Mix)
+ 6. Imagine Dragons - Thunder [ImagineDragons]  -> artist: imaginedragons  (from Mix)
+ 7. Coldplay - Hymn For The Weekend (Official Video) [Coldplay]  -> artist: coldplay  (from Mix)
+ 8. Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video] [Charlie Puth]  -> artist: charlie puth  (from Mix)
+ 9. Maroon 5 - Girls Like You ft. Cardi B (Official Music Video) [Maroon 5]  -> artist: maroon 5  (from Mix)
+10. Shaboozey - A Bar Song (Tipsy) [Official Visualizer] [Shaboozey]  -> artist: shaboozey  (from Mix)
+11. Stella Lefty - Boston (Lyric Video) [Stella Lefty]  -> artist: stella lefty  (from Mix)
+12. Lewis Capaldi - Someone You Loved [Lewis Capaldi]  -> artist: lewis capaldi  (from Mix)
+13. Lukas Graham - 7 Years [Official Music Video] [Lukas Graham]  -> artist: lukas graham  (from Mix)
+14. One Direction - Story of My Life [One Direction]  -> artist: one direction  (from Mix)
+15. Shawn Mendes, Camila Cabello - Señorita [Shawn Mendes]  -> artist: shawn mendes  (from Mix)
+SUMMARY 0.15 "Taylor Swift Love Story": 16 songs, 16 different artists, most from one artist: 1 (taylor swift), seed artist 1 time(s), longest run of one artist: 1
+
+=== 0.14 autoplay, seed search "Linkin Park Numb"
+ 0. Numb (Official Music Video) [4K UPGRADE] – Linkin Park [Linkin Park]  -> artist: linkin park
+ 1. Faint (Official Music Video) [4K UPGRADE] – Linkin Park [Linkin Park]  -> artist: linkin park  (from Mix (first half))
+ 2. Metallica: Enter Sandman (Official Music Video) [Metallica]  -> artist: metallica  (from Mix (first half))
+ 3. Metallica: Sad But True (Official Music Video) [Metallica]  -> artist: metallica  (from Mix (first half))
+ 4. Metallica: The Unforgiven (Official Music Video) [Metallica]  -> artist: metallica  (from Mix (first half))
+ 5. Turn The Page [Metallica]  -> artist: metallica  (from Mix (first half))
+ 6. Hero of the Day (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+ 7. Wherever I May Roam [Metallica]  -> artist: metallica  (from Mix (first half))
+ 8. From Whom The Bell Tolls [METALLICA] [FridgeMC]  -> artist: fridgemc  (from Mix (first half))
+ 9. Ride The Lightning (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+10. Fade To Black (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+11. Creeping Death (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+12. Seek & Destroy (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+13. One (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+14. Welcome Home (Sanitarium) (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+15. For Whom The Bell Tolls (Remastered) [Metallica]  -> artist: metallica  (from Mix (first half))
+SUMMARY 0.14 "Linkin Park Numb": 16 songs, 3 different artists, most from one artist: 13 (metallica), seed artist 2 time(s), longest run of one artist: 7
+
+=== 0.15 autoplay, seed search "Linkin Park Numb"
+ 0. Numb (Official Music Video) [4K UPGRADE] – Linkin Park [Linkin Park]  -> artist: linkin park
+ 1. Three Days Grace - I Hate Everything About You (Official Video) [Three Days Grace]  -> artist: three days grace  (from Mix)
+ 2. System Of A Down - Chop Suey! (Official HD Video) [System Of A Down]  -> artist: system of a down  (from Mix)
+ 3. Drowning Pool - Bodies (Official HD Music Video) [Drowning Pool]  -> artist: drowning pool  (from Mix)
+ 4. Seether - Remedy [Seether]  -> artist: seether  (from Mix)
+ 5. Staind - It's Been Awhile (Official Video) [Staind]  -> artist: staind  (from Mix)
+ 6. Bush - Glycerine [Bush]  -> artist: bush  (from Mix)
+ 7. TOOL - Sober (Official Video) [TOOL]  -> artist: tool  (from Mix)
+ 8. Korn - Got The Life (Official HD Video) [KoRn]  -> artist: korn  (from Mix)
+ 9. Slipknot - Before I Forget [OFFICIAL VIDEO] [HD] [Slipknot]  -> artist: slipknot  (from Mix)
+10. Godsmack - I Stand Alone [Godsmack]  -> artist: godsmack  (from Mix)
+11. P.O.D. - Youth of the Nation (Official Music Video) [HD] [P.O.D.]  -> artist: p o d  (from Mix)
+12. Rob Zombie - Dragula [Rob Zombie]  -> artist: rob zombie  (from Mix)
+13. Danzig - Mother 93 Live [Danzig-Verotik Entertainment]  -> artist: danzig verotik entertainment  (from Mix)
+14. Skid Row - I Remember You (Official Music Video) [RHINO]  -> artist: skid row  (from Mix)
+15. Warrant - Heaven [Warrant Official YouTube Channel]  -> artist: warrant official youtube  (from Mix)
+SUMMARY 0.15 "Linkin Park Numb": 16 songs, 16 different artists, most from one artist: 1 (linkin park), seed artist 1 time(s), longest run of one artist: 1
+

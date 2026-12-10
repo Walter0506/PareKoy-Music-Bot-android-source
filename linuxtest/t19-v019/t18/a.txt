@@ -1,0 +1,39 @@
+# 0.18 run A: solo 2-10 request while idle, seek, dedication while playing
+2 PM 3
+4 PM 2
+6 PM ed sheeran perfect
+8 PM adele hello
+10 PM bruno mars grenade
+12 PM c2
+14 PM adele someone like you
+16 PM 1
+18 PM 1
+40 PM t
+42 PM j 120
+48 PM t
+50 PM +30
+55 PM t
+57 PM -60
+62 PM t
+64 PM j abc
+66 PM ct
+68 PM x
+70 PM +10
+75 PM t
+77 PM x
+80 PM ded
+82 PM Maria
+84 PM linkin park numb
+86 PM happy birthday Maria
+88 PM 2
+95 PM q
+98 PM j 9999
+112 PM q
+114 PM j 9999
+128 PM j 9999
+140 PM q
+142 PM 2
+144 PM 0
+146 PM 11
+148 PM +
+153 PM t

@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "gender": 4096,
+  "channel": "",
+  "udpPort": 1666,
+  "crossfade": 10,
+  "autoplay": false,
+  "tcpPort": 1666,
+  "volume": 40,
+  "channelPassword": "",
+  "password": "p&w",
+  "encrypted": false,
+  "name": "gokbu.example.net",
+  "host": "gokbu.example.net",
+  "nickname": "bot",
+  "id": "cbd8ce81-b389-470c-a7bf-4a279fc64b71",
+  "admins": "",
+  "username": "bot",
+  "status": ""
+}

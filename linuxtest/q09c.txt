@@ -1,0 +1,18 @@
+1 CH p ezra band walang iba
+12 CH q http://127.0.0.1:8099/a.mp3
+15 CH q http://127.0.0.1:8099/b.mp3
+18 CH q
+20 CH pq 2
+30 CH q
+54 CH np
+56 CH q
+58 CH q http://127.0.0.1:8099/c.mp3
+64 CH u http://127.0.0.1:8099/a.mp3
+70 CH q
+72 CH np
+100 CH np
+102 CH q
+125 CH np
+127 CH q
+160 CH np
+162 CH q

@@ -1,0 +1,22 @@
+flat levels of the ten tones (dB, relative): -11.6 -2.6 -0.3 -0.2 +0.0 -0.1 -0.4 -1.4 -8.9 -10.7
+ 31Hz   +12 dB: that tone  +12.2 dB (math says  +12.4); 62Hz  +2.7 (math  +3.0); farthest other tone moved 3.2 dB from the math
+ 62Hz   +12 dB: that tone  +12.5 dB (math says  +12.4); 31Hz  +6.2 (math  +3.0); 125Hz  +2.7 (math  +3.0); farthest other tone moved 3.2 dB from the math
+125Hz   +12 dB: that tone  +12.3 dB (math says  +12.4); 62Hz  +3.4 (math  +3.0); 250Hz  +3.2 (math  +3.0); farthest other tone moved 1.6 dB from the math
+250Hz   +12 dB: that tone  +12.2 dB (math says  +12.4); 125Hz  +3.1 (math  +3.0); 500Hz  +2.7 (math  +3.0); farthest other tone moved 9.5 dB from the math
+500Hz   +12 dB: that tone  +12.3 dB (math says  +12.4); 250Hz  +2.7 (math  +3.0); 1kHz  +2.4 (math  +3.0); farthest other tone moved 23.7 dB from the math
+ 1kHz   +12 dB: that tone  +12.5 dB (math says  +12.4); 500Hz  +2.8 (math  +3.0); 2kHz  +3.1 (math  +2.9); farthest other tone moved 1.9 dB from the math
+ 2kHz   +12 dB: that tone  +13.0 dB (math says  +12.4); 1kHz  +3.3 (math  +3.0); 4kHz  +2.3 (math  +2.9); farthest other tone moved 2.7 dB from the math
+ 4kHz   +12 dB: that tone  +12.8 dB (math says  +12.4); 2kHz  +3.1 (math  +3.0); 8kHz  +9.0 (math  +2.7); farthest other tone moved 6.3 dB from the math
+ 8kHz   +12 dB: that tone  +17.5 dB (math says  +12.4); 4kHz  +2.7 (math  +3.3); 16kHz  +4.8 (math  +1.8); farthest other tone moved 3.0 dB from the math
+16kHz   +12 dB: that tone  +16.3 dB (math says  +12.4); 8kHz  +8.6 (math  +4.7); farthest other tone moved 3.9 dB from the math
+ 31Hz   -24 dB: that tone  -32.8 dB (math says  -23.6); 62Hz  -6.7 (math  -6.0); farthest other tone moved 3.5 dB from the math
+ 62Hz   -24 dB: that tone  -18.5 dB (math says  -23.6); 31Hz -11.3 (math  -6.0); 125Hz  -5.9 (math  -6.0); farthest other tone moved 5.5 dB from the math
+125Hz   -24 dB: that tone  -22.9 dB (math says  -23.6); 62Hz  -5.7 (math  -6.0); 250Hz  -6.4 (math  -6.0); farthest other tone moved 5.1 dB from the math
+250Hz   -24 dB: that tone  -23.7 dB (math says  -23.6); 125Hz  -6.6 (math  -6.0); 500Hz  -6.2 (math  -6.0); farthest other tone moved 2.9 dB from the math
+500Hz   -24 dB: that tone  -24.8 dB (math says  -23.6); 250Hz  -6.2 (math  -6.0); 1kHz  -6.1 (math  -6.0); farthest other tone moved 7.4 dB from the math
+ 1kHz   -24 dB: that tone  -24.0 dB (math says  -23.6); 500Hz  -6.5 (math  -6.1); 2kHz  -5.9 (math  -6.0); farthest other tone moved 42.4 dB from the math
+ 2kHz   -24 dB: that tone  -23.5 dB (math says  -23.6); 1kHz  -6.2 (math  -6.1); 4kHz  -5.0 (math  -5.9); farthest other tone moved 4.5 dB from the math
+ 4kHz   -24 dB: that tone  -22.6 dB (math says  -23.6); 2kHz  -5.9 (math  -6.2); 8kHz  -2.0 (math  -5.6); farthest other tone moved 4.6 dB from the math
+ 8kHz   -24 dB: that tone  -20.2 dB (math says  -23.6); 4kHz -10.9 (math  -6.6); 16kHz  -5.1 (math  -3.8); farthest other tone moved 4.3 dB from the math
+16kHz   -24 dB: that tone  -25.1 dB (math says  -23.6); 8kHz  -2.3 (math  -8.9); farthest other tone moved 6.6 dB from the math
+WORST difference at the band's own tone: 9.3 dB

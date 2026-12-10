@@ -1,0 +1,6 @@
+2 CH p walang iba ezra band
+10 CH dl
+25 PM fw
+27 JOIN /Locked/ lockpw
+35 JOIN /Lounge/
+40 FILES

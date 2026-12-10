@@ -1,0 +1,6 @@
+2 CH xf 4
+3 CH p http://127.0.0.1:8126/stall/long4.mp3?r=51&n=2
+90 CH p http://127.0.0.1:8907/f440.mp3
+96 CH p http://127.0.0.1:8126/stall/long4.mp3?r=52&n=2
+140 CH v 30
+150 CH v 90

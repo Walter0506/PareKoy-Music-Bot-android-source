@@ -1,0 +1,11 @@
+start Tue Nov  3 10:24:32 PM UTC 2026
+./batch19all.sh: line 5: ./batch19.sh: Permission denied
+== run19jail 22:24:32
+== run16move 22:26:57
+== run16pause 22:28:48
+== run17ytm 22:33:53
+== run18a 22:36:38
+== run18b 22:39:34
+== run18c 22:41:34
+== run19ap 22:42:44
+BATCH19ALL DONE Tue Nov  3 10:48:31 PM UTC 2026

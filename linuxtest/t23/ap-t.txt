@@ -1,0 +1,16 @@
+# 0.23 empty-channel pause: tester (admin) stays in the root channel and sends PMs
+1 MKCHAN AP23
+5 MOVEBOT /AP23/
+8 PM p ed sheeran perfect
+30 PM t
+42 PM t
+52 PM t
+66 PM t
+75 PM x
+96 PM t
+100 PM x
+104 PM t
+118 PM n
+126 PM t
+132 PM t
+150 PM u https://ice1.somafm.com/groovesalad-128-mp3

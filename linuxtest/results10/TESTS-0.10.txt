@@ -1,0 +1,44 @@
+Parekoy Android 0.10 tests (Linux, local TeamTalk server, not on a phone)
+
+Each test runs the bot's core (the same Java code as the app) on Linux with a
+test user in the channel who sends the commands and records what the bot sends.
+xfcheck-all.txt has the level of each test tone every half second, so a
+crossfade shows as one tone going down while the next goes up.
+
+Test tones: t1 440 Hz 40 s, t2 660 Hz 40 s, t3 880 Hz 35 s, t4 1000 Hz 12 s,
+vbr.mp3 (550 Hz, 46 s, but ffmpeg guesses 32 s).
+
+xf1f  Three tones queued, xf 10. Each fade is 10 s, one tone down while the next
+      comes up. 95.5 s of audio for 40+40+35-20 = 95 s, no gaps.
+xf2   xf 4, then a song whose length ffmpeg guesses wrong (32 s, really 46 s):
+      the fade ends at the guessed end and the next song goes on; the old one
+      is stopped instead of decoding silence. Then xf 0: the next song starts
+      after the last one with no fade.
+xf2b  A restart with the same saved settings: xf shows 0 (saved), xf 6 saves 6.
+xf3   q, qd and p around the fade. qd 1 during loading says "Cannot remove the
+      currently playing track", as in Python (the queue has already moved on).
+xf4   p during the fade: the new song at once, nothing of the old two after it.
+      s during the fade: silence. pq afterwards: the song that was fading in,
+      from the start.
+xf5   A live stream next in the queue: no fade, it starts after the song.
+xf6   Next song fails when the fade opens it (test server sends a 404 once):
+      it keeps its place and plays after the song. The song after it fails
+      every time: the queue moves on to the next song once, no song skipped.
+xf7   u <link> while the next song is loading: after the link, that song comes
+      back from the start, then the rest of the queue.
+xf8   The TeamTalk server is stopped for 6 s during a fade. The bot pauses,
+      reconnects, and the rest of the fade is heard (xf8c, a second test user
+      who joined after the restart: the old tone fades from 1494 to 174 over
+      3.5 s, then the new song).
+xf9   The same drop with xf 0, during a song: 17.2 s heard before the drop,
+      about 20 s after it, of a 40 s song (before 0.10, TeamTalk skipped ahead
+      by about as long as the drop).
+yt1   Three real YouTube videos (67, 54 and 60 s): both handovers fade, 174 s
+      of audio with no gaps.
+
+regression/  The 0.9 tests again (queue, qd, modes, no repeats, help, admin,
+      st, rs, u links), now with crossfade on. Replies match 0.9 apart from
+      search results and radio titles that changed since, the help text that
+      now has xf, and the queue being one song further on where a test looks
+      at it during a fade.
+TEST-*.xml  The 18 screen tests: all passed.

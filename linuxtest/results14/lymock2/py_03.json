@@ -1,0 +1,20 @@
+{
+ "query": "Moira Dela Torre - Tagpuan",
+ "artist": "Moira Dela Torre",
+ "title": "Tagpuan",
+ "found": [
+  [
+   "Musixmatch",
+   "Sa wakas, nandito na ang tagpuan\nNg puso kong naghintay ng matagal sa iyo, mahal ko"
+  ],
+  [
+   "Lyrics.ovh",
+   "Sa wakas, nandito na ang tagpuan"
+  ]
+ ],
+ "logs": [
+  "Genius: no song result found.",
+  "Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Moira-Dela-Torre-Tagpuan",
+  "Musixmatch: successfully fetched lyrics (83 chars)."
+ ]
+}

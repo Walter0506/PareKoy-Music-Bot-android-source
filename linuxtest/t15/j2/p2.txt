@@ -1,0 +1,2 @@
+2 JOIN /Lobby
+40 PM jail u1 5 trying

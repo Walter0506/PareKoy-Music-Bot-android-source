@@ -1,0 +1,4 @@
+7 CH qq
+8 PM quit
+9 CH exit
+10 PM global_qt

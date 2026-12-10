@@ -1,0 +1,5 @@
+3 CH p http://127.0.0.1:8907/tone.mp3
+14 CH v 20
+20 CH v 100
+26 CH v 40
+32 CH v 80

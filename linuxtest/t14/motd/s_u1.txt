@@ -1,0 +1,3 @@
+6 JOIN /Lounge
+10 JOIN /
+14 RELOGIN

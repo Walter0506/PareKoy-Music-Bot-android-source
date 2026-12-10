@@ -1,0 +1,11 @@
+t161/live151/tester.wav                            hf  -25.7 dB  floor14-20k  -89.7 dB  clicks/s    70.9  quiet5%  -22.3 dB  music 55s
+t161/live160/tester.wav                            hf  -25.6 dB  floor14-20k  -78.4 dB  clicks/s   400.2  quiet5%  -23.0 dB  music 55s
+t161/live161/tester.wav                            hf  -25.8 dB  floor14-20k  -91.2 dB  clicks/s    75.3  quiet5%  -23.9 dB  music 55s
+t161/arm_151_flat/tester.wav                       hf  -25.5 dB  floor14-20k  -88.5 dB  clicks/s    67.8  quiet5%  -22.7 dB  music 54s
+t161/arm_160/tester.wav                            hf  -25.7 dB  floor14-20k  -80.8 dB  clicks/s   278.2  quiet5%  -23.5 dB  music 54s
+t161/arm_161/tester.wav                            hf  -25.8 dB  floor14-20k  -90.9 dB  clicks/s    76.6  quiet5%  -24.0 dB  music 54s
+t161/arm_160_atmos/tester.wav                      hf  -23.6 dB  floor14-20k  -79.3 dB  clicks/s   280.2  quiet5%  -22.2 dB  music 54s
+t161/arm_161_atmos/tester.wav                      hf  -23.4 dB  floor14-20k  -88.2 dB  clicks/s    75.6  quiet5%  -23.1 dB  music 54s
+t161/arm_161_light/tester.wav                      hf  -25.7 dB  floor14-20k  -90.6 dB  clicks/s    76.7  quiet5%  -24.6 dB  music 54s
+t16/c2_151_flat/tester.wav                         hf  -26.9 dB  floor14-20k  -79.0 dB  clicks/s    26.6  quiet5%  -17.4 dB  music 50s
+t16/c2_160_flat/tester.wav                         hf  -26.2 dB  floor14-20k  -75.0 dB  clicks/s   107.1  quiet5%  -18.0 dB  music 50s

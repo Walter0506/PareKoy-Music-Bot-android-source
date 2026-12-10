@@ -1,0 +1,8 @@
+done reg
+done u8b
+done 18b
+./run24qq.sh: line 17: bc: command not found
+done qq1
+./run24qq.sh: line 17: bc: command not found
+done qq2
+QQ25DONE

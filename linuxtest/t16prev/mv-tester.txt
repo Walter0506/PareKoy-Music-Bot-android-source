@@ -1,0 +1,25 @@
+# 0.16 br / rv (tester is a bot admin)
+1 MKCHAN RoomA
+1.5 MKCHAN RoomB
+10 CH rootmove
+25 PM br
+27 PM abc
+30 PM br
+32 PM 9
+35 PM bring
+37 PM 1
+45 PM rb
+47 PM 3
+55 PM rv
+57 PM 3
+60 PM rv
+62 PM 2
+65 PM rv
+67 PM 1
+75 PM rv
+80 PM br
+82 PM rv
+88 JOIN /
+91 RMCHAN /RoomA/
+91.5 RMCHAN /RoomB/
+92 CHANS /RoomA/

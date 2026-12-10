@@ -1,0 +1,17 @@
+build/
+app/build/
+.gradle/
+linuxtest/out/
+linuxtest/out2/
+*.log
+*.wav
+tools/
+output/
+local.properties
+__pycache__/
+signing/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12

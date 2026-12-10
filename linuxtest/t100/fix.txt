@@ -1,0 +1,18 @@
+2 CH p lofi girl
+14 CH np
+16 CH p http://127.0.0.1:8125/song1.mp3
+20 CH dl
+26 CH gltt
+30 PM dlp
+33 PM 3
+36 PM 1
+39 PM 1
+50 FILES
+70 FILES
+100 FILES
+104 CH p http://127.0.0.1:8125/song1.mp3
+110 CH x
+113 CH j 40
+120 CH t
+124 CH x
+130 CH t

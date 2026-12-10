@@ -1,0 +1,13 @@
+1 CH q http://127.0.0.1:8099/t1.mp3
+2 CH q http://127.0.0.1:8099/t2.mp3
+3 CH q http://127.0.0.1:8099/t3.mp3
+4 CH pq
+26 CH q
+27 CH qd 1
+29 CH q
+40 CH q http://127.0.0.1:8099/t2.mp3
+70 CH q
+72 CH p http://127.0.0.1:8099/t1.mp3
+74 CH q
+90 CH s
+92 CH q

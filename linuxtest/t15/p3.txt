@@ -1,0 +1,25 @@
+3 CH xf 3
+4 CH p http://127.0.0.1:8907/f440.mp3
+12 CH p http://127.0.0.1:8907/doesnotexist.mp3
+20 CH p http://127.0.0.1:8907/f880.mp3
+20.3 CH p http://127.0.0.1:8907/f660.mp3
+30 CH p http://127.0.0.1:8907/s523.mp3
+31 CH q http://127.0.0.1:8907/s784.mp3
+40.5 CH p http://127.0.0.1:8907/f1320.mp3
+50 CH v 40
+53 CH v 80
+56 CH q http://127.0.0.1:8907/f440.mp3
+57 CH n
+66 CH b
+75 CH s
+84 CH p http://127.0.0.1:8907/f880.mp3
+92 CH rf wish 107.5
+110 CH nn
+125 CH p http://127.0.0.1:8907/f660.mp3
+135 CH p lofi hip hop
+150 CH nn
+162 CH nn
+174 CH bb
+186 CH xf 0
+187 CH p http://127.0.0.1:8907/f440.mp3
+195 CH s

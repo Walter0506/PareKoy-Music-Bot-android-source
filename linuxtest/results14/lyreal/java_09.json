@@ -1,0 +1,1 @@
+{"query": "zxqv nonexistent song qqq", "artist": "", "title": "zxqv nonexistent song qqq", "found": [], "logs": ["Genius fetch error: HTTP Error 403: Forbidden", "Musixmatch fetch error: HTTP Error 403: Forbidden", "Lyrics.ovh fetch error: HTTP Error 400: Bad Request"]}

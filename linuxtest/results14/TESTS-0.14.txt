@@ -1,0 +1,30 @@
+Parekoy Android 0.14 - tests on Linux (test TeamTalk server, no phone)
+
+rs pause and resume (final build, with the queued-audio clear before logout)
+- Middle of a song: went on after the restart, 0 jumps at 0.5 s steps. At 10 ms
+  resolution: run 1 no step, run 2 two opposite 40 ms wobbles 9 s apart (net 0).
+- During a crossfade: both songs went on, the fade finished; both jump ahead about
+  40 ms at the restart. Same coarse result as the build before the last change.
+- Radio (SomaFM): 66 s of audio received, no silent second.
+
+ly (lymock stand-in for Genius, Musixmatch, Lyrics.ovh)
+- All questions, wrong answers, upload, email (stand-in SMTP), Telegram (stand-in
+  API), not found, ly after p, cancel: same replies before and after the Lyrics
+  change; messages match Python 3.3.
+- lydel: uploaded lyrics file removed after 180 s.
+- lymock2: Java vs Python code on 13 searches (3 with unusual spaces): 13/13 same.
+
+ai
+- Stand-in: usage, answer, long-answer split as Python, HTTP 500 x3 2 s apart,
+  3 x 20 s timeouts. Same text in both runs.
+- Real address: 12.8 s, 8.2 s, 6.1 s, 6.7 s, all answered.
+
+Earlier command test vs 0.13 (cmpreg14.sh)
+- q09b, qd09, q09d, nr09, reg, u8b: 0 differing replies.
+- q09c: 0.13 got a YouTube 403 on the first song; 0.14 played it.
+- st, wp13: only the h text (version, ly, ai, rs note); wp13 TXT already in channel.
+- rs: np after the restart shows the song still playing (intended change).
+- u8a: live radio title changed; 0.13's log stopped before the last s.
+- xf1, xf1eq: 95.4 s received, 0 gaps, same as 0.13.
+
+Screen tests: 32/32. APK: versionCode 14, same certificate as 0.13.

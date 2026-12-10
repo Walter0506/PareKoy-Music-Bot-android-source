@@ -1,0 +1,43 @@
+== 'Buwan by Juan Karlos' -> artist='Juan Karlos' title='Buwan'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [1047]
+== 'Ben&Ben - Leaves' -> artist='Ben&Ben' title='Leaves'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [1695]
+== 'Eraserheads - Ang Huling El Bimbo' -> artist='Eraserheads' title='Ang Huling El Bimbo'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [1032]
+== 'Moira Dela Torre - Tagpuan' -> artist='Moira Dela Torre' title='Tagpuan'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [940]
+== 'Sana by Up Dharma Down' -> artist='Up Dharma Down' title='Sana'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [1256]
+== 'Rivermaya - Kisapmata' -> artist='Rivermaya' title='Kisapmata'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: [] []
+== 'Bohemian Rhapsody by Queen' -> artist='Queen' title='Bohemian Rhapsody'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [2268]
+== 'Adele - Hello' -> artist='Adele' title='Hello'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   sources: ['Lyrics.ovh'] [1613]
+== 'Leaves' -> artist='' title='Leaves'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   LOG: Lyrics.ovh fetch error: HTTP Error 400: Bad Request
+   sources: [] []
+== 'zxqv nonexistent song qqq' -> artist='' title='zxqv nonexistent song qqq'
+   LOG: Genius fetch error: HTTP Error 403: Forbidden
+   LOG: Musixmatch fetch error: HTTP Error 403: Forbidden
+   LOG: Lyrics.ovh fetch error: HTTP Error 400: Bad Request
+   sources: [] []

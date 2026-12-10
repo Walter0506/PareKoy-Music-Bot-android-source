@@ -1,0 +1,7 @@
+2 CH p http://127.0.0.1:8125/song1.mp3
+8 CH x
+10 CH +
+16 CH j 1:00
+22 CH np
+24 CH x
+30 CH ss

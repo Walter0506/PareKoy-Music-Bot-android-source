@@ -1,0 +1,13 @@
+{
+ "query": "No Container",
+ "artist": "",
+ "title": "No Container",
+ "found": [],
+ "logs": [
+  "Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/nocont",
+  "Genius: could not find lyrics container.",
+  "Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/No-Container",
+  "Musixmatch: could not extract lyrics from page (bot protection likely).",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

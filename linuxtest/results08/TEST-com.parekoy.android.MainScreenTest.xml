@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.parekoy.android.MainScreenTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-03T07:36:41.040Z" hostname="019f5a47-8b47-7000-af44-6c1f53acb00f" time="1.132">
+  <properties/>
+  <testcase name="buttonsAreBigEnoughToTap" classname="com.parekoy.android.MainScreenTest" time="0.089"/>
+  <testcase name="aboutShowsTheCredit" classname="com.parekoy.android.MainScreenTest" time="0.099"/>
+  <testcase name="talkBackSeesAListWithActions" classname="com.parekoy.android.MainScreenTest" time="0.095"/>
+  <testcase name="longPressMenu_andDeleteConfirms" classname="com.parekoy.android.MainScreenTest" time="0.189"/>
+  <testcase name="savedServersFrom05CarryOver" classname="com.parekoy.android.MainScreenTest" time="0.132"/>
+  <testcase name="updateWithoutInternetSaysSo" classname="com.parekoy.android.MainScreenTest" time="0.134"/>
+  <testcase name="editActionOpensTheForm" classname="com.parekoy.android.MainScreenTest" time="0.074"/>
+  <testcase name="tapStarts_andRunningRowSaysRunning" classname="com.parekoy.android.MainScreenTest" time="0.095"/>
+  <testcase name="serverListComesFirst_thenAboutAndUpdate" classname="com.parekoy.android.MainScreenTest" time="0.076"/>
+  <testcase name="accessibilityTestFramework" classname="com.parekoy.android.MainScreenTest" time="0.148"/>
+  <system-out><![CDATA[  height 64px  New Server
+  height 104px  Gokbu, Stopped. gokbu.example.net, port 1666
+  height 104px  my home, Stopped. blindtechno.com, port 1602
+  height 61px  Let the bot run in the background
+  height 61px  Allow access to the Parekoy folder
+  height 61px  About
+  height 61px  Update yt-dlp
+ABOUT: About Parekoy Music Bot [About Parekoy Music Bot, , Parekoy Music Bot for Android puts the Parekoy music bot in your TeamTalk 5 channels, straight from your phone. It joins the channel you choose, plays songs from YouTube, and takes requests by private or channel message: p to play, q to queue, n for the next song, s to stop, v for volume, st for what's playing and h for help. It also plays FM radio and Bilibili.tv, follows you between channels, and keeps your playlists in the Parekoy folder on your phone.
+
+Not everyone has a computer, so this app makes the bot accessible to Android users. All you need is your phone, plugged in and online.
+
+Your servers are saved as profiles, so you fill in their details once and they're kept on your phone. Start or stop any of them with one tap, and run more than one at the same time.
+
+Walter Miles tested and refined it extensively, after sleepless nights, until it was ready for you., Version 0.8, Created by Walter Miles the Great., , , Close]
+ROW ACTIONS: [16=Start, 32=Options, 2131230778=Start, 2131230770=Edit, 2131230772=Log, 2131230768=Delete]
+MENU my home: [Start, Edit, Log, Delete]
+CONFIRM: Delete my home? / Its saved details will be removed from this phone.
+UPDATE OFFLINE: [Update yt-dlp, , Installed yt-dlp version: not checked yet, No internet connection. Connect to Wi-Fi or mobile data and try again., , , Close]
+TAP started service: .BotService Bundle[{id=de482f3a-4293-46be-8607-eec4fa9fbd54}]
+RUNNING ROW SAYS: Gokbu, Running. In /Music/ on gokbu.example.net — Ezra Band - Walang Iba
+RUNNING ROW SHOWS: [Gokbu — Running, In /Music/ on gokbu.example.net — Ezra Band - Walang Iba]
+FOCUS ORDER (battery and storage boxes show until allowed):
+  New Server
+  Gokbu, Stopped. gokbu.example.net, port 1666
+  my home, Stopped. blindtechno.com, port 1602
+  So Android doesn't stop the bot when the screen is off, allow Parekoy to ignore battery optimization.
+  Let the bot run in the background
+  Playlists are saved as .json files in the Parekoy/playlist folder on your phone, so you can copy them to and from your PC with a file manager. Android needs you to allow file access for that (on newer phones it's called Allow access to manage all files).
+  Allow access to the Parekoy folder
+  About
+  Update yt-dlp
+ATF main screen: 0 problems
+ATF long-press menu: 0 problems
+ATF About: 0 problems
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

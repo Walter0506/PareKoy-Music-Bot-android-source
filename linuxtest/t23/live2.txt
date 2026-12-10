@@ -1,0 +1,12 @@
+# 0.23 live run 2, phone ffmpeg 7.1.1 via qemu: search, watch link, /live link, then radio
+1 CH p lofi girl live
+40 CH t
+42 CH p https://www.youtube.com/watch?v=rBcrkifqD6k
+80 CH t
+82 CH p https://www.youtube.com/watch?v=4t4AQ15yj1M
+118 CH t
+120 CH p https://www.youtube.com/@LofiGirl/live
+155 CH t
+157 CH u https://ice1.somafm.com/groovesalad-128-mp3
+185 CH t
+188 CH s

@@ -1,0 +1,7 @@
+REPLY: 🤔 Thinking...
+  attempt 1 failed after 20.2 s: TimeoutError('The read operation timed out')
+  attempt 2 failed after 42.5 s: TimeoutError('The read operation timed out')
+  attempt 3 failed after 64.6 s: TimeoutError('The read operation timed out')
+LOG: Gemini AI error: The read operation timed out
+REPLY: AI error: The read operation timed out
+total 64.6 s

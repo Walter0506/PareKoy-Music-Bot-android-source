@@ -1,0 +1,16 @@
+2 CH p http://127.0.0.1:8125/song1.mp3
+6 CH m 3
+8 CH x
+10 CH s
+16 CH np
+18 CH x
+22 CH m 4
+24 CH q http://127.0.0.1:8125/song2.mp3
+27 CH x
+29 CH s
+35 CH np
+37 CH p
+41 CH x
+43 CH s
+48 CH p http://127.0.0.1:8125/song3.mp3
+54 CH np

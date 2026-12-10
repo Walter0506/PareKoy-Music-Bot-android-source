@@ -1,0 +1,12 @@
+1 MKUSER xbadwordx testpass 7
+1 MKUSER u2 testpass 7
+26 JOIN /jail
+54 PM jailtime u1 -9 testing the edit
+57 PM jailed
+60 PM unjail u1 sorry about that
+95 PM jail u2 2 being noisy
+99 PM jailed
+101 PM jailtime u2 +1 still noisy
+104 PM jail nobody 1
+106 PM jail u2
+108 PM unjail nobody

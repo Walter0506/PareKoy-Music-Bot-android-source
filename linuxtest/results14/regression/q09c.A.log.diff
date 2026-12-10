@@ -1,0 +1,51 @@
+3a4
+> REPLY CH from X: ♪ Now Playing: Ezra Band - Walang Iba(Lyrics)
+10d10
+< REPLY CH from X: ❌ Could not play Ezra Band - Walang Iba(Lyrics): Server returned 403 Forbidden (access denied)
+13c13
+< REPLY CH from X: Queue (2 songs): |  1. a [by Tester] |  2. b [by Tester] | Use 'qd <number>' to remove.
+---
+> REPLY CH from X: Queue (3 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. a [by Tester] |  3. b [by Tester] | Use 'qd <number>' to remove.
+17d16
+< REPLY PM from X: ♪ Your requested song "a" is coming up next!
+20c19
+< REPLY CH from X: Queue (1 song): |  1. a▶ [by Tester] | Use 'qd <number>' to remove.
+---
+> REPLY CH from X: Queue (2 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. b [by Tester] | Use 'qd <number>' to remove.
+23c22
+< REPLY CH from X: ♪ Now Playing: a
+---
+> REPLY CH from X: ♪ Now Playing: Ezra Band - Walang Iba(Lyrics)
+26c25
+< REPLY CH from X: Queue (1 song): |  1. a▶ [by Tester] | Use 'qd <number>' to remove.
+---
+> REPLY CH from X: Queue (2 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. b [by Tester] | Use 'qd <number>' to remove.
+29,30c28
+< REPLY PM from X: Okay, Tester, your requested song "c" is on number 2. Please wait.
+< REPLY PM from X: ♪ Your requested song "c" is coming up next!
+---
+> REPLY PM from X: Okay, Tester, your requested song "c" is on number 3. Please wait.
+43c41
+< REPLY CH from X: ♪ Now Playing: c
+---
+> REPLY CH from X: ♪ Now Playing: Ezra Band - Walang Iba(Lyrics)
+46c44
+< REPLY CH from X: Queue (1 song): |  1. c▶ [by Tester] | Use 'qd <number>' to remove.
+---
+> REPLY CH from X: Queue (3 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. b [by Tester] |  3. c [by Tester] | Use 'qd <number>' to remove.
+49c47
+< REPLY CH from X: Nothing is playing yet.
+---
+> REPLY CH from X: ♪ Now Playing: Ezra Band - Walang Iba(Lyrics)
+52c50
+< REPLY CH from X: Queue is empty.
+---
+> REPLY CH from X: Queue (3 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. b [by Tester] |  3. c [by Tester] | Use 'qd <number>' to remove.
+55c53
+< REPLY CH from X: Nothing is playing yet.
+---
+> REPLY CH from X: ♪ Now Playing: Ezra Band - Walang Iba(Lyrics)
+58c56
+< REPLY CH from X: Queue is empty.
+---
+> REPLY CH from X: Queue (3 songs): |  1. Ezra Band - Walang Iba(Lyrics)▶ [by Tester] |  2. b [by Tester] |  3. c [by Tester] | Use 'qd <number>' to remove.

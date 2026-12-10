@@ -1,0 +1,24 @@
+# 0.25 s test, part 2: a normal queue of YouTube songs (mode 2), s on a paused song, repeat one,
+# the last song, nothing playing, and radio with a song queued behind it.
+2 CH p keane somewhere only we know
+14 CH q adele hello
+19 CH q coldplay yellow
+24 CH q
+26 CH s
+40 CH q
+42 CH x
+44 CH s
+58 CH q
+60 CH m 3
+62 CH s
+76 CH q
+78 CH m 2
+80 CH s
+92 CH q
+94 CH s
+98 CH rf groove salad
+116 CH q bruno mars grenade
+122 CH q
+124 CH s
+138 CH q
+140 CH ss

@@ -1,0 +1,9 @@
+3 CH rf
+5 CH rf love radio
+30 CH st
+40 CH n
+65 CH st
+70 CH rf zzzxqqnonexistentstation123
+85 CH rf wish 107.5
+110 CH h
+112 CH s

@@ -1,0 +1,2 @@
+2 CH p http://127.0.0.1:8125/song1.mp3
+60 CH np

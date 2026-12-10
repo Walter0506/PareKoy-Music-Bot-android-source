@@ -1,0 +1,94 @@
+Parekoy Android 0.11 - what was tested, on Linux only (no phone)
+=================================================================
+
+All bot tests ran against the test TeamTalk 5 server on this Linux machine
+(127.0.0.1:10333), with the same bot code the APK uses, crossfade on (10 s).
+
+1. Playlist private messages (Python 3.3 source: Parekoy-3.3-transitions.zip)
+-----------------------------------------------------------------------------
+What Python does:
+- pl <n>: the only reply is "Playlist loaded: <name> (<n> tracks)". Its tracks get
+  queued_by (the name shown in q) but no queued_by_uid, and only tracks with a
+  queued_by_uid get "Your requested song ... is coming up next!".
+- q <YouTube playlist link>: same, queued_by only, no PM per song.
+- q <song>: sets queued_by_uid, so that person gets the coming-up-next PM.
+
+What 0.10 did differently, found by running the same scripts on 0.10 code:
+- q <YouTube playlist link> PM'd "coming up next" for every song in it:
+  qplbase.A.log has 6 of them in 85 seconds (a playlist of short clips).
+- pl <n> sent "Now Playing: <first song>" right after "Playlist loaded"
+  (plbase.A.log). Later pl songs sent nothing in this test.
+
+0.11 results:
+- qpl.A.log: same script, 0 "coming up next" PMs.
+- plpm.A.log (pl 8 = a 3-song test playlist, Tones.json, then q t4.mp3):
+  one "Playlist loaded: Tones (3 tracks)", no Now Playing, no PM as the
+  playlist songs started, and the q'd song still got
+  "Your requested song "t4" is coming up next!" when it came up.
+
+2. .tt files
+------------
+Python 3.3 has Import .tt / Export .tt in its server list (import_tt_file,
+export_tt_file): import adds every <host>, skipping one with the same host, TCP
+port and username; export writes all servers into one file. 0.11 copies that and
+also lets you export one server.
+
+tt/tt11.sh (log: tt/tt11.log) uses TeamTalk's own code, built here:
+- ttqt = qtTeamTalk utilxml.cpp from the TeamTalk 5 source, compiled with Qt 5
+  (main: tt11/ttqt-main.cpp). It wrote teamtalk-made.tt and
+  teamtalk-made-local.tt.
+- TtAndroidRead = the TeamTalk Android app's reader (Utils.getXmlServerEntries),
+  copied as is.
+Results:
+- Parekoy imported both TeamTalk-made files with every field right: name,
+  address, TCP/UDP port, username, password with & < >, nickname, status
+  message, channel, channel password, gender (female -> Woman).
+- Importing the same file again with that server saved: skipped as a duplicate.
+- Parekoy's export (parekoy-export.tt) read by TeamTalk's PC code: both hosts
+  ok=1, all fields right. Read by the TeamTalk Android app's code: both hosts,
+  all fields right.
+- Export then import: the JSON of both servers came back identical.
+- The Python PC version's own export: 2 servers imported. Python's import
+  (run from the Python source) also read Parekoy's export.
+
+Live: ttlive.* - the server imported from the TeamTalk-made file
+(live_profile.json, nickname "TT Made Bot") was started as a bot. It logged
+in, joined /, answered st, and played u <mp3 link> (audio received).
+
+3. Screen tests (Robolectric, unit/*.xml): 24 tests, 0 failures
+----------------------------------------------------------------
+The 18 from 0.10 (focus order updated: More options is read right after New
+Server; About shows Version 0.11) and 6 new ones:
+- More options is a Button on the same line as New Server, to its right, at
+  least 48 dp high, read by TalkBack as "More options, button".
+- More options -> "Import/Export" -> "Import .tt file" / "Export .tt file",
+  with Cancel; Import opens Android's file picker (ACTION_OPEN_DOCUMENT).
+- Export one server: "Export which server?" lists "All servers in one file (2)",
+  then each server; the save dialog suggests "Gokbu.tt"; the file is written,
+  "Export Successful"; delete the server, import the file: every field back and
+  the row shows in the list; import again: "Nothing Imported", duplicate.
+- Export all suggests "servers.tt" and writes 2 hosts; with no servers:
+  "There are no saved servers to export yet."
+- A file that isn't XML, and one with no <host>: "Nothing Imported" and why.
+- Importing the TeamTalk-made file and the Python export from the screen.
+
+4. Earlier command tests (regression/, same scripts as 0.10)
+-------------------------------------------------------------
+Replies compared line by line with 0.10's runs (regression/*.diff):
+- qd09, q09c, q09d, nr09, rs (tester and second user), u8b: identical.
+- q09b: only a YouTube video's title changed on YouTube.
+- reg: the pl list also showed my test playlist "8. Tones (3 tracks)", which
+  was in the playlist folder during that run (removed afterwards).
+- st: h starts with "Parekoy Android 0.11" instead of 0.10.
+- u8a: only the SomaFM radio song title differs (live radio).
+Crossfade: xf1 (three tones) 96 s of sound, 0 gaps, 95.4 s expected; xf3 87 s,
+0 gaps, 86.5 s expected - the same as 0.10.
+
+Not tested on a real phone
+--------------------------
+- More options and Import/Export with TalkBack on a phone.
+- Android's real file picker: choosing a .tt file from Downloads, Drive,
+  WhatsApp and so on, and saving one.
+- Opening a Parekoy-exported file in the TeamTalk app itself (only TeamTalk's
+  own reading code was run, on Linux).
+- The playlist message fix on a phone.

@@ -1,0 +1,7 @@
+3 CH hello everyone
+6 CH this has a BadWord in it
+12 JOIN /
+17 RELOGIN
+23 PM very bad phrase here
+46 PM badword again
+68 CH badword three

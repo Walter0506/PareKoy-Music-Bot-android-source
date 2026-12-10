@@ -1,0 +1,17 @@
+1 CH p walang iba ezra band
+4 CH fw
+6 JOIN /Lounge/
+12 JOIN /Music/
+12.3 JOIN /Lounge/
+12.6 JOIN /Music/
+18 MOVEBOT /
+24 JOIN /Locked/ lockpw
+30 PM fw off
+32 JOIN /Lounge/
+38 PM fw zzznobody
+39 PM fw tes
+41 PM fw Tester
+43 PM fw Tester
+45 PM fw
+47 JOIN /Music/
+53 CH st

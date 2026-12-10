@@ -1,0 +1,37 @@
+Parekoy Android 0.24 test results (Linux TeamTalk test server 127.0.0.1:10333; no real phone)
+
+qq (run24qq.sh, t24/arm32/qq*):
+  qq1: u1 (not admin) sends qq in channel, quit and global_qt in PM, exit in channel -> "⛔ Access denied." each time,
+    music goes on. Tester (admin) sends qq in PM -> PM reply "Bot stopping."; bot stopped 0.31 s later,
+    "Closing the app in 2 seconds", QUIT_APP 2.0 s after that. t sent afterwards: no reply (bot gone).
+  qq2: Tester sends qt in channel -> channel reply "Bot stopping.", same stop, QUIT_APP 2.0 s later.
+  QuitTest (Robolectric): qq stops all servers ("Exit: everything stopped") before closing; qq from two
+    servers closes once. Screen tests 48/48 (the 46 from 0.23 + 2 new).
+
+32-bit (armeabi-v7a) under qemu-arm with an Android bionic runtime:
+  APK lib/armeabi-v7a and lib/arm64-v8a hold the same 8 files. arm64 files byte-identical to 0.23.
+  armeabi-v7a files are the ones tested here (cmp).
+  TeamTalk 5.19.0.5170 32-bit (C test arm32tt/tt32test.c against libTeamTalk5.so): connect, log in,
+    join, reply to a channel message, 5 s 440 Hz tone heard by a 64-bit listener (4.9 s of sound).
+    libTeamTalk5-jni.so (32 and 64) dlopen OK, JNI_OnLoad found, 153 JNI exports, same list.
+  ffmpeg 7.1.1 32-bit: aac/mp3/opus decoders. DZMM live: without -extension_picky 0 -> the user's
+    "Invalid data" error; with it -> clean audio.
+  Full bot run with -Dffmpeg=/tmp/aff32.sh (t23/live2.txt: lofi search, DZMM watch link, christmas lofi
+    watch link, @LofiGirl/live, SomaFM): every one played, t showed Live, no "Invalid data". 180 s
+    recorded, sound in 97% of 0.1 s blocks, gaps 3.1 s and 1.2 s around 132-136 s (emulated 32-bit CPU).
+  live24arm32c: wrapper log shows the 32-bit ffmpeg called with -f hls -extension_picky 0; 24 s of DZMM audio.
+  python 3.12.11 armv7l 32-bit, OpenSSL 3.5.2, yt-dlp got DZMM's title and live link in 22 s. qjs runs.
+
+Usual checks (batch24all.sh, 64-bit Linux build of the core):
+  Command test vs 0.23: 26 logs identical; differences only in YouTube titles, radio song names, the
+    version line, the help being one message longer (new qq line), and two timing orders (q09d song-end
+    race; reg: q listed before a slower search finished).
+  Crossfade: 96 s, gaps before the end 0, with and without EQ.
+  Filter/jail, move, pause, ytm, 0.18 a/b/c: replies identical to 0.23 apart from user ids, one reply order
+    and a 1 s time difference.
+  Live (t22/live.txt): replies identical to 0.23, no "Invalid data".
+  Autoplay: 27/28/27 picks, as many artists, no artist back within 6, no song twice.
+  Empty channel (run24ap.sh): paused within 3 s of the channel emptying, resumed within 2 s of u1 coming
+    back; the user's own x pause left alone; n while empty -> paused again; radio paused/resumed.
+  Clock (run24clock.sh, 440 Hz tone): tone -21.8 dBFS; during each announcement 0.6 s at -24.6 dBFS
+    (soft limiter while the voice is on top). 0.23's recording had the same 0.6 s at -24.6 on one of its two. 0.22 dropped 16.5 dB.

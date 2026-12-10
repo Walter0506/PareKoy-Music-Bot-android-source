@@ -1,0 +1,12 @@
+2 CH xf 4
+3 CH p http://127.0.0.1:8126/s12f.mp3
+4 CH q sb19 gento
+5 CH q http://127.0.0.1:8126/s12g.mp3
+45 CH n
+60 CH b
+75 CH n
+90 CH p http://127.0.0.1:8126/stall/long4.mp3?r=1
+170 CH t
+175 CH b
+188 CH s
+190 CH xf 10

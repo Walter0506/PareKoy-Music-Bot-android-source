@@ -1,0 +1,11 @@
+Parekoy Android 0.19 - Linux test logs (test TeamTalk server on 127.0.0.1:10333, not a phone)
+t19/clock    oras / c / k / tm / tmm with temporary test voice packs (Time = flat hrs/min layout, Time 1 = voice layout, Time 2 = empty)
+t19/ch       pm (online, offline kept and delivered at log in), lc / ulc / tl with join requests answered N and Y, gltt
+t19/gl       gltt alone (account password found)
+t19/wp       Wattpad "1. TXT 2. EPUB" menu, both formats uploaded; gltt replacing an older copy
+t19/jail     jail regression (same scripts as 0.15)
+t19/ap       autoplay variety, 3 bots, about 5 minutes each
+t16-17, t18  0.16-0.18 command tests rerun on 0.19
+regression   the earlier command tests (q09b, qd09, q09c, q09d, nr09, reg, st, rs, u8a, u8b, lydel/lyreal) with .diff against 0.15
+crossfade    xf1 and xf1eq checks (95.4 s of audio, 0 gaps)
+TEST-*.xml   screen tests (gradle testDebugUnitTest)

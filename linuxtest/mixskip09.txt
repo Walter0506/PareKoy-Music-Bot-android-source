@@ -1,0 +1,5 @@
+Mix songs: 50
+Skipped as already played (2):
+  Eraserheads - Magasin (Lyrics) [7clouds Philippines] = w:eraserheads magasin
+  Eraserheads - Alapaap (Lyrics) [7clouds Philippines] = w:alapaap eraserheads
+Distinct picks in 200 tries: 23  PASS: none of them is a song that already played

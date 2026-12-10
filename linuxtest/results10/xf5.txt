@@ -1,0 +1,7 @@
+1 CH q http://127.0.0.1:8099/t1.mp3
+2 CH q http://127.0.0.1:8097/flaky.mp3
+3 CH q http://127.0.0.1:8099/missing.mp3
+4 CH q http://127.0.0.1:8097/live
+5 CH pq
+70 CH q
+95 CH q

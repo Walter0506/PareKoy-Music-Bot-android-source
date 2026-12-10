@@ -1,0 +1,5 @@
+2 JOIN /Lounge/
+10 PM fw
+12 JOIN /Music/
+30 PM fw off
+36 JOIN /Lounge/

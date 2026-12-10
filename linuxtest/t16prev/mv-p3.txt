@@ -1,0 +1,3 @@
+20 JOIN /RoomB/
+52 JOIN /RoomB/
+72 JOIN /RoomA/

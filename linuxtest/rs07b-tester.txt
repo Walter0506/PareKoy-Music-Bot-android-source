@@ -1,0 +1,6 @@
+6 CH rs
+8 CH 1
+10 CH no broadcast right
+30 CH lock
+32 CH rs
+34 CH 0

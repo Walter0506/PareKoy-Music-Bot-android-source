@@ -1,0 +1,1516 @@
+enter the Ahangify username (or email) and password
+Ahangify's sign-in page has changed (no form found)
+Ahangify refused the sign-in (page expired); try again
+too many sign-in tries; wait a minute and try again
+Ahangify says: {0}
+Ahangify didn't accept that username and password
+signed in, but Ahangify still says the account isn't signed in
+those cookies aren't signed in to Ahangify (sign in on ahangify.com in the browser, then export cookies.txt again)
+Ahangify answered {0}
+your account
+Ahangify search
+this copy is the same file as one already tried
+not an Ahangify song link
+Ahangify song
+Ahangify needs an account for full songs. Add one on the phone in More options, Ahangify account.
+details of {0}: the player's url differs from the public one ({1} vs {2}); using the player's
+Ahangify has no file for this copy of the song (Ahangify marks it as unavailable)
+Ahangify answered, but gave no file link for this song
+Ahangify still says the account isn't signed in. Sign in again on the phone in More options, Ahangify account.
+Ahangify only plays this song for listeners in Iran (403)
+Ahangify refused the file for this copy of the song (403)
+Ahangify couldn't find the file for this copy of the song (404)
+Ahangify didn't give the file for this song
+Ahangify has no file for this copy of the song (it answered {0} when asked to prepare it)
+Ahangify says too many songs were asked for at once; wait a minute and try again (429)
+Ahangify tried to prepare this song, but has no file for it
+Ahangify took too long to prepare this song; try again in a minute
+Ahangify can't prepare this copy of the song (404)
+Ahangify is already preparing another song for this account; wait a minute and try again (429)
+Ahangify tried to prepare this copy of the song and failed
+Ahangify's file server refused the song's file (403); it may only send files to Iran
+Ahangify gave a file link that doesn't work any more ({0})
+the Ahangify sign-in has run out. Sign in again on the phone in More options, Ahangify account.
+the Ahangify sign-in ran out and signing in again failed: {0}
+{0} says too many requests; wait a minute and try again (429)
+{0} refused this (403); it may only work from Iran, or not for this account
+{0} blocks this from the bot's country (451)
+{0}'s server had a problem ({1}); try again later
+Ahangify says it has been updated and the bot can't keep up with the change yet (418)
+Ahangify couldn't be reached (no answer in time; it may be slow or blocked from here)
+Ahangify couldn't be reached (the phone can't find ahangify.com; check the internet)
+Ahangify couldn't be reached ({0})
+app version on the site: {0} (was {1})
+couldn't read the site's app version: {0}
+no cookies
+no account
+sign-in check ({0})
+no answer
+(a web page)
+'{0}' object has no attribute 'get'
+Gemini attempt {0} failed: {1}
+Aparat Music
+Aparat Music: 
+Aparat couldn't be searched: {0}
+Aparat Music couldn't be searched: {0}
+not an Aparat Music link
+Aparat Music has no file for this song
+Aparat Music: {0}
+not an Aparat link
+this Aparat video doesn't exist or was removed
+Aparat gave no file for this video (it may still be processing)
+Aparat Music wants a newer app version
+HTTP Error {0}
+no answer from {0} (it may be slow or blocked from here)
+no answer in time (it may be slow or blocked from here)
+Small Room
+Big Room
+Concert Hall
+Home Theater
+Bass Boost
+Treble Boost
+Gemini is listening. Everyone in this channel can talk to it. Type gm stop to end the chat.
+could not start: {0}
+no API key
+Gemini couldn't be reached: the phone can't find Google's server. Check the phone's internet.
+unknown host {0}
+Gemini couldn't be reached: Google's server didn't answer in time. Check the phone's internet and try again.
+Gemini couldn't be reached. Check the phone's internet and try again.
+Gemini didn't answer in time. Try again in a moment.
+no setupComplete in 15 s
+Paste a key first.
+Google accepted the key. Type gm in a channel with the bot to talk to Gemini.
+Google couldn't be reached. Check the phone's internet.
+Google couldn't be reached ({0}). Check the phone's internet.
+Gemini needs a Google AI (Gemini) API key first. The bot's owner can add one in the Parekoy app: More options, Gemini API key. Type h for help.
+Gemini's free limit is used up for now, try again later. (Google says this API key has reached its limit.)
+Google doesn't offer Gemini where this phone is connecting from, so it refused the chat. A VPN on the phone may help.
+Google didn't accept the Gemini API key. The bot's owner can check it in the Parekoy app: More options, Gemini API key.
+Google refused this Gemini API key (permission denied). The bot's owner can check that the key is for the Gemini API.
+Google doesn't offer the Gemini Live model to this API key.
+Gemini's connection dropped. Try again in a moment.
+Gemini stopped: {0}
+Gemini's connection ended. Type gm to start a new chat.
+no resumption handle ({0})
+reconnect failed: {0}
+Gemini chat ended: nobody talked for {0}. Type gm to start again.
+goAway again
+not loaded yet.
+{0} banned word(s)/phrase(s) {1} from {2}.
+ The file has no words in it (blank lines and lines starting with # are skipped).
+ Allow All files access for Parekoy in the phone's settings.
+the Parekoy folder
+no filter.txt found in {0}, so no words are banned and nobody is jailed for a message.
+ The app isn't allowed to use {0}: allow All files access for Parekoy (the app shows a button for it), then put filter.txt there.
+ Put filter.txt next to the playlist folder, one word or phrase per line.
+loaded again
+ Checked: channel messages in the bot's channel, private messages to the bot, and user and nick names when people log in or join.
+ Warning: the bot's account isn't an admin and can't move users, so it can't put anyone in jail on this server.
+{0} has been kicked for using a banned word.
+You have been kicked for using a banned word.
+🔒 {0} has been sent to jail for a banned word ({1}).
+You really think you can fool me? Wait for the right time before you come back. Fuck you.
+⚠ You have been sent to jail for using a banned word ({0}). This is your first warning — you will be released in 5 minutes.
+⚠ You have been sent to jail again for using a banned word ({0}). This is your second warning — you will be released in 10 minutes.
+⛔ You have used a banned word for the third time. You are now being permanently removed from this server. Logging back in won't help — you're not welcome back until this bot restarts, and that's not happening because of you.
+Manual jail (admin)
+Could not create/find the jail channel.
+🔒 {0} has been sent to jail by {1} for {2} minute(s).
+⚠ You are being manually jailed by {0}. You will be released in {1} minute(s).
+{0} is in jail for {1} minute(s).
+{0}: not currently in jail.
+✅ You have been released from jail early by an admin. You have been returned to your previous channel.
+✅ You have been released from jail early by an admin.
+⚠ An admin has {0} your jail time by {1} minute(s).
+Time remaining: {3} minute(s) {4} second(s).
+You left already. Did you really think you could just walk back in? I told you — you can't come back. Well... unless you send some GCash first. But judging by you, you probably don't even have money for that. Ha ha ha.
+⚠ You are still serving jail time (~{0} min left). Logging out and back in won't get you out early.
+Are you out of your mind? You haven't done anything wrong — why would you go there? This jail doesn't accept visitors. If you really want to join them, go commit an offense first. Crazy.
+channel message: '
+private message: '
+✅ Your time in jail is over. You have been returned to your previous channel. Please follow the rules.
+✅ Your time in jail is over. You may now move freely. Please follow the rules.
+Genius: no song result found.
+Genius: fetching lyrics from {0}
+Genius: could not find lyrics container.
+Genius: extracted lyrics too short.
+Genius: successfully fetched lyrics ({0} chars).
+Genius fetch error: {0}
+Musixmatch: no lyrics link found in search results.
+Musixmatch: fetching lyrics from {0}
+Musixmatch: could not extract lyrics from page (bot protection likely).
+Musixmatch: extracted lyrics too short, likely incomplete.
+Musixmatch: successfully fetched lyrics ({0} chars).
+Musixmatch fetch error: {0}
+Lyrics.ovh fetch error: {0}
+Expecting value: line 1 column 1 (char 0)
+Parekoy Version {0}
+Created by Walter Miles the Great.
+Parekoy
+Bot
+, autoplay on
+Auto follow: ON (the Channel box is empty)
+Auto follow: OFF (the Channel box has "{0}"; empty it to turn auto follow on)
+Error: could not load TeamTalk ({0})
+Stopped
+Stopped following {0}.
+Now following {0}.
+Connecting to {0}:{1}...
+could not connect
+Not connected.
+ (song paused: {0})
+Reconnecting in {0} s ({1}){2}
+(no username)
+Logging in...
+server did not answer
+encryption error, check the Encrypted switch
+logged out
+login refused: {0}
+login refused
+could not join {0}: {1}
+Connected, but {0}
+The user I was following just logged out — I've stopped following them.
+no channel {0} on this server
+Running in {0} on {1}
+, {0} song(s) in the queue
+it didn't start ({0})
+audio stopped going out
+reconnecting the station 
+opening again 
+, {0} ms after it was asked for
+Now Playing: {0}
+❌ Could not play {0}
+Radio
+Your requested song "{0}" is coming up next!
+Queue is empty.
+Use 'qd <number>' to remove.
+Use 'q <song>' to add to queue.
+Usage: qd <number>
+The queue is empty.
+Invalid queue number. Queue has {0} items.
+Cannot remove the currently playing track.
+Queue is empty. Add songs first.
+Invalid number.
+▶ Started queue playback.
+Repeat mode set to: {0}
+repeat one
+repeat all
+Options: m 2 (once), m 3 (repeat one), m 4 (repeat all)
+Repeat mode: {0}
+🎚 Crossfade: {0}s — use 'xf <seconds>' (0 to turn it off).
+🎚 Crossfade OFF (0s).
+🎚 Crossfade set to {0}s.
+No results found.
+PM from 
+Channel, 
+⛔ Access denied.
+Bot is locked. Only admins can use it.
+Nothing
+Nothing is playing yet.
+▶ Playback resumed.
+🔄 Restarted current track.
+🔀 Shuffle ON
+🔀 Shuffle OFF
+Usage: pn <song or link> — plays it right after the song that's playing.
+♾ Autoplay ON
+♾ Autoplay OFF
+Volume set to {0}%
+Which FM radio station? Ex: rf wish 107.5
+Usage: bili <url or search>
+Usage: ah <search words or Ahangify link> — plays full songs from Ahangify.
+Usage: ap <search words or Aparat link> — searches and plays Aparat videos. For Aparat Music use apm.
+Usage: fl <search words or Filo link> — searches and plays Filo videos.
+Usage: apm <search words or Aparat Music link> — searches and plays songs from Aparat Music.
+No URL available. Nothing is playing right now.
+No URL available.
+⏸ Paused.
+▶ Resumed.
+Bot locked — admins only.
+Bot unlocked — everyone can use.
+👋 Bot stopping.
+How long before I restart?
+Reply with a number (1-6), or 0 to cancel.
+Paste your Wattpad story link:
+No recent song to search lyrics for. Use 'ly <song title>' to search for a specific song.
+Usage: ai <question>
+Unknown command. Type h for help.
+Cancelled.
+Invalid Wattpad link.
+Format: 1. TXT  2. EPUB
+Include images? 1. Yes  2. No
+Deliver via: 1. Email  2. Telegram  3. Upload to Channel
+Include images in output?
+Enter your email address:
+Enter your Telegram username:
+⏳ Processing Wattpad story...
+Invalid email address.
+Sending to email...
+Invalid Telegram username.
+Sending via Telegram...
+Sending {0} to {1}... Please wait.
+Done! Your requested {0} has been sent to {1}. Please check your inbox.
+Failed to send email: {0}
+Sending {0} to your Telegram... Please wait.
+Done! {0} has been sent to your Telegram.
+Failed to send to Telegram: {0}
+🤔 Thinking...
+I couldn't find an answer.
+AI error: {0}
+🔍 Searching lyrics...
+Lyrics not found.
+I found these lyrics on {1}.
+I found these lyrics on multiple sources: {1}.
+How would you like to receive it?
+1. Upload to channel
+(Reply with 1, 2, or 3 — or 'cancel')
+Which source would you like to get the lyrics from?
+(Reply with the number, or 'cancel')
+Got it — using the lyrics from {0}.
+Sending lyrics to {0}... Please wait.
+Sending lyrics to your Telegram... Please wait.
+Telegram
+[Errno 13] Permission denied: '{0}'
+Failed to send lyrics email: {0}
+Failed to send lyrics to Telegram: {0}
+Error delivering lyrics: {0}
+Done! Lyrics for "{0}" have been sent to {1}. Check your inbox.
+Done! Lyrics for "{0}" have been sent to your Telegram.
+Uploading lyrics for "{0}"...
+Done! Lyrics for "{0}" uploaded to the channel.
+Gemini isn't on. Type gm to start a voice chat with it.
+Only people in my channel can stop the Gemini chat.
+Gemini chat ended by {0}.
+gm stop by {0}
+Usage: gm to start a voice chat with Gemini, gm stop to end it.
+Gemini is already on ({0} started it). Just talk, everyone in this channel is heard. Type gm stop to end it.
+Gemini is starting ({0} started it). One moment.
+I need to be in a channel first.
+Join my channel to talk to Gemini.
+Starting Gemini...
+everyone left the channel
+the bot stopped
+No one is in jail.
+In jail: {0}
+Usage: jail <nickname or username> <minutes> [reason]
+Minutes must be from 1 to 1440.
+No user named {0} is online.
+I can't jail myself.
+Usage: unjail <nickname or username> [reason]
+Usage: jailtime <nickname or username> <+/-minutes> <reason>
+Released {0} from jail.
+Released {0} from jail (no time left).
+Pause
+Resume
+Unknown
+You need to be inside a channel first before using this command.
+No one else was found anywhere on the server for you to go to.
+No one else was found anywhere on the server to bring over.
+✅ Moved you to '{0}'.
+Something went wrong while trying to move you there.
+✅ Brought {0} user(s) from '{1}' to your channel.
+People are scattered across multiple channels:
+. Move ALL of them to you
+Reply with the number of your choice.
+Bring
+Something went wrong while trying to move you over.
+Something went wrong while trying to bring everyone over.
+That's not a valid number — the request was cancelled. Please run the command again.
+That number isn't one of the choices — the request was cancelled. Please run the command again.
+✅ Brought {0} user(s) from all channels to your channel: {1}
+✅ Brought {0} user(s) from '{1}' to your channel: {2}
+That number isn't one of the choices — the bring request was cancelled. Please run the command again.
+YouTube Music
+The search provider is already {0}.
+Search provider switched to {0} - searches{1}
+ and autoplay now play official Topic songs only.
+ now use regular YouTube.
+⏹ Playback stopped.
+ (paused with x: the next song starts paused)
+Nothing is queued after this station. Type nn for the next station.
+Nothing is playing and the queue is empty.
+⏭ Next: back to the queue from before the link.
+⏭ Next (autoplay): {0}
+⏭ Skipped. Autoplay is finding the next song...
+⏹ That was the last song in the queue. Playback stopped.
+⏮ No previous song yet.
+; then {0} again with n
+⏳ Fetching playlist/album tracks to play next...
+Play next error: {0}
+No tracks found in that playlist/album.
+ (playing now)
+▶ Playing {0} tracks from "{1}" now, in order.
+⏭ {0} tracks from "{1}" will play next, in order.
+Link
+No results found for: {0}
+⏭ Playing next: {0}
+⏹ Playback stopped and queue cleared.
+ (Man)
+ (Woman)
+✅ Status updated.
+↩ Status reverted.
+❌ Restart cancelled.
+Please reply with a number from 1 to 6, or 0 to cancel.
+Got it — restarting in {0}. What's the reason for this restart? (e.g. stabilization, stability)
+Reply 0 to cancel.
+Please type a reason for the restart, or 0 to cancel.
+Restart scheduled in {0}. Reason: {1}
+The bot will restart in {0}. Reason: {1}
+Restarting.
+Restarting...
+No results found — no radio station for: {0}
+No results found — no working stream for: {0}. The stations found are offline right now.
+Radio Error: {0}
+Now Playing Radio: {0} (Result {1}/{2})
+No results found — none of the other stations in this list is playing right now.
+Nothing is playing to download.
+Can't download a live stream or radio station.
+Already in this channel's files: {0}
+⬇ Downloading audio...
+Error downloading MP3: {0}
+, trying a fresh link
+no audio
+took longer than 10 minutes
+ffmpeg ended with code {0}
+Error: Cannot identify channel to upload to.
+Done! '{0}' is already in this channel's files.
+{0} is already in this channel's files.
+The server did not accept the upload request.
+Done! Uploading '{0}'.
+The file transfer did not complete.
+✅ Playlist shared.
+Uploaded: {0} (128kbps MP3)
+The file transfer failed or was rejected by the server.
+Server rejected it (Code {0}): {1}
+Error sharing playlist: {0}
+Lyrics
+Wattpad
+Error: Upload failed. Check bot permissions.
+❌ Upload failed: {0}
+I'm not following anyone right now.
+Multiple users match '{0}': {1}. Please be more specific.
+Could not find an online user named '{0}'.
+Now following {0}. I'll join whatever channel they move to. Send 'fw off' to stop.
+the command could not be sent
+their channel
+Bilibili.tv Error: {0}
+No results found on Bilibili.tv
+⏭ Next song.
+⏮ Previous song.
+That isn't an Aparat link. Use u <link> for other sites.
+Aparat
+No results found on {0}
+. For Aparat videos use ap.
+. For Aparat Music songs use apm.
+ ({0}/{1}, nn/bb for others)
+ [Aparat Music]
+ [Aparat video]
+⏭ Next result.
+⏮ Previous result.
+Filo
+That isn't a Filo link. Use u <link> for other sites.
+🔎 Searching Filo...
+Filo Error: {0}
+No results found on Filo.
+Now Playing: {0} [Filo video]{1}
+Ahangify
+That isn't an Ahangify song link. Use u <link> for other sites.
+🔎 Searching Ahangify...
+Ahangify Error: {0}
+No results found on Ahangify
+Now Playing: {0} [Ahangify]{1}
+Ahangify couldn't play that copy ({0}). Trying another copy...
+; the first one: {0}
+ (tried {0} copies of it on Ahangify{1})
+ (the other copy with the same name was the same file)
+. There was no other copy with the same name; nn plays the next result
+No playlists. Use 'pln <name>' to create one.
+Use 'pl <number>' to play.
+Usage: pl <number>
+Playlist not found.
+Playlist is empty.
+▶ Playlist loaded: {0} ({1} tracks)
+, no length
+⏳ Loading channel...
+No videos found on that channel. Please make sure the channel URL is correct.
+Loading channel: {0} videos queued. Now playing: {1}
+⏳ Fetching playlist info...
+no entries
+❌ Could not fetch playlist. Check the link and try again.
+Playlist
+What do you want to do?
+  1 — Play all now (add to queue)
+  2 — Add to an existing playlist
+  3 — Save as new playlist
+❌ Cancelled.
+⏳ Loading {0} tracks into queue...
+📋 Playlist: {0} — {1} tracks queued. ▶ Now loading: {2}
+❌ No saved playlists found. Use option 3 to create one.
+📂 Choose a playlist to add to:
+💾 Save as new playlist named:
+Reply 'ok' to confirm, type a different name to rename, or '0' to cancel.
+Please reply 1, 2, 3, or 0 to cancel.
+Please enter a number, or '0' to cancel.
+❌ Invalid number. Try again or reply '0' to cancel.
+⏳ Adding {0} tracks to "{1}"...
+✅ Added {0} tracks to "{1}".
+ ({0} skipped — already in playlist)
+❌ Invalid name. Try again or reply '0' to cancel.
+⏳ Saving {0} tracks as "{1}"...
+✅ Playlist "{0}" created with {1} tracks.
+Nothing is playing to add.
+Enter playlist name:
+Which playlist? (enter number){0}
+  0. [New playlist]
+✅ Added to playlist '{0}'.
+Error adding to playlist: {0}
+Usage: pln <name>
+Error creating playlist: {0}
+Invalid selection.
+Reply with the number of the playlist to send.
+Error sharing playlist: {0}.json is missing
+Which song to delete from '{0}'? (enter number)
+Enter the song number to delete:
+Error removing track: Invalid index.
+✅ Removed track '{0}' from '{1}'.
+Error removing track: {0}
+📥 Which playlist do you want to download? Reply with the number:{0}
+Reply '0' to cancel.
+❌ Invalid number. Try again, or reply '0' to cancel.
+❌ Playlist "{0}" is empty.
+Download as Audio or Video?
+  1 — Audio (MP3 128kbps)
+  2 — Video (MP4)
+Please reply 1 (Audio), 2 (Video), or 0 to cancel.
+Estimated size: ~{4}
+Are you sure you want to download and upload to the server?
+Please reply 1 (Yes) or 0 (Cancel).
+⏳ A playlist download is already running. Please wait.
+Audio (MP3)
+Video (MP4)
+❌ No tracks from "{0}" could be downloaded.
+Error downloading playlist: {0}
+⚠ {0} track{1} failed to download.
+. If it has a password, put it in the Channel password box
+nobody else is in any channel
+people per channel: 
+root (channel {0})
+waiting: fw is following {0}
+no answer from the server
+staying in {0}: the bot is muted on the server
+ (this account only sees its own channel)
+staying in {0}: the bot was brought here (by fw or by someone) and people are here; {1}
+staying in {0} for now: the bot was brought here (by fw or by someone); it waits a little before leaving an empty channel
+staying in {0} ({1}); {2}
+{0} here, the most of any channel
+nobody is in another channel
+can't move: {0} refused the bot a moment ago; {1}
+nobody is in a channel
+no channel
+the join wasn't sent
+Parekoy Android {0}
+New in 1.9.3: on phones with little memory (Android Go, or 3 GB or less, such as the realme C30s) Parekoy uses much less memory per playing bot, so Android no longer closes it with many bots running. Other phones keep the same sound as before
+New in 1.9.3: on a phone with 4 GB or less, the app says when it opens how many bots the phone can run at the same time, and starting more than that gives a short note
+New in 1.9.3: the crash on Android 15 after an update from inside the app is fixed, and the log line about the phone closing Parekoy now always says how many bots were running
+New in 1.9.1: languages are now files you add. English is built in; put a translation file (fa.txt, es.txt and so on) in the language folder inside the Parekoy folder, using template.txt there as the start. The owner picks it in More options, Language (the app), and in Edit server, Bot language, or with cl (the bot). Anything a file doesn't translate stays English
+New in 1.9.1: cm sends my replies to requests made by private message to the channel (cm on, cm off); cn <name> changes my nickname; bm <message> sends a broadcast to the whole server; setmotd <text> sets the welcome message; cl picks the language for my messages. All admin only, and saved for the server
+New in 1.9.1: the status message (st) and channel messages can also be set in the app's Edit server
+New in 1.9.1: Update yt-dlp in More options can use the Nightly channel, with the newest fixes every day, for when YouTube songs stop playing; Stable stays the default
+New in 1.9.1: Filo videos that didn't play now play (the bot uses the stream Filo's own player uses), and the ffmpeg crash when a song ends (Assertion best_input) is fixed
+New in 1.9.1: the app's updates come from Parekoy's GitHub releases, and the download's progress is spoken every 10 percent
+New in 1.9: fl searches and plays Filo videos (ifilo.net); nn and bb go through the results, and a Filo link plays too (filo works too)
+New in 1.9: ffmpeg, the music decoder, no longer crashes each time a song ends or stops (seen on some Samsung phones). It never stopped the music, but it filled the crash reports
+New in 1.8.1: fixes the crash right after a Gemini voice chat (gm) starts with no music playing. ah plays the Ahangify songs that failed with "Ahangify has no file for this song (404)": the bot now asks Ahangify for the song the way its own player does, with your account. If a copy can't play, it tries up to 3 copies with the same name and says how many it tried. If Ahangify still fails, send ahangify_debug.log from the Parekoy folder
+New in 1.8: gm starts a voice chat with Gemini, Google's AI, right in this channel: everyone here can talk to it and hear its answers, and the music goes down while it's on. gm stop ends it. The bot's owner adds a Google AI (Gemini) API key in the app first (More options, Gemini API key)
+New in 1.7: ap now searches and plays Aparat videos, like YouTube; Aparat Music songs moved to apm. ah plays Ahangify songs that used to fail with "isn't on Ahangify any more", and says the real reason when a song can't play
+New in 1.6.1: the static (crackle) that 1.6 added to the music is fixed. If the sound is ever wrong, send parekoy_audio.log from the Parekoy folder: it notes the sound every 10 seconds
+New in 1.6: cleaner, fuller sound, above all with the equalizer: every preset re-tuned and kept as loud as Flat, a smoother Dolby Atmos-style preset (an effect, not real Atmos), and no more crackle or crunch at v70 to v100
+New in 1.5.1: no more silence with a short crossfade (xf 0 to 3); a slow or broken new song never fades the music out; t shows the right time during a fade
+New in 1.5: anything that starts a new song or station (p, u, ap, ah, rf, nn, bb, n, b, s...) never stops the music: the song playing keeps going until the new one is ready, then fades out as the new one fades in, over your crossfade time (xf)
+p <song or YouTube link> - play it now (empties the queue; nn and bb go through the search results); a search with "live" plays a live stream
+p alone - resume if paused, or start the song that's playing again
+x - pause or resume
+u <link> - play any link: YouTube, radio stream, audio file, other sites. A YouTube playlist link asks: play, add to a playlist or save as new. When it ends, the queue comes back and the song it cut off goes on where it stopped
+q <song> - add to the end of the queue (the song that's playing is number 1); q alone shows the queue
+pn <song or link> - play next: puts it at the top of the queue, right after the song that's playing (a playlist link goes in as a block, in order; with nothing playing, it plays now)
+pq - play the queue; pq <number> plays that song in the queue
+qd <number> - remove a song from the queue
+m 2/3/4 - play once / repeat one / repeat all; m alone shows the mode
+sh - shuffle on or off
+xf <seconds> - crossfade between songs (10 by default, 0 turns it off); xf alone shows it. It's also how long a new song or station takes to blend in over the one playing (0: a quick 0.3-second fade)
+n - next song in the queue (like s; with nothing left and autoplay on, autoplay picks one)
+b - back to the song that played before; n then comes back to the song you left
+nn - next search result (empties the queue; with radio on: the next station)
+bb - back one search result (with radio on: the station before)
+s - stop this song: it leaves the queue and the next one plays (after x it loads paused, until x)
+ss - stop and empty the queue
+ytm - YouTube Music: searches and autoplay play official Topic songs only (saved for this server)
+yt - back to regular YouTube searches
+un - autoplay on or off: when the queue runs out, keeps playing YouTube's suggestions for the song, by different artists
+rf <station> - play an FM radio station, e.g. rf wish 107.5
+dl - upload the song that's playing to this channel's files as an MP3
+fw - I follow you to whatever channel you go to; fw <name> follows someone else; fw off stops
+Auto follow: when the server's Channel box is empty, I go to the channel with the most people (fw comes first)
+il <search or bilibili.tv link> - play from Bilibili.tv; nn plays the next result (bili works too)
+ap <search or Aparat link> - search and play Aparat videos, like YouTube (Persian or English words); nn and bb go through the results (aparat works too)
+apm <search or Aparat Music link> - search and play songs from Aparat Music; nn and bb go through the results (aparatmusic works too)
+fl <search or Filo link> - search and play Filo videos (ifilo.net; Persian or English words); nn and bb go through the results (filo works too)
+ah <search or Ahangify link> - play full songs from Ahangify (needs an Ahangify account on the phone: More options, Ahangify account); nn and bb go through the results (ahangify works too)
+pl - list playlists; pl <number> plays one
+ad - add the song that's playing to a playlist
+pln <name> - make a new playlist
+del - remove a song from a playlist
+glp - send a playlist file to the channel
+dlp - download a playlist as a zip of MP3s or MP4s and upload it to the channel
+wp - download a Wattpad story as TXT or EPUB, by email, Telegram or upload to this channel (cancel stops it)
+ly <title> - get lyrics as a TXT file, by upload to this channel, email or Telegram (Song by Artist or Artist - Song works best; ly alone uses your last song request; cancel stops it)
+ai <question> - ask the AI
+gm - talk to Gemini by voice in this channel: everyone in the channel is heard and Gemini answers out loud (in your language); the music goes down while it's on. gm stop ends it (anyone in the channel can); it also ends after 2 minutes with nobody talking, or when everyone leaves. gemini and gemini stop work too. Needs the owner's Gemini API key in the app (More options, Gemini API key): a free key from aistudio.google.com works but has limits, and Google may charge for use beyond the free allowance. Gemini isn't offered in some countries (Iran, for example) without a VPN
+v <0-250> - volume; v alone shows it
+2 to 10 - request that many songs at once (2 Double, 3 Triple, 4 Quad): just you, or a shared playlist where everyone in this channel takes turns (skip passes)
+ded or ded <name> - dedicate a song to someone, with a message that's sent when it plays
+j <seconds> - jump to that point in the song, e.g. j 90 goes to 1:30
++ or +<seconds> - skip ahead (15 seconds by default); - or -<seconds> goes back
+t - where the song is and how long it is
+ct - the title of the song that's playing
+oras or c - say the time now (needs a voice pack in Parekoy/Bot Clock)
+pm <name> <message> - send someone a private message; if they're offline, they get it when they log in
+lc - lock your channel: anyone who walks in is sent back and you answer 1/Y or 2/N
+ulc - unlock your channel (the owner or an admin)
+tl <name> - hand your channel lock to someone in the channel
+Admins only (the server's Bot admins box):
+st <text> - set the bot's status; st alone clears it (no status while nothing plays)
+lock - lock the bot to admins only (type lock again, or unlock, to unlock)
+unlock - unlock the bot
+jail <name> <minutes> [reason] - put someone in the jail channel
+unjail <name> [reason] - let someone out of jail early
+jailtime <name> <+/-minutes> <reason> - add or take away jail time
+jailed - who's in jail and for how long
+filter - how many banned words were loaded and from where (filter reload reads the file again)
+br - bring the people in other channels to your channel (one channel: at once; more: pick one or move all). bring, rb and rootmove work too
+rv - move you to where the people are (one channel: at once; more: pick one)
+k <off/1/5/30/60> - say the time every 1, 5, 30 or 60 minutes; k alone shows it (saved for this server)
+tm - list the voice packs in Parekoy/Bot Clock; tm <number> or tm1, tm2... picks one; tmm goes back to Time
+gltt - upload a .tt file for this server and your account to this channel's files (deleted after 3 minutes)
+rs - restart the bot (asks for a delay and a reason, then reconnects; the song pauses and goes on where it stopped)
+qq - quit: the bot stops, and 2 seconds later the app closes with every server (quit, qt and exit work too)
+gl - get the link of what's playing (YouTube page, radio stream or Bilibili page)
+❌ Could not play {0}: {1}
+❌ Could not keep playing {0}.
+❌ Could not keep playing {0}. {1} plays on.
+⏳ Fetching playlist/album tracks to queue...
+Queue error: {0}
+📋 Added {0} tracks from "{1}" to queue.
+Okay, {0}, your requested song "{1}" is on number {2}. Please wait.
+ (not by: {0})
+the Mix
+the Mix of an earlier song
+the Mix of {0}
+the Mix (no other artist left)
+the search provider changed while picking
+Autoplay
+🕒 Auto time announcement: every {0} minutes
+🕒 Auto time announcement: OFF
+Usage: k <off/1/5/30/60> — announces the time every so often (every X minutes). 'off' to disable.
+✅ Auto time announcement: every {0} minutes
+✅ Auto time announcement: OFF
+❌ There's no such pack. Use 'tm' to see the list.
+✅ Time voice pack changed: {0}
+⚠ '{0}' was selected, but no clips were detected in it — make sure it has hrsXX/minXX.mp3 files inside.
+Usage: pm <name> <message>
+⏳ '{0}' is offline or not found. The message will be delivered when they come online.
+⚠ You can't PM yourself.
+Message from {0}:
+✅ Message sent to {0}.
+Message from {0} (sent while you were offline):
+⚠ Error: I can't find your channel.
+⚠ You can't lock the root channel.
+⚠ This channel is already locked by someone else. Only the owner or an admin can unlock it.
+Channel locked. Anyone who wants to join will need to ask you first (Y/N). Type 'ulc' to unlock.
+⚠ This channel isn't locked.
+⚠ Only the channel owner ({0}) or an admin can {1}
+unlock it.
+transfer it.
+Channel unlocked. Anyone can join freely now.
+Usage: tl <name> — hands the channel lock over to someone else in this channel.
+❌ '{0}' isn't in this channel. The lock can only go to someone already inside.
+⚠ {0} is already the owner.
+✅ Lock transferred to {0}.
+{0} transferred the channel lock to you. You will approve or deny anyone who wants to join (Y/N). Type 'ulc' to unlock.
+This channel is locked. I've asked {0} if you can come in. Please wait.
+{0} wants to join your locked channel.
+Reply with:
+Denied.
+Sorry, your request to join was denied.
+The channel isn't locked anymore.
+That person has logged out.
+Allowed. They've been moved in.
+Your request was approved. Welcome in!
+❌ Couldn't make the .tt file: {0}
+ not found
+✅ '{0}' is now in this channel's files{1}
+It will be deleted automatically after 3 minutes, so download it right away.
+ (without a password: I couldn't read your account's password).
+How would you like your request message to be delivered?
+1 - Broadcast message (sent to everyone on the server)
+2 - Channel message (sent to this channel only)
+Reply 1 or 2, or 0 to cancel.
+the request
+Please reply 1 (Broadcast message), 2 (Channel message), or 0 to cancel.
+Double
+Triple
+Quad
+Five Song Request
+{0} Song Request
+Welcome to {0}. How would you like to take requests?
+1 - Just me
+2 - Shared playlist (everyone in this channel takes turns)
+Please confirm your {0} songs:
+Reply 1 to confirm.
+To change a song, reply c1 to c
+ (for example, c2 changes the second song).
+❌ Request cancelled.
+Please give me your {0} song.
+Please reply 1 (Just me), 2 (Shared playlist), or 0 to cancel.
+Please give me your new {0} song.
+Reply 1 to confirm, c1 to c{0} to change a song, or 0 to cancel.
+⏳ Preparing your {0} requests...
+A shared playlist is already in progress. Please wait until it finishes.
+You are the only user in this channel, so this will be a solo request.
+Shared {0}: there are {1} users in this channel. We will collect {2} songs, taking turns. {3} goes first.
+{4}, please give me your {5} song. (Say skip to pass.)
+Progress: {0} of {1} songs. Given so far: {2}.
+❌ Shared playlist cancelled because the host left the channel.
+❌ Shared playlist cancelled — no one is left in the channel.
+{0}, please give me your {1} song. (Say skip to pass.)
+❌ Shared playlist cancelled — no one is giving songs.
+did not respond in time
+Please confirm the {0} songs:
+, reply 1 to confirm, c1 to c
+ to change a song, or 0 to cancel.
+❌ Shared playlist cancelled.
+{0} has given the {1} song request. The title is: "{2}".
+All {1} songs are in!
+Please give me the new {0} song.
+⏳ Preparing the {0} requests...
+❌ I couldn't find any of your songs. Please try again.
+Shared Playlist — here are the requests of 
+Here are the requests of 
+Enjoy while listening to your request.
+playing now
+queued next
+▶ Now playing "{0}".{1}
+ The other {0} song{1} will play next.
+✅ Queued your {0} song{1} as the next songs, in order.
+What song would you like to dedicate to {0}? (Reply 0 to cancel.)
+Who would you like to dedicate a song to? (Reply 0 to cancel.)
+❌ Dedication cancelled.
+What is your message for {0}? (Reply 0 to cancel.)
+How would you like your dedication message to be delivered?
+⏳ Looking up "{0}"... it'll be queued as a dedication to {1}.
+Dedicate error: {0}
+▶ Now playing "{0}" — dedicated by {1} to {2}.
+✅ Queued "{0}" as the next song — dedicated by {1} to {2}.
+Song Dedication
+From: 
+Someone
+Message: 
+Now playing: 
+Usage: + 30 (or +30) — skips ahead 30 seconds; + alone skips 15
+Usage: - 30 (or -30) — goes back 30 seconds; - alone goes back 15
+Usage: j 90 (jumps to 1:30; the number is seconds)
+⚠ This is a live stream, so it can't jump or skip.
+⏩ Jumped to {0}:{1}
+SWITCHED TO LIGHT PATH: {0}
+ (light path on)
+ffmpeg couldn't keep up ({0} underruns in 10 s)
+Bot Clock voice
+Gemini voice
+live sound
+voice-only sound stopped
+it stopped sending (nothing for {0} s)
+it didn't start (no audio came in {0} s)
+ (it wasn't ready in time to fade, so it starts after)
+no audio came in {0} s
+the player stopped without ending the song ({0})
+ffmpeg sent no audio for {0} (the stream stalled or its link ran out)
+TeamTalk took no audio for {0} (queue {1} ms)
+the station stopped sending audio
+the live stream stopped sending audio
+ffmpeg code {0}
+the stream ended at {0} s of {1} s{2}
+ffmpeg gave no audio (code {0})
+the stream broke off ({0})
+nothing sent yet
+paused or off the server
+Resumed (x): new TeamTalk stream, 
+Back on the server: new TeamTalk stream, 
+ ({0} ms that listeners hadn't heard yet are sent again)
+can't make the folder {0}
+Playlist '{0}' already exists.
+Already in {0}: "{1}"
+ (with login)
+Proxy on for YouTube: {0}
+Proxy off
+Proxy: could not open the local proxy: {0}
+HTTP/1.1 502 Bad Gateway
+Content-Type: text/plain
+Connection: close
+Proxy-Authorization: Basic 
+the proxy didn't accept the login method
+the proxy wants a username and password
+general failure
+not allowed
+network unreachable
+host unreachable
+connection refused
+TTL expired
+command not supported
+address type not supported
+Enter the proxy's host and port first.
+Works: YouTube answered through the proxy in {0} ms.
+The proxy connected, but YouTube answered: {0}
+Doesn't work: the proxy didn't answer in time. Check that the type (HTTP or SOCKS5) is the right one for it.
+VLC/3.0.20 LibVLC/3.0.20
+bad answer from {0}
+Radio Browser is not reachable
+Unknown Radio
+not playing
+no data
+playlist file with no stream inside
+playlist inside a playlist
+a web page, not a stream
+answer too big
+Bot Clock
+⚠ No 'Bot Clock' voice pack found. In the Parekoy folder (next to the playlist folder), make a folder named 'Bot Clock', then a folder named 'Time' inside it with the time clips (for example hrs10_o.mp3, hrs10.mp3 and min15.mp3).
+Bot Clock voice packs:
+voice/it is.mp3
+Story not found.
+Could not parse Story ID from URL.
+Fetched metadata for: {0}
+This story has no parts that can be read.
+    <item href="
+.xhtml" id="
+    <itemref idref="
+    <navPoint id="
+      <content src="
+    <meta name="generator" content="Parekoy Android 
+    <meta name="modified" content="
+    <meta name="tags" content="
+    <meta name="mature" content="
+    <meta name="completed" content="
+Nothing found, or YouTube refused the request.
+yt-dlp failed (code {0})
+YouTube Music search needs the app's yt-dlp, which isn't running
+YouTube Music search timed out
+nothing found
+no video
+bad json
+In {0}
+Host entry #{0}: no address/host, skipped.
+'{0}' ({1}) — the port isn't a number from 1 to 65535, skipped.
+'{0}' ({1}) — already exists, skipped (duplicate).
+not a Filo link
+this Filo video doesn't exist or was removed
+Filo gave no stream for this video (it may be private, removed or still processing)
+Filo gave no stream for this video
+Filo's server refused this video from here ({0}); it may be available only in Iran
+Filo has no stream for this video any more (404)
+no answer from Filo (it may be slow or blocked from here)
+can't reach Filo
+Usage: cm on, cm off, or cm alone to switch
+✅ Channel messages on: my replies to requests sent by private message now go to the channel. Errors and admin replies stay private.
+✅ Channel messages off: I reply by private message again.
+❌ That nickname is too long (100 characters at most).
+ (not connected, used from the next log in)
+↩ Nickname back to {0}.
+✅ Nickname changed to {0}.
+Usage: bm <message>
+❌ I'm not connected to the server right now.
+❌ I can't send broadcast messages: my account on this server doesn't have the right to send broadcasts. A server admin can give the bot's account that right.
+❌ The broadcast couldn't be sent.
+✅ Broadcast sent to the whole server.
+❌ The server refused the broadcast: {0}.
+no right to send broadcasts
+No MOTD is set. Usage: setmotd <text>, or setmotd off to turn it off
+MOTD: {0}
+setmotd <text> changes it, setmotd off turns it off.
+MOTD turned off
+MOTD set: {0}
+↩ MOTD turned off.
+✅ MOTD set. People who come in are greeted with: Welcome <name>, {0}
+Languages (cl <number or name>):
+No translation files yet. Put them in the language folder inside the Parekoy folder.
+1. English
+❌ There's no language {0}. Type cl to see the list.
+✅ Language: {0}.
+st <text> - set the bot's status; st alone clears it (no status while nothing plays). It shows in the app's Edit server too
+cm - channel messages: cm on sends my replies to requests made by private message to the channel instead (song requests, queued and coming-up notes, now playing, search results); cm off goes back to private messages (the default). Errors, help, pm, playlists, AI chats, menus and admin replies always stay private. Saved for this server
+cn <name> - change the bot's nickname now; cn alone goes back to Parekoy. Saved for this server
+bm <message> - send a broadcast message to the whole server (the bot's account needs the broadcast right)
+setmotd <text> - set the MOTD, the greeting for people who come in; setmotd off turns it off; setmotd alone shows it. Saved for this server
+cl - list the languages for the bot's messages; cl <number or name> picks one (English, or a translation file in the Parekoy language folder). Saved for this server
+yt-dlp is already up to date (version {0}, {1} channel).
+Updated yt-dlp from {0} to {1} ({2} channel).
+ffmpeg closing-crash fix not used: {0}
+ffmpeg closing-crash fix turned off: {0}
+Update check: {0} has {1}; this app is {2}
+— newer one found
+— up to date
+Update check: {0} has no release yet — up to date
+Update check failed: {0}
+Update to {0} declined; asking again next time the app opens
+Update {0} downloaded and checked; opening Android's installer
+Update failed: {0}
+Couldn't open Android's installer: {0}
+Update not installed: {0}
+status {0}
+App
+couldn't unpack yt-dlp or ffmpeg ({0})
+Could not unpack yt-dlp or ffmpeg: {0}
+yt-dlp and ffmpeg ready in {0} ms
+Starting...
+Start to logged in and in the channel: {0} ms
+Stopped by an error: {0}
+Bot stopped
+Stopping...
+Exit: stopping {0} server{1}
+Exit: everything stopped
+Exit: a server was still stopping; closing anyway
+qq on {0}: closing the app
+yt-dlp update channel set to {0}
+couldn't unpack yt-dlp ({0}).
+yt-dlp and ffmpeg are still getting ready; connecting now, songs wait for them
+Android didn't let the background service start: {0}
+Couldn't make the notification channel: {0}
+Couldn't keep the phone awake: {0}
+Couldn't keep Wi-Fi awake: {0}
+The phone lost its internet connection
+Android didn't let the bot run as a foreground service: {0}. It may stop when the app isn't on screen.
+Android restarted the app
+Background service error: {0}
+Not reconnecting by itself again: it was tried {0} times in a row. Press Start.
+Reconnecting {0} ({1}; the phone had closed Parekoy)
+Couldn't read {0}: {1}
+Parekoy {0} ({1})
+an earlier version, not {0} ({1} was installed over it later, at {2})
+Not responding
+Memory error (the app kept running)
+Crash (native)
+Earlier, the phone closed Parekoy ({0}) at {1}, in {2}
+ffmpeg (the music decoder) crashed while closing — the app kept running
+ffmpeg (the music decoder) crashed — the app kept running
+low memory
+stopped by a signal
+too much battery or CPU use
+user request
+user stopped it
+a setting changed
+frozen in the background
+native crash
+not responding
+reason {0}
+{0} dB
+Premium Feature.
+Ask the developer for the password.
+Password
+Incorrect password.
+Cancel
+You need TWO CONNECTED (Running) servers before using Merge Server. Connect both first, then try again.
+Premium Feature — Listen Mode & Mic Talk-Through.
+No server is running. Start a server on the main screen first.
+Server:
+Speaker (Output): this phone's speaker or headphones.
+Speaker
+Speaker volume
+Microphone (Talk): this phone's microphone.
+Mic
+Microphone gain
+Status: Off (not listening)
+Mic: Off (not talking)
+This only opens a SEPARATE listening speaker for you — it never touches the mic/input used for music streaming, so the stream to the channel is never interrupted.
+Mic Talk-Through sends your real microphone into the channel by mixing it into the SAME output the music uses — the stream keeps playing, it does not get paused or replaced.
+Start Listening
+Start Talking
+Show Full Server
+No bot
+Select a running server first.
+Error
+Failed to enable listen mode:
+Failed to start mic talk-through:
+Microphone
+Mic Talk-Through needs the microphone permission.
+Couldn't check for a crash report: {0}
+[cut short; the whole report is in {0}]
+Premium Feature
+Premium Feature — Merge Server (Bridge)
+Merge Server — bridge Server A and Server B so they share a two-way voice connection, as if it were a single conversation.
+Both servers must be CONNECTED (Running) before they can be bridged. Only one bridge is allowed per server at a time.
+[already bridged]
+Server A:
+Server A
+Server B:
+Server B
+Status: Not bridged.
+Bridge Volume is {0}%:
+Bridge
+Bridge volume
+Start Bridge
+Stop Bridge
+Mute Bridge
+Note
+Status: BRIDGED with '{0}'. (Muted)
+Status: BRIDGED with '{0}'.
+No active bridge
+Select a bridged server first.
+Missing selection
+Select two running servers (Server A and Server B).
+Merge Server
+Bridge Error
+Select a server first.
+The microphone isn't allowed for Parekoy.
+No microphone devices found.
+The microphone could not be opened.
+The microphone could not be opened: {0}
+The server stopped.
+The microphone stopped (error {0}).
+Server not found or not running.
+Channels and Users (real-time — automatically updates on login/logout/talking):
+Channel,
+Refresh
+Upload File...
+Broadcast Message...
+Release...
+Release from jail
+Announce user activity to my screen reader (TalkBack)
+To
+Username or nickname. Leave blank to message the bot's current channel.
+Message
+Send
+Send message
+Join This Channel
+Stop Following
+Follow This User
+Move to Another Channel...
+Kick From Channel
+Kick From Server
+Jail...
+Subscribe Voice (Hear Them Again)
+Unsubscribe Voice (Don't Hear Them)
+Use for Private Message
+Kick {0} from their channel?
+Kick {0} from the WHOLE SERVER?
+Channel password
+This channel has a password:
+Send {0} to jail for how many minutes? (e.g. type 20 for 20 minutes)
+Minutes
+Reason/message to send them (optional — they will see this in the PM):
+Reason
+Jail
+Please type a number of minutes greater than 0.
+Release
+Nobody is in jail right now.
+Edit Jail Sentence...
+Edit Jail Sentence
+Check exactly one person to edit (uncheck the others first).
+What would you like to do?
+Minutes to add or take away
+Reason (required — sent to them as a PM, and logged):
+Increase Jail Time
+Decrease Jail Time
+Type the number of minutes.
+A reason is required.
+Broadcast message
+Message to send to the whole server:
+Broadcast sent.
+Sent to the bot's channel.
+Upload File
+No file picker is available on this phone.
+Uploading...
+Could not read that file: {0}
+Yes
+No
+(Android's crash record couldn't be read: {0})
+Can't parse the file as XML: {0}
+No <host> entry found in the file — it may not be a valid .tt file.
+{0}.tt
+Ahangify: file {0} is now song {1}
+Ahangify: file of {0} answered 404; the player's details give url {1}
+Ahangify: asking to prepare {0} again: {1}
+Ahangify: {0} answered {1} {2}
+Ahangify: preparing the file of {0}
+Ahangify: preparing file {0} (this can take a while)
+Ahangify: couldn't check the file link: {0}
+Ahangify: the file link answered {0}
+Ahangify: the sign-in ran out; signing in again
+Aparat API: {0}; trying yt-dlp
+Filo: {0}; trying yt-dlp
+Gemini: session started ({0})
+Gemini: session ended ({0}) after {1} s; sent {2} ms of voice, got {3} ms back, {4} reconnects
+Gemini: Google will end this connection in {0} ms; carrying on in a new one
+Gemini: connection closed, {0}
+Gemini: carried on in a new connection ({0})
+Gemini: reconnect failed, {0}
+Filter: {0}
+Filter: error loading {0} — {1}
+Jail: using the existing 'jail' channel (ID {0}) — it won't be deleted.
+Jail: error while looking for an existing channel — {0}
+Jail: created a new 'jail' channel (cmd id {0}).
+Jail: error creating the jail channel — {0}
+Jail: new jail channel confirmed — ID {0}.
+Jail: deleted the jail channel the bot created (ID {0}) — no prisoners left.
+Jail: error deleting the channel — {0}
+Filter: kicked user {0} (ID {1}) — matched: {2}
+Filter: kick error for user {0} — {1}
+Jail: can't create/find the jail channel — falling back to the old kick.
+Jail: {0} (ID {1}) tried to send a message again while jailed — put back.
+Jail: move-back error for {0} — {1}
+Jail: {0} (ID {1}) was kicked from the server — third banned-word offense. Permanently banned until the bot restarts.
+Jail: kick error for {0} — {1}
+Jail: put {0} (ID {1}) in jail — {2}, warning #{3}.
+Jail: move error for {0} — {1}
+Jail: manual jail for {0} (ID {1}) — {2} minutes ({3}).
+Jail: release move-back error for {0} — {1}
+Jail: released {0} early (manual release from the context menu, admin).
+Jail: {0}'s sentence was {1} by {2} minutes (reason: {3}). Remaining now: {4}m {5}s.
+Jail: permaban — {0} (ID {1}) came back, so they were kicked again right away. They stay banned until the bot restarts.
+Jail: permaban check error — {0}
+Jail: {0} (ID {1}) came back while still sentenced — put back in jail right away.
+Jail: error re-checking jail on login — {0}
+Jail visitor: move-back error for {0} (ID {1}) — {2}
+Jail: sent visitor {0} (ID {1}) back — they're not sentenced.
+Jail timer error: {0}
+Jail: error sending {0} back to their previous channel — {1}
+Jail: released {0} — sentence is over.
+Jail: {0} (ID {1}) tried to escape — put back in jail.
+Jail monitor: check/move error for {0} — {1}
+Removed {0} file(s) left over from unfinished uploads
+Leftover clean-up: {0}
+Parekoy Android {0} starting: {1}
+Could not load TeamTalk: {0}
+Blend check error: {0}
+Watchdog error: {0}
+Error in bot loop: {0}
+Stopping
+Closing the app in 2 seconds (qq)
+Server Browser: stopped following {0} (context menu).
+Server Browser: now following {0} (context menu).
+Connecting to {0}:{1} (UDP {2})
+Could not start connecting (check the host and port)
+Connection {0}; trying again in {1} s{2}
+Premium event error: {0}
+Connected, logging in as {0}
+Kicked from the server or channel
+Server error {0}: {1}
+Restart broadcast failed (will keep retrying each interval, but only logging this once): {0}
+Follow: {0} logged out; stopped following
+TeamTalk internal error: {0}
+Logged in
+Joining {0} first (auto follow is on: the Channel box is empty)
+No channel {0}; staying where the server put me
+Joining {0}
+In channel {0}
+Couldn't save the queue for resuming: {0}
+Couldn't save the resume point: {0}
+Resume: put back {0} queued song(s)
+Resuming after the phone closed the app: {0}
+Watchdog: {0} didn't start ({1}); stopping that try
+Watchdog: {0} says playing at {1} but {2}
+Watchdog: TeamTalk keeps refusing audio; reconnecting to the server (the song goes on from where it was)
+Watchdog: {0} stalled again; playing the next song
+Watchdog: starting {0} again{1} with a fresh link
+Watchdog: {0}
+Network changed: reconnecting now
+Audio: a sound block was shorter than it said ({0} bytes for {1} frames); skipped
+Now playing: {0} ({1}){2}
+Finished: {0} (the next song is still on its way)
+Could not play {0}: {1}
+Looking {0} up again for a fresh link
+Watchdog: {0} broke off at {1} of {2} ({3})
+Finished: {0}
+Queue saved ({0} songs, {1} from the start, it was fading in), like Python
+Queue saved ({0} songs{1}), like Python
+Queue restored: {0} songs
+Results exhausted, fetching more for: {0}
+More results: {0}
+Search results for n: {0}
+No crossfade into {0}: it's a live stream
+Crossfade: {0} is loading to fade in
+Could not fade in {0} ({1}); it starts after this song instead
+Autoplay failed 3 times in a row; waiting for the next request
+Volume {0}% saved for this server
+Lock {0} (by {1})
+Lock off (by {0})
+Quit ({0}) by {1}: stopping the bot, then closing the app
+Wattpad Process Error: {0}
+Wattpad: {0} ({1} parts, {2} images, {3} KB)
+Wattpad email error: {0}
+Wattpad Telegram error: {0}
+Uploading {0} to channel {1}
+Gemini AI error: {0}
+Lyrics {0} delivery error: {1}
+Lyrics email delivery error: {0}
+Lyrics Telegram delivery error: {0}
+Gemini: {0} started a voice chat
+Jail command by {0}: {1}
+Unjail command by {0}: {1}
+Jailtime command by {0}: {1}
+{0} (by {1}): {2}
+Restarting {0} from the start (p)
+RV: {0} went to '{1}' (channel {2}).
+RV: move error — the move command could not be sent
+Bring: {0} brought {1} users from '{2}' to channel {3}.
+{0} command error: {1}
+Bring: move error for user {0} — the move command could not be sent
+Bring: move error for user {0} — {1}
+RV: {0} chose and went to '{1}' (channel {2}).
+Bring: {0} chose 'move all' — {1} users moved to channel {2}.
+Bring: {0} chose '{1}' — {2} users moved to channel {3}.
+Search provider: {0}
+Stopped (s): going on in the queue like Python{0}
+Next (n): {0}
+Next (n): autoplay's pick {0}
+Next (n): autoplay is finding a song
+Next (n): nothing left in the queue, stopped
+Back (b): {0}
+Play next: {0} tracks from {1} by {2}
+Play next: {0}: {1}
+Play next: {0} by {1}
+Stopped and cleared the queue (ss)
+Status set: {0}
+Status cleared
+Channel replies {0}
+Nickname set: {0}
+Broadcast by {0}: {1}
+Bot language set: {0} ({1})
+Restart broadcast failed (will keep retrying each interval, but only logging this once): not connected
+Restart broadcast failed (will keep retrying each interval, but only logging this once): could not send
+Restart: the chosen delay is over (reason: {0}). Restarting now...
+Restart: pausing {0} until the bot is back in the channel
+Restart: Disconnecting from server...
+Restart: Waiting 5 seconds...
+Restart: Reconnecting to {0}...
+Searching radio: {0} (FM)
+Radio Search Error: {0}
+Radio: queue cleared ({0} songs), like the Python bot
+Radio: starting {0} ({1}, {2})
+Radio: looking for the next station that plays
+Could not play radio {0}: {1}
+Radio: trying the next station
+Radio stopped: {0}
+Radio now: {0}
+dl: making an MP3 of {0}
+dl failed: {0}
+dl: {0} made in {1} ms, {2} KB
+dl: ffmpeg failed{0}: {1}
+dl: ffmpeg crashed while closing (code {0}) after writing the whole file; kept it
+Uploading to channel {0}: {1}
+doSendFile success, CMD ID: {0}
+Upload result: done — {0} ({1} KB)
+Upload result: failed — {0}
+{0} upload failed: {1}
+Could not read the channel's files: {0}
+Follow: stopped following {0}
+Follow: now following {0} (requested by {1})
+Auto-follow: following ended; staying in {0} while people are there
+Follow: {0} is no longer on the server; stopped following
+Follow: moving myself into {0} (password channel) after {1}
+Follow: joining {0} after {1}
+Follow: could not join {0}: {1}
+Bilibili.tv search: {0}
+Bilibili.tv: {0} results
+{0} search: {1}
+{0} search failed: {1}
+{0}: {1} results in {2} ms
+Filo search: {0}
+Filo search failed: {0}
+Filo: {0} results in {1} ms
+Ahangify search: {0}
+Ahangify search failed: {0}
+Ahangify: {0} results in {1} ms
+Ahangify: skipping the copy at {0}, it's the same file as one already tried
+Ahangify: {0} failed ({1}); trying the copy at {2}
+Playlist folder: {0}
+Playlist {0}: {1} tracks from {2}
+Quick title for {0}: {1}
+u: {0} answered as {1}
+u: stream check: {0}; trying yt-dlp
+Fetching channel videos: {0}
+Channel fetch exception: {0}
+Channel fetch complete: {0} videos found.
+Fetching playlist: {0}
+Playlist fetch failed: {0}
+fetch_playlist_videos: warning - only got {0}/{1} tracks
+Playlist '{0}': {1} tracks
+Queued {0} tracks ({1})
+Playlist {0}: +{1} from a playlist link, {2} already in it
+Playlist made from a link: {0} ({1} tracks)
+Playlist {0}: added {1} -> {2}
+Playlist made: {0}
+Auto-sharing only playlist: {0}
+Playlist {0}: removed {1}
+DLP: downloading playlist '{0}' as {1} ({2} tracks)
+DLP track skipped (no link): {0}
+DLP: {0}/{1} done: {2} ({3} KB)
+DLP track error ({0}): {1}
+DLP: uploading playlist zip to channel {0}: {1}
+Auto-deleting remote file: {0} (ID: {1}), its time is up
+Auto-follow: {0}
+Auto-follow: WARNING: the account {0} can't see users in other channels (it has no 'see all users' right), so auto follow can't find people outside the bot's channel. Give the account that right on the server.
+Auto-follow: the account can see users in every channel{0}
+Auto-follow: couldn't read the account's rights: {0}
+Auto-follow: in {0}; looking for people
+Auto-follow: moved to {0} by someone ({1} there); staying while people are there
+Auto-follow: couldn't join {0} ({1}); trying it again in {2} s at the earliest{3}
+Auto-follow: user list error: {0}
+Auto-follow: nobody in {0} for {1} s; released
+Auto-follow: moving from {0} to {1} ({2}); {3}
+findUser error: {0}
+Timer error: {0}
+Autoplay {0}
+Starting {0} (looked up ahead of time)
+Waiting for the lookup already running for {0}
+Looking up: {0}
+Found: {0}, starting{1}
+Blend: opening {0} while {1} plays on
+Could not play {0} (the song on now plays on)
+Blend: {0} stopped during its fade{1}; nothing to go back to
+Blend: {0} stopped during its fade{1}; back to {2}
+Nothing new came to blend in; stopping the song that was left playing
+Live search: playing the live stream {0}
+Live search: no live stream fits "{0}"; using the normal search
+Live search failed ({0}); using the normal search
+Queue: {0}: {1}
+Queued #{0}: {1} by {2}
+Looking up the next song ahead of time: {0}
+Ready ahead of time: {0}
+Lookup ahead of time failed for {0}: {1}
+Autoplay: finding a song related to {0}
+Autoplay chose from YouTube Music: {0} [artist: {1}]
+Autoplay: could not open the Mix of {0}: {1}
+Autoplay: no new song in the Mix; searching for songs like it
+Autoplay skipped {0} other upload(s) of songs that already played: {1}
+Autoplay chose from {0}: {1} [artist: {2}]
+Autoplay could not find a song: {0}
+Autoplay picked: {0}
+Autoplay: waiting for the next song
+Bot Clock: pack {0} has no clips for {1}
+Bot Clock ({0}): {1}, {2} clip(s), {3} s
+Auto-pause: could not count the channel's users: {0}
+Auto-pause: channel empty, music paused.
+Auto-resume: {0} user(s) in channel, music resumed.
+PM to offline '{0}' kept for later
+Delivered {0} offline PM(s) to {1}
+Channel {0} locked by {1}
+Channel {0} unlocked
+gltt: {0} account(s) listed, password for {1}
+Shared playlist: can't read the channel's users: {0}
+Shared {0} started by {1} with {2} users
+Multi-request: resolve error for '{0}': {1}
+Multi-request by {0}: {1} songs, {2}
+Broadcast failed (could not send) — using a channel message instead.
+Broadcast failed ({0}) — using a channel message instead.
+Dedication: {0}: {1}
+Dedication by {0} to {1}: {2}, {3}
+Dedication message ({0}) for {1}
+Seek ({0} {1}): {2} from {3} to {4}
+DBG {0}
+Audio: {0}; switching to the lighter sound path (swr resampler, simple peak limiter)
+Audio: skipped one piece of the voice-only sound ({0}: {1})
+Blend: {0} won't play; a newer request came in
+Blend: {0} stopped sending in the middle of the fade; {1} comes back up
+Blend: {0} didn't start; stopping that try
+Blend: {0} stopped sending; switching straight to {1}
+Crossfade: {0} handed over to {1}
+Radio stream dropped{0}; reconnecting, try {1} of {2}
+Live stream dropped{0}; getting a fresh link, try {1} of {2}
+The live stream has ended
+Live stream: no fresh link ({0}); trying the old one
+ffmpeg ended with code {0}: {1}
+ffmpeg didn't start with the closing-crash fix ({0}); starting it without
+ffmpeg has no soxr here; using its own high-quality resampler
+ffmpeg has no loudnorm here; playing without even loudness
+403 Forbidden on a fresh link, retry {0} of {1}
+ffmpeg crashed while closing, after the song was fully decoded (code {0}, {1} so far); treated as a normal end
+ffmpeg (pid {0}) crashed with code {1} on {2} after {3} s. Command: {4}
+ffmpeg said: {0}
+Crossfade: {0} ended inside the fade; {1} stops here
+Crossfade: {0} has faded out
+Blend: not sent again ({0})
+Blend: nothing to send again (unheard {0} ms, kept {1} ms)
+Blend: {0} ms of {1} that listeners hadn't heard yet are sent again with the blend in them
+Blend: {0} has faded out
+Blend: the fade out of {0} is cut short for a newer request
+Blend: {0} comes back up to full volume
+Blend: skipped {0} ms of silence at the start of {1}
+Paused (x): {0} holds where it is
+{0} goes on from where it paused{1}
+live: wall {0} ms, lead {1} ms, hold {2}
+Equalizer on {0}: {1}
+Volume: {0} ms that listeners hadn't heard yet are sent again at the new level
+Listen mode: ON (channel audio goes to this phone's speaker, volume {0})
+Listen mode: OFF
+Listen: speaker error: {0}
+Mic Talk-Through: ON (gain {0}%)
+Mic Talk-Through: OFF
+Server Bridge (Merge Server) DISABLED.
+Server Bridge (Merge Server) {0}.
+Channel audio: could not open TeamTalk's virtual sound output (may already be open)
+Channel audio on
+Channel audio off
+Channel audio: {0}
+Server Browser: bot is joining channel #{0}
+Server Browser: moved {0} to channel #{1} (context menu).
+Server Browser: kicked {0} from channel #{1} (context menu).
+Server Browser: kicked {0} from the WHOLE SERVER (context menu).
+Server Browser: {0} {1}'s voice.
+Radio: skipped '{0}' - {1} ({2})
+Bot Clock: {0} pack(s) in {1}, pack {2} has {3} clips
+Bot Clock ffmpeg: {0}
+Bot Clock: can't decode the clips: {0}
+Lookup took {0} ms ({1} client)
+Fast lookup failed ({0}); trying yt-dlp's default clients
+Lookup took {0} ms (one-off yt-dlp)
+an unknown version
+No internet connection, so yt-dlp wasn't updated.
+No internet connection, so yt-dlp wasn't updated (still version {0}).
+Connect to the internet and try again.
+Couldn't update yt-dlp: {0}
+It's still version {0}.
+Restarting the yt-dlp worker so it uses the updated yt-dlp
+Starting the yt-dlp worker again
+yt-dlp worker: {0}
+yt-dlp ready in {0} ms (yt-dlp {1}, Python {2})
+yt-dlp worker stopped (code {0}); songs will use one-off yt-dlp runs
+yt-dlp worker could not start: {0}; songs will use one-off yt-dlp runs
+yt-dlp worker took over {0} s; trying a one-off run
+Channel, {0}
+reason not known
+the app exited by itself
+stopped by a signal (killed)
+couldn't start
+a permission changed
+closed on request (by the user, or by the phone's own manager)
+force stopped
+a part it needs stopped
+the app was turned off or changed
+the app was updated
+{0} (for {1})
+{0}, signal {1}
+an unknown time
+not known
+optimized (Android may close it)
+Phone: {0}, Android {1}, {3}; battery use for Parekoy: {2}.
+{0} GB RAM (Android reports {1} GB){2}, {3}
+, Android Go
+low-memory mode
+full sound
+RAM not known
+Android is low on memory (level {0}); freeing what Parekoy can.
+on screen
+a foreground service (the bot's notification)
+a background service
+top sleeping
+can't save state
+cached (in the background)
+gone (importance {0})
+{0} h {1} min
+{0} min {1} s
+{0} s
+The last run of Parekoy ended without a record from Android. It started at {0} and was last seen at {1} with {2} running, so the phone closed it within a minute after that.
+Earlier, Parekoy was closed at {0}: {1}. It had been running for {2}. Bots running: {3}. Android had it as {4}, using {5} MB.
+Notice
+Password Required
+Access Denied
+Server
+Status: Listening (stream unaffected)
+Stop Listening
+Mic: Talking (stream unaffected)
+Stop Talking
+Mute Bridge — silence audio between the two bridged bots
+SOCKS5
+Full Server View
+Join {0}
+Move {0} to:
+Jail {0}
+Release from Jail
+Broadcast Message
+the download is signed with a different key than the Parekoy on this phone
+The Parekoy on this phone has a different signing key than the update; see the message on screen
+Slow reply: the command "{0}" took {1} ms before the bot could answer the next message
+no note from that run (it was closed before it could save one, or it was an older version)
+New in 1.9.7: p <song> plays the song now again; p alone resumes or restarts the current song. A message starting with a space is not a song request
+Use p <song> to play a song now; p alone resumes or restarts the current song.
+Usage: a <movie title> — plays the audio-described movie from AudioVault. a <number> plays that one from the last list.
+🔎 Searching AudioVault...
+AudioVault isn't signed in. Sign in first on the bot's phone in the Parekoy app: More options, AudioVault.
+The AudioVault sign-in has run out. Sign in again on the bot's phone: More options, AudioVault.
+That isn't an AudioVault download link. Use u <link> for other sites.
+AudioVault: {0} ready ({1}) in {2} ms
+AudioVault search: {0}
+AudioVault search failed: {0}
+AudioVault: {0} results in {1} ms
+AudioVault Error: {0}
+No movies found on AudioVault for: {0}
+Now Playing: {0} [AudioVault, audio description]{1}
+Found {0} on AudioVault:
+...and {0} more (nn/bb).
+Playing 1. For another one: a <number>.
+enter the AudioVault email and password
+AudioVault's protection (Cloudflare) blocked the sign-in; try again in a few minutes
+AudioVault's protection (Cloudflare) refused the search; try again in a few minutes
+AudioVault answered {0}
+AudioVault's sign-in page has changed (no form found)
+AudioVault refused the sign-in (page expired); try again
+too many sign-in tries; wait a minute and try again
+AudioVault says: {0}
+AudioVault didn't accept that email and password
+signed in, but AudioVault still shows the account as signed out
+not an AudioVault download link
+AudioVault has no file for this one any more (404)
+AudioVault's download limit for today is reached (429); try again later
+AudioVault refused the download (403)
+this one is a ZIP file on AudioVault (usually a whole season), which the bot can't play
+New in 1.9.5: a <movie title> plays a movie with audio description from AudioVault (audiovault.net), after the bot's phone signs in to AudioVault in More options. It streams, so it starts playing right away
+a <movie title> - play a movie with audio description from AudioVault (needs an AudioVault account on the phone: More options, AudioVault); with several matches it lists the first 5, a <number> plays one of them, nn and bb go through all of them (audiovault works too)
+New in 1.9.7: p <song> plays that song now again, and p alone still resumes or restarts the current song. A message starting with a space is not a song request. Equalizer bands are named for TalkBack with current gain
+New in 1.9.6: the bot's phone can back up everything (servers, equalizer, playlists, language and all settings) in More options, Backup and Restore. The backup is a file in the Parekoy folder that stays after an uninstall, and Restore puts it back
+dj/{0}
+pipe:2
+pipe:1
+Deep bass, 31 hertz
+Bass, 63 hertz
+Upper bass, 125 hertz
+Low mids, 250 hertz
+Midrange, 500 hertz
+Upper midrange, 1 kilohertz
+Presence, 2 kilohertz
+Upper presence, 4 kilohertz
+Treble, 8 kilohertz
+High treble, 16 kilohertz
+Default
+Puck
+Charon
+Kore
+Fenrir
+Aoede
+Leda
+Orus
+Zephyr
+Gemini voice: {0}
+Default (Puck)
+The microphone stopped: {0}
+Type a message first.
+Login event didn't arrive; the server says the bot is in, so carrying on
+Connection timed out ({0})
+DJ intro complete; starting staged track: {0}
+DJ intro complete; waiting for first candidate search result
+DJ topic chosen for {0}: {1} of {2}
+DJ search failed for {0}: {1}
+DJ: zero genre-approved unused tracks for {0} ({1}); stopping rather than relaxing the genre gate
+DJ: no additional unused {0} tracks remain in this result page; retrying only this genre
+Guess the Song search failed: {0}
+DJ track failed, getting a fresh candidate: {0}
+yt-dlp worker output closed; songs will use one-off yt-dlp runs
+yt-dlp worker could not send the request in time; trying a one-off run
+
+New in 1.9.29: stopping cancels a song lookup in progress; slow server logins and channel joins time out clearly; playlist and saved settings are more reliable

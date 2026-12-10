@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.parekoy.android.MainScreenTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-11-04T18:38:01.785Z" hostname="019f5a47-8b47-7000-af44-6c1f53acb00f" time="1.983">
+  <properties/>
+  <testcase name="buttonsAreBigEnoughToTap" classname="com.parekoy.android.MainScreenTest" time="0.087"/>
+  <testcase name="aboutShowsTheCredit" classname="com.parekoy.android.MainScreenTest" time="0.1"/>
+  <testcase name="importTeamTalkMadeFile" classname="com.parekoy.android.MainScreenTest" time="0.187"/>
+  <testcase name="moreOptions_setupEqualizer_opensTheScreen" classname="com.parekoy.android.MainScreenTest" time="0.094"/>
+  <testcase name="talkBackSeesAListWithActions" classname="com.parekoy.android.MainScreenTest" time="0.084"/>
+  <testcase name="longPressMenu_andDeleteConfirms" classname="com.parekoy.android.MainScreenTest" time="0.15"/>
+  <testcase name="importBrokenFile_saysWhy" classname="com.parekoy.android.MainScreenTest" time="0.155"/>
+  <testcase name="savedServersFrom05CarryOver" classname="com.parekoy.android.MainScreenTest" time="0.084"/>
+  <testcase name="moreOptions_importExport_twoChoices" classname="com.parekoy.android.MainScreenTest" time="0.135"/>
+  <testcase name="updateWithoutInternetSaysSo" classname="com.parekoy.android.MainScreenTest" time="0.105"/>
+  <testcase name="exportOneServer_thenImportIt_roundTrip" classname="com.parekoy.android.MainScreenTest" time="0.205"/>
+  <testcase name="editActionOpensTheForm" classname="com.parekoy.android.MainScreenTest" time="0.062"/>
+  <testcase name="tapStarts_andRunningRowSaysRunning" classname="com.parekoy.android.MainScreenTest" time="0.133"/>
+  <testcase name="exportAll_andNothingToExport" classname="com.parekoy.android.MainScreenTest" time="0.13"/>
+  <testcase name="serverListComesFirst_thenAboutAndUpdate" classname="com.parekoy.android.MainScreenTest" time="0.069"/>
+  <testcase name="accessibilityTestFramework" classname="com.parekoy.android.MainScreenTest" time="0.124"/>
+  <testcase name="moreOptionsSitsBesideNewServer" classname="com.parekoy.android.MainScreenTest" time="0.079"/>
+  <system-out><![CDATA[  height 64px  New Server
+  height 61px  More options
+  height 104px  Gokbu, Stopped. gokbu.example.net, port 1666
+  height 104px  my home, Stopped. blindtechno.com, port 1602
+  height 61px  Let the bot run in the background
+  height 61px  Allow access to the Parekoy folder
+  height 61px  About
+  height 61px  Update yt-dlp
+ABOUT: About Parekoy Music Bot [About Parekoy Music Bot, , Parekoy Music Bot for Android puts the Parekoy music bot in your TeamTalk 5 channels, straight from your phone. It joins the channel you choose, plays songs from YouTube, and takes requests by private or channel message: p to play, q to queue, n for the next song, s to stop, v for volume, st for what's playing and h for help. It also plays FM radio and Bilibili.tv, follows you between channels, and keeps your playlists in the Parekoy folder on your phone.
+
+Not everyone has a computer, so this app makes the bot accessible to Android users. All you need is your phone, plugged in and online.
+
+Your servers are saved as profiles, so you fill in their details once and they're kept on your phone. Start or stop any of them with one tap, and run more than one at the same time.
+
+Walter Miles tested and refined it extensively, after sleepless nights, until it was ready for you., Version 0.21, Created by Walter Miles the Great., , , Close]
+TEAMTALK-MADE: Import Successful / 1 server(s) imported from the .tt file.
+TEAMTALK-MADE profile: {"id":"b299b63f-59a0-4572-b1a9-9a18ca75ef6c","name":"TeamTalk Made","host":"127.0.0.1","tcpPort":10333,"udpPort":10334,"encrypted":false,"nickname":"Elle TT","username":"tester2","password":"pw&<x>","channel":"\/Music\/","channelPassword":"chpw","volume":40,"crossfade":10,"gender":256,"autoplay":false,"ytm":false,"timeAnnounce":0,"timePack":0,"admins":"","status":"listening","schema":2}
+PYTHON EXPORT: Import Successful / 1 server(s) imported from the .tt file.
+
+'blindtechno.com' (blindtechno.com) — already exists, skipped (duplicate).
+SETUP EQUALIZER opens: com.parekoy.android.EqualizerActivity
+ROW ACTIONS: [16=Start, 32=Options, 2131230779=Start, 2131230771=Edit, 2131230773=Log, 2131230769=Delete]
+MENU my home: [Start, Edit, Log, Delete]
+CONFIRM: Delete my home? / Its saved details will be removed from this phone.
+BROKEN: Nothing Imported / Can't parse the file as XML: Content is not allowed in prolog.
+NO HOST: No <host> entry found in the file — it may not be a valid .tt file.
+MORE OPTIONS dialog: More options [Import/Export, Setup Equalizer]
+IMPORT/EXPORT dialog: Import/Export [Import .tt file, Export .tt file]
+IMPORT picker: android.intent.action.OPEN_DOCUMENT type=*/* code=11
+UPDATE OFFLINE: [Update yt-dlp, , Installed yt-dlp version: not checked yet, No internet connection. Connect to Wi-Fi or mobile data and try again., , , Close]
+EXPORT WHICH: Export which server? [All servers in one file (2), Gokbu, my home]
+EXPORT DONE: Export Successful / 1 server(s) exported.
+
+Saved to: ttfile16018519414523950859.tt
+EXPORTED FILE:
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE teamtalk>
+<teamtalk version="5.0">
+ <host>
+  <name>Gokbu</name>
+  <address>gokbu.example.net</address>
+  <tcpport>1666</tcpport>
+  <udpport>1666</udpport>
+  <encrypted>true</encrypted>
+  <auth>
+   <username>parekoy</username>
+   <password>p&amp;ss &lt;word&gt;</password>
+   <nickname>Parekoy DJ</nickname>
+   <statusmsg></statusmsg>
+  </auth>
+  <join>
+   <channel>/Music/</channel>
+   <password>ch1</password>
+   <join-last-channel>false</join-last-channel>
+  </join>
+  <clientsetup>
+   <nickname>Parekoy DJ</nickname>
+   <gender>2</gender>
+  </clientsetup>
+ </host>
+</teamtalk>
+
+IMPORT DONE: Import Successful / 1 server(s) imported from the .tt file.
+IMPORT AGAIN: Nothing Imported / 0 server(s) imported from the .tt file.
+
+'Gokbu' (gokbu.example.net) — already exists, skipped (duplicate).
+TAP started service: .BotService Bundle[{id=af90bc7d-adae-4b03-9dba-3a51057fe8df}]
+RUNNING ROW SAYS: Gokbu, Running. In /Music/ on gokbu.example.net — Ezra Band - Walang Iba
+RUNNING ROW SHOWS: [Gokbu — Running, In /Music/ on gokbu.example.net — Ezra Band - Walang Iba]
+EXPORT ALL: 2 server(s) exported.
+
+Saved to: ttfile9159028753493253130.tt
+EXPORT NONE: Export .tt file / There are no saved servers to export yet.
+FOCUS ORDER (battery and storage boxes show until allowed):
+  New Server
+  More options
+  Gokbu, Stopped. gokbu.example.net, port 1666
+  my home, Stopped. blindtechno.com, port 1602
+  So Android doesn't stop the bot when the screen is off, allow Parekoy to ignore battery optimization.
+  Let the bot run in the background
+  Playlists (Parekoy/playlist), filter.txt for the jail and the Bot Clock voice packs are all read from the Parekoy folder on your phone, so you can copy them to and from your PC with a file manager. Android needs you to allow file access for that (on newer phones it's called Allow access to manage all files). Until you do, the bot can't see filter.txt.
+  Allow access to the Parekoy folder
+  About
+  Update yt-dlp
+ATF main screen: 0 problems
+ATF long-press menu: 0 problems
+ATF About: 0 problems
+NEW SERVER at x=0 w=220; MORE OPTIONS at x=220 w=88
+MORE OPTIONS node: class=android.widget.Button clickable=true
+ATF with More options: []
+]]></system-out>
+  <system-err><![CDATA[[Fatal Error] :1:1: Content is not allowed in prolog.
+]]></system-err>
+</testsuite>

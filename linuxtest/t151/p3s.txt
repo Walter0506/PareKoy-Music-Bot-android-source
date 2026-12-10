@@ -1,0 +1,7 @@
+3 CH xf 3
+4 CH p http://127.0.0.1:8907/f440.mp3
+12 CH p http://127.0.0.1:8907/doesnotexist.mp3
+20 CH p http://127.0.0.1:8907/f880.mp3
+20.3 CH p http://127.0.0.1:8907/f660.mp3
+30 CH p http://127.0.0.1:8907/s523.mp3
+31 CH q http://127.0.0.1:8907/s784.mp3

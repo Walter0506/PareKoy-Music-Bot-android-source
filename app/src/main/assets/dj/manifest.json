@@ -1,0 +1,761 @@
+{
+  "station": "Parekoy Radio",
+  "slots": {
+    "mark": {
+      "intro": "dj/mark/intro.enc",
+      "signoff": "dj/mark/signoff.enc",
+      "breaks": [
+        "dj/mark/break01.enc",
+        "dj/mark/break02.enc",
+        "dj/mark/break03.enc",
+        "dj/mark/break04.enc",
+        "dj/mark/break05.enc",
+        "dj/mark/break06.enc",
+        "dj/mark/break07.enc",
+        "dj/mark/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/mark/t02-part01.enc",
+            "dj/mark/t02-part02.enc",
+            "dj/mark/t02-part03.enc",
+            "dj/mark/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/mark/t03-part01.enc",
+            "dj/mark/t03-part02.enc",
+            "dj/mark/t03-part03.enc",
+            "dj/mark/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/mark/t04-part01.enc",
+            "dj/mark/t04-part02.enc",
+            "dj/mark/t04-part03.enc",
+            "dj/mark/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/mark/t05-part01.enc",
+            "dj/mark/t05-part02.enc",
+            "dj/mark/t05-part03.enc",
+            "dj/mark/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/mark/t06-part01.enc",
+            "dj/mark/t06-part02.enc",
+            "dj/mark/t06-part03.enc",
+            "dj/mark/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/mark/t07-part01.enc",
+            "dj/mark/t07-part02.enc",
+            "dj/mark/t07-part03.enc",
+            "dj/mark/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/mark/t08-part01.enc",
+            "dj/mark/t08-part02.enc",
+            "dj/mark/t08-part03.enc",
+            "dj/mark/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/mark/topic01-part01.enc",
+            "dj/mark/topic01-part02.enc",
+            "dj/mark/topic01-part03.enc",
+            "dj/mark/topic01-part04.enc",
+            "dj/mark/topic01-part05.enc",
+            "dj/mark/topic01-part06.enc",
+            "dj/mark/topic01-part07.enc",
+            "dj/mark/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "rhea": {
+      "intro": "dj/rhea/intro.enc",
+      "signoff": "dj/rhea/signoff.enc",
+      "breaks": [
+        "dj/rhea/break01.enc",
+        "dj/rhea/break02.enc",
+        "dj/rhea/break03.enc",
+        "dj/rhea/break04.enc",
+        "dj/rhea/break05.enc",
+        "dj/rhea/break06.enc",
+        "dj/rhea/break07.enc",
+        "dj/rhea/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/rhea/t02-part01.enc",
+            "dj/rhea/t02-part02.enc",
+            "dj/rhea/t02-part03.enc",
+            "dj/rhea/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/rhea/t03-part01.enc",
+            "dj/rhea/t03-part02.enc",
+            "dj/rhea/t03-part03.enc",
+            "dj/rhea/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/rhea/t04-part01.enc",
+            "dj/rhea/t04-part02.enc",
+            "dj/rhea/t04-part03.enc",
+            "dj/rhea/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/rhea/t05-part01.enc",
+            "dj/rhea/t05-part02.enc",
+            "dj/rhea/t05-part03.enc",
+            "dj/rhea/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/rhea/t06-part01.enc",
+            "dj/rhea/t06-part02.enc",
+            "dj/rhea/t06-part03.enc",
+            "dj/rhea/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/rhea/t07-part01.enc",
+            "dj/rhea/t07-part02.enc",
+            "dj/rhea/t07-part03.enc",
+            "dj/rhea/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/rhea/t08-part01.enc",
+            "dj/rhea/t08-part02.enc",
+            "dj/rhea/t08-part03.enc",
+            "dj/rhea/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/rhea/topic01-part01.enc",
+            "dj/rhea/topic01-part02.enc",
+            "dj/rhea/topic01-part03.enc",
+            "dj/rhea/topic01-part04.enc",
+            "dj/rhea/topic01-part05.enc",
+            "dj/rhea/topic01-part06.enc",
+            "dj/rhea/topic01-part07.enc",
+            "dj/rhea/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "ian": {
+      "intro": "dj/ian/intro.enc",
+      "signoff": "dj/ian/signoff.enc",
+      "breaks": [
+        "dj/ian/break01.enc",
+        "dj/ian/break02.enc",
+        "dj/ian/break03.enc",
+        "dj/ian/break04.enc",
+        "dj/ian/break05.enc",
+        "dj/ian/break06.enc",
+        "dj/ian/break07.enc",
+        "dj/ian/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/ian/t02-part01.enc",
+            "dj/ian/t02-part02.enc",
+            "dj/ian/t02-part03.enc",
+            "dj/ian/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/ian/t03-part01.enc",
+            "dj/ian/t03-part02.enc",
+            "dj/ian/t03-part03.enc",
+            "dj/ian/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/ian/t04-part01.enc",
+            "dj/ian/t04-part02.enc",
+            "dj/ian/t04-part03.enc",
+            "dj/ian/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/ian/t05-part01.enc",
+            "dj/ian/t05-part02.enc",
+            "dj/ian/t05-part03.enc",
+            "dj/ian/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/ian/t06-part01.enc",
+            "dj/ian/t06-part02.enc",
+            "dj/ian/t06-part03.enc",
+            "dj/ian/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/ian/t07-part01.enc",
+            "dj/ian/t07-part02.enc",
+            "dj/ian/t07-part03.enc",
+            "dj/ian/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/ian/t08-part01.enc",
+            "dj/ian/t08-part02.enc",
+            "dj/ian/t08-part03.enc",
+            "dj/ian/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/ian/topic01-part01.enc",
+            "dj/ian/topic01-part02.enc",
+            "dj/ian/topic01-part03.enc",
+            "dj/ian/topic01-part04.enc",
+            "dj/ian/topic01-part05.enc",
+            "dj/ian/topic01-part06.enc",
+            "dj/ian/topic01-part07.enc",
+            "dj/ian/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "troy": {
+      "intro": "dj/troy/intro.enc",
+      "signoff": "dj/troy/signoff.enc",
+      "breaks": [
+        "dj/troy/break01.enc",
+        "dj/troy/break02.enc",
+        "dj/troy/break03.enc",
+        "dj/troy/break04.enc",
+        "dj/troy/break05.enc",
+        "dj/troy/break06.enc",
+        "dj/troy/break07.enc",
+        "dj/troy/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/troy/t02-part01.enc",
+            "dj/troy/t02-part02.enc",
+            "dj/troy/t02-part03.enc",
+            "dj/troy/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/troy/t03-part01.enc",
+            "dj/troy/t03-part02.enc",
+            "dj/troy/t03-part03.enc",
+            "dj/troy/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/troy/t04-part01.enc",
+            "dj/troy/t04-part02.enc",
+            "dj/troy/t04-part03.enc",
+            "dj/troy/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/troy/t05-part01.enc",
+            "dj/troy/t05-part02.enc",
+            "dj/troy/t05-part03.enc",
+            "dj/troy/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/troy/t06-part01.enc",
+            "dj/troy/t06-part02.enc",
+            "dj/troy/t06-part03.enc",
+            "dj/troy/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/troy/t07-part01.enc",
+            "dj/troy/t07-part02.enc",
+            "dj/troy/t07-part03.enc",
+            "dj/troy/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/troy/t08-part01.enc",
+            "dj/troy/t08-part02.enc",
+            "dj/troy/t08-part03.enc",
+            "dj/troy/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/troy/topic01-part01.enc",
+            "dj/troy/topic01-part02.enc",
+            "dj/troy/topic01-part03.enc",
+            "dj/troy/topic01-part04.enc",
+            "dj/troy/topic01-part05.enc",
+            "dj/troy/topic01-part06.enc",
+            "dj/troy/topic01-part07.enc",
+            "dj/troy/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "rica": {
+      "intro": "dj/rica/intro.enc",
+      "signoff": "dj/rica/signoff.enc",
+      "breaks": [
+        "dj/rica/break01.enc",
+        "dj/rica/break02.enc",
+        "dj/rica/break03.enc",
+        "dj/rica/break04.enc",
+        "dj/rica/break05.enc",
+        "dj/rica/break06.enc",
+        "dj/rica/break07.enc",
+        "dj/rica/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/rica/t02-part01.enc",
+            "dj/rica/t02-part02.enc",
+            "dj/rica/t02-part03.enc",
+            "dj/rica/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/rica/t03-part01.enc",
+            "dj/rica/t03-part02.enc",
+            "dj/rica/t03-part03.enc",
+            "dj/rica/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/rica/t04-part01.enc",
+            "dj/rica/t04-part02.enc",
+            "dj/rica/t04-part03.enc",
+            "dj/rica/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/rica/t05-part01.enc",
+            "dj/rica/t05-part02.enc",
+            "dj/rica/t05-part03.enc",
+            "dj/rica/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/rica/t06-part01.enc",
+            "dj/rica/t06-part02.enc",
+            "dj/rica/t06-part03.enc",
+            "dj/rica/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/rica/t07-part01.enc",
+            "dj/rica/t07-part02.enc",
+            "dj/rica/t07-part03.enc",
+            "dj/rica/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/rica/t08-part01.enc",
+            "dj/rica/t08-part02.enc",
+            "dj/rica/t08-part03.enc",
+            "dj/rica/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/rica/topic01-part01.enc",
+            "dj/rica/topic01-part02.enc",
+            "dj/rica/topic01-part03.enc",
+            "dj/rica/topic01-part04.enc",
+            "dj/rica/topic01-part05.enc",
+            "dj/rica/topic01-part06.enc",
+            "dj/rica/topic01-part07.enc",
+            "dj/rica/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "jethro": {
+      "intro": "dj/jethro/intro.enc",
+      "signoff": "dj/jethro/signoff.enc",
+      "breaks": [
+        "dj/jethro/break01.enc",
+        "dj/jethro/break02.enc",
+        "dj/jethro/break03.enc",
+        "dj/jethro/break04.enc",
+        "dj/jethro/break05.enc",
+        "dj/jethro/break06.enc",
+        "dj/jethro/break07.enc",
+        "dj/jethro/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/jethro/t02-part01.enc",
+            "dj/jethro/t02-part02.enc",
+            "dj/jethro/t02-part03.enc",
+            "dj/jethro/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/jethro/t03-part01.enc",
+            "dj/jethro/t03-part02.enc",
+            "dj/jethro/t03-part03.enc",
+            "dj/jethro/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/jethro/t04-part01.enc",
+            "dj/jethro/t04-part02.enc",
+            "dj/jethro/t04-part03.enc",
+            "dj/jethro/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/jethro/t05-part01.enc",
+            "dj/jethro/t05-part02.enc",
+            "dj/jethro/t05-part03.enc",
+            "dj/jethro/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/jethro/t06-part01.enc",
+            "dj/jethro/t06-part02.enc",
+            "dj/jethro/t06-part03.enc",
+            "dj/jethro/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/jethro/t07-part01.enc",
+            "dj/jethro/t07-part02.enc",
+            "dj/jethro/t07-part03.enc",
+            "dj/jethro/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/jethro/t08-part01.enc",
+            "dj/jethro/t08-part02.enc",
+            "dj/jethro/t08-part03.enc",
+            "dj/jethro/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/jethro/topic01-part01.enc",
+            "dj/jethro/topic01-part02.enc",
+            "dj/jethro/topic01-part03.enc",
+            "dj/jethro/topic01-part04.enc",
+            "dj/jethro/topic01-part05.enc",
+            "dj/jethro/topic01-part06.enc",
+            "dj/jethro/topic01-part07.enc",
+            "dj/jethro/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "glenn": {
+      "intro": "dj/glenn/intro.enc",
+      "signoff": "dj/glenn/signoff.enc",
+      "breaks": [
+        "dj/glenn/break01.enc",
+        "dj/glenn/break02.enc",
+        "dj/glenn/break03.enc",
+        "dj/glenn/break04.enc",
+        "dj/glenn/break05.enc",
+        "dj/glenn/break06.enc",
+        "dj/glenn/break07.enc",
+        "dj/glenn/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/glenn/t02-part01.enc",
+            "dj/glenn/t02-part02.enc",
+            "dj/glenn/t02-part03.enc",
+            "dj/glenn/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/glenn/t03-part01.enc",
+            "dj/glenn/t03-part02.enc",
+            "dj/glenn/t03-part03.enc",
+            "dj/glenn/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/glenn/t04-part01.enc",
+            "dj/glenn/t04-part02.enc",
+            "dj/glenn/t04-part03.enc",
+            "dj/glenn/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/glenn/t05-part01.enc",
+            "dj/glenn/t05-part02.enc",
+            "dj/glenn/t05-part03.enc",
+            "dj/glenn/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/glenn/t06-part01.enc",
+            "dj/glenn/t06-part02.enc",
+            "dj/glenn/t06-part03.enc",
+            "dj/glenn/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/glenn/t07-part01.enc",
+            "dj/glenn/t07-part02.enc",
+            "dj/glenn/t07-part03.enc",
+            "dj/glenn/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/glenn/t08-part01.enc",
+            "dj/glenn/t08-part02.enc",
+            "dj/glenn/t08-part03.enc",
+            "dj/glenn/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/glenn/topic01-part01.enc",
+            "dj/glenn/topic01-part02.enc",
+            "dj/glenn/topic01-part03.enc",
+            "dj/glenn/topic01-part04.enc",
+            "dj/glenn/topic01-part05.enc",
+            "dj/glenn/topic01-part06.enc",
+            "dj/glenn/topic01-part07.enc",
+            "dj/glenn/topic01-part08.enc"
+          ]
+        }
+      ]
+    },
+    "bong": {
+      "intro": "dj/bong/intro.enc",
+      "signoff": "dj/bong/signoff.enc",
+      "breaks": [
+        "dj/bong/break01.enc",
+        "dj/bong/break02.enc",
+        "dj/bong/break03.enc",
+        "dj/bong/break04.enc",
+        "dj/bong/break05.enc",
+        "dj/bong/break06.enc",
+        "dj/bong/break07.enc",
+        "dj/bong/break08.enc"
+      ],
+      "topics": [
+        {
+          "name": "t02",
+          "parts": [
+            "dj/bong/t02-part01.enc",
+            "dj/bong/t02-part02.enc",
+            "dj/bong/t02-part03.enc",
+            "dj/bong/t02-part04.enc"
+          ]
+        },
+        {
+          "name": "t03",
+          "parts": [
+            "dj/bong/t03-part01.enc",
+            "dj/bong/t03-part02.enc",
+            "dj/bong/t03-part03.enc",
+            "dj/bong/t03-part04.enc"
+          ]
+        },
+        {
+          "name": "t04",
+          "parts": [
+            "dj/bong/t04-part01.enc",
+            "dj/bong/t04-part02.enc",
+            "dj/bong/t04-part03.enc",
+            "dj/bong/t04-part04.enc"
+          ]
+        },
+        {
+          "name": "t05",
+          "parts": [
+            "dj/bong/t05-part01.enc",
+            "dj/bong/t05-part02.enc",
+            "dj/bong/t05-part03.enc",
+            "dj/bong/t05-part04.enc"
+          ]
+        },
+        {
+          "name": "t06",
+          "parts": [
+            "dj/bong/t06-part01.enc",
+            "dj/bong/t06-part02.enc",
+            "dj/bong/t06-part03.enc",
+            "dj/bong/t06-part04.enc"
+          ]
+        },
+        {
+          "name": "t07",
+          "parts": [
+            "dj/bong/t07-part01.enc",
+            "dj/bong/t07-part02.enc",
+            "dj/bong/t07-part03.enc",
+            "dj/bong/t07-part04.enc"
+          ]
+        },
+        {
+          "name": "t08",
+          "parts": [
+            "dj/bong/t08-part01.enc",
+            "dj/bong/t08-part02.enc",
+            "dj/bong/t08-part03.enc",
+            "dj/bong/t08-part04.enc"
+          ]
+        },
+        {
+          "name": "topic01",
+          "parts": [
+            "dj/bong/topic01-part01.enc",
+            "dj/bong/topic01-part02.enc",
+            "dj/bong/topic01-part03.enc",
+            "dj/bong/topic01-part04.enc",
+            "dj/bong/topic01-part05.enc",
+            "dj/bong/topic01-part06.enc",
+            "dj/bong/topic01-part07.enc",
+            "dj/bong/topic01-part08.enc"
+          ]
+        }
+      ]
+    }
+  },
+  "shared": {
+    "station_ids": [
+      "station/id01.enc",
+      "station/id02.enc",
+      "station/id03.enc",
+      "station/id04.enc",
+      "station/id05.enc",
+      "station/id06.enc"
+    ],
+    "stingers": [
+      "station/sting01.enc",
+      "station/sting02.enc",
+      "station/sting03.enc",
+      "station/sting04.enc",
+      "station/sting05.enc",
+      "station/sting06.enc",
+      "station/sting07.enc",
+      "station/sting08.enc"
+    ]
+  }
+}

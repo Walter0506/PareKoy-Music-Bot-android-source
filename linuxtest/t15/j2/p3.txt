@@ -1,0 +1,2 @@
+3 NICK very bad phrase guy
+6 JOIN /Lobby

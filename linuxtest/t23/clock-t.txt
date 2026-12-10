@@ -1,0 +1,5 @@
+# 0.23 clock over music: tester (admin) in root; u1 in root records
+3 PM u http://127.0.0.1:18990/tone.mp3
+22 PM oras
+36 PM oras
+50 PM s

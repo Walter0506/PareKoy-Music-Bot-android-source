@@ -1,0 +1,11 @@
+2 CH xf 5
+3 CH p http://127.0.0.1:8907/short990.mp3
+4 CH q http://127.0.0.1:8907/f440.mp3
+12.5 CH t
+13 CH p http://127.0.0.1:8907/f660.mp3
+14 CH t
+22 CH xf 10
+23 CH p http://127.0.0.1:8907/f880.mp3
+27 CH t
+33 CH v 40
+36 CH t

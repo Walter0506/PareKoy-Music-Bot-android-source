@@ -1,0 +1,24 @@
+Custom, 4kHz +12 (9.0-17.0 s):
+   heard: 31Hz +1.5 62Hz -0.5 125Hz +0.1 250Hz +0.4 500Hz +0.4 1kHz +1.1 2kHz +3.1 4kHz +12.8 8kHz +8.1 16kHz +2.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.6 1kHz +1.0 2kHz +3.0 4kHz +12.4 8kHz +2.7 16kHz +0.7
+Bass Boost preset (21.0-25.5 s):
+   heard: 31Hz +8.6 62Hz +7.5 125Hz +6.4 250Hz +4.7 500Hz +2.1 1kHz +0.4 2kHz +0.8 4kHz +1.6 8kHz -0.2 16kHz -0.5
+   math : 31Hz +7.5 62Hz +7.4 125Hz +6.2 250Hz +4.6 500Hz +2.2 1kHz +0.8 2kHz +0.5 4kHz +0.5 8kHz +0.4 16kHz +0.4
+Treble Boost preset (29.0-33.5 s):
+   heard: 31Hz -1.1 62Hz -0.7 125Hz +0.3 250Hz +0.6 500Hz +0.8 1kHz +1.6 2kHz +3.5 4kHz +6.3 8kHz +9.8 16kHz +6.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.7 1kHz +2.0 2kHz +3.5 4kHz +5.1 8kHz +6.7 16kHz +5.9
+back to Custom (4kHz +12 kept) (37.0-41.5 s):
+   heard: 31Hz +1.5 62Hz -0.5 125Hz +0.1 250Hz +0.4 500Hz +0.4 1kHz +1.1 2kHz +3.1 4kHz +12.8 8kHz +8.1 16kHz +2.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.6 1kHz +1.0 2kHz +3.0 4kHz +12.4 8kHz +2.7 16kHz +0.7
+Reset All (45.0-49.5 s):
+   heard: 31Hz +0.0 62Hz +0.0 125Hz +0.0 250Hz +0.0 500Hz +0.0 1kHz +0.0 2kHz +0.0 4kHz +0.0 8kHz +0.0 16kHz +0.0
+   math : 31Hz +0.0 62Hz +0.0 125Hz +0.0 250Hz +0.0 500Hz +0.0 1kHz +0.0 2kHz +0.0 4kHz +0.0 8kHz +0.0 16kHz +0.0
+4kHz +12 again, before rs (53.0-59.5 s):
+   heard: 31Hz +1.5 62Hz -0.5 125Hz +0.1 250Hz +0.4 500Hz +0.4 1kHz +1.1 2kHz +3.1 4kHz +12.8 8kHz +8.1 16kHz +2.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.6 1kHz +1.0 2kHz +3.0 4kHz +12.4 8kHz +2.7 16kHz +0.7
+after rs: the last 8 s of the recording, after the bot reconnected (63.4-71.4 s):
+   heard: 31Hz +1.5 62Hz -0.5 125Hz +0.1 250Hz +0.4 500Hz +0.4 1kHz +1.1 2kHz +3.1 4kHz +12.8 8kHz +8.1 16kHz +2.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.6 1kHz +1.0 2kHz +3.0 4kHz +12.4 8kHz +2.7 16kHz +0.7
+after a restart (settings loaded from the file) (8.0-20.0 s):
+   heard: 31Hz +1.5 62Hz -0.5 125Hz +0.1 250Hz +0.4 500Hz +0.4 1kHz +1.1 2kHz +3.1 4kHz +12.8 8kHz +8.1 16kHz +2.7
+   math : 31Hz +0.4 62Hz +0.4 125Hz +0.5 250Hz +0.5 500Hz +0.6 1kHz +1.0 2kHz +3.0 4kHz +12.4 8kHz +2.7 16kHz +0.7

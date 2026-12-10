@@ -1,0 +1,7 @@
+3 CH xf 3
+3 CH v 70
+4 CH p http://127.0.0.1:8907/gento.flac
+20 CH v 100
+30 CH v 70
+34 CH p http://127.0.0.1:8907/acoustic.flac
+54 CH t

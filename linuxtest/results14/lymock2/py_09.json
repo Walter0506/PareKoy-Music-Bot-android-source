@@ -1,0 +1,11 @@
+{
+ "query": "Nothing - Here",
+ "artist": "Nothing",
+ "title": "Here",
+ "found": [],
+ "logs": [
+  "Genius: no song result found.",
+  "Musixmatch: no lyrics link found in search results.",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

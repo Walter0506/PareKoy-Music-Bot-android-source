@@ -1,0 +1,4 @@
+1 CH p ezra band walang iba
+20 CH q
+340 CH np
+345 CH q

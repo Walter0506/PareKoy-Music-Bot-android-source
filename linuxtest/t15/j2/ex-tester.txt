@@ -1,0 +1,8 @@
+1 MKCHAN jail
+20 JOIN /jail
+24 JOIN /
+45 CHANS /jail
+46 JOIN /jail
+50 JOIN /
+53 RMCHAN /jail
+55 CHANS /jail

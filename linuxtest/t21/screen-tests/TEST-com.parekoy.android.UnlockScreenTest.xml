@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.parekoy.android.UnlockScreenTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-04T18:38:03.775Z" hostname="019f5a47-8b47-7000-af44-6c1f53acb00f" time="1.071">
+  <properties/>
+  <testcase name="firstPasswordUnlocksPremiumFeatureAndItStaysAfterARestart" classname="com.parekoy.android.UnlockScreenTest" time="0.22"/>
+  <testcase name="extraScreensOpenWithNoServerRunning" classname="com.parekoy.android.UnlockScreenTest" time="0.149"/>
+  <testcase name="twentyNineTapsDoNothingThirtyOpensThePrompt" classname="com.parekoy.android.UnlockScreenTest" time="0.122"/>
+  <testcase name="wrongPasswordFails" classname="com.parekoy.android.UnlockScreenTest" time="0.13"/>
+  <testcase name="aPauseOfMoreThanFourSecondsStartsTheCountAgain" classname="com.parekoy.android.UnlockScreenTest" time="0.02"/>
+  <testcase name="secondPasswordUnlocksMergeServer" classname="com.parekoy.android.UnlockScreenTest" time="0.146"/>
+  <testcase name="extraScreensHaveNamesForTalkBack" classname="com.parekoy.android.UnlockScreenTest" time="0.185"/>
+  <testcase name="nothingShowsBeforeTheUnlock" classname="com.parekoy.android.UnlockScreenTest" time="0.098"/>
+  <system-out><![CDATA[ABOUT21: [About Parekoy Music Bot, Parekoy Music Bot for Android puts the Parekoy music bot in your TeamTalk 5 channels, straight from your phone. It joins the channel you choose, plays songs from YouTube, and takes requests by private or channel message: p to play, q to queue, n for the next song, s to stop, v for volume, st for what's playing and h for help. It also plays FM radio and Bilibili.tv, follows you between channels, and keeps your playlists in the Parekoy folder on your phone.
+
+Not everyone has a computer, so this app makes the bot accessible to Android users. All you need is your phone, plugged in and online.
+
+Your servers are saved as profiles, so you fill in their details once and they're kept on your phone. Start or stop any of them with one tap, and run more than one at the same time.
+
+Walter Miles tested and refined it extensively, after sleepless nights, until it was ready for you., Version 0.21, Created by Walter Miles the Great., Close]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

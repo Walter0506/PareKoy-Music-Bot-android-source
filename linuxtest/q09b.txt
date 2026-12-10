@@ -1,0 +1,30 @@
+1 CH p ezra band walang iba
+12 CH q parokya ni edgar harana
+20 CH q eraserheads ang huling el bimbo
+28 CH q
+30 CH qd 1
+32 CH qd abc
+34 CH qd
+36 CH pq abc
+38 CH m
+40 CH m 4
+42 CH m
+44 CH m 2
+46 CH sh
+48 CH sh
+50 CH qd 3
+52 CH q
+54 CH pq 2
+66 CH q
+68 CH n
+80 CH q
+82 CH b
+94 CH s
+96 CH q eraserheads ang huling el bimbo
+104 CH q
+106 CH pq 2
+120 CH u http://127.0.0.1:8099/a.mp3
+128 CH q
+165 CH np
+170 CH q
+175 CH s

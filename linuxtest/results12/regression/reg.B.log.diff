@@ -1,0 +1,16 @@
+8c8
+< REPLY CH from X: Queue (1 song): |  1. Walang Iba - Ezra Band (Music Video)▶ [by Tester] | Use 'qd <number>' to remove.
+---
+> REPLY CH from X: Queue (2 songs): |  1. Walang Iba - Ezra Band (Music Video)▶ [by Tester] |  2. Kathang Isip [by Tester] | Use 'qd <number>' to remove.
+40c40
+< REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  8. Tones (3 tracks) |  | Use 'pl <number>' to play.
+---
+> REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  | Use 'pl <number>' to play.
+42c42
+< REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  8. Tones (3 tracks) |  | Reply with the number of the playlist to send.
+---
+> REPLY CH from X: Playlists: |  1. Bagong Mix (1 tracks) |  2. OPM (1 tracks) |  3. PC Mix (1 tracks) |  4. Popular Music Videos (182 tracks) |  5. Popular Videos Test (182 tracks) |  6. Radio (1 tracks) |  7. Rock Hits (0 tracks) |  | Reply with the number of the playlist to send.
+46c46
+< REPLY CH from X: ❌ Could not play Ezra Band - Walang Iba(Lyrics): Bilibili.tv won't play this video from this phone's location
+---
+> REPLY CH from X: ❌ Could not play Ezra Band - Walang Iba(Lyrics): full: no playable format

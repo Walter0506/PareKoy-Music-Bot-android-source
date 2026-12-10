@@ -1,0 +1,9 @@
+1 PM h
+4 JOIN /Lounge/
+11 JOIN /Music/
+18 MOVEBOT /Lounge/
+50 PM fw
+53 JOIN /Lounge/
+57 PM fw off
+59 JOIN /Music/
+95 JOIN /

@@ -1,0 +1,39 @@
+seconds with audio: 96; gaps before the end: 0
+t(s, of received audio)    440    660    880    550
+    0.0   2013      4      3     13
+   30.5   2360    341      0      1  <- overlap
+   31.0   2332    565      0      1  <- overlap
+   31.5   2287    782      2      1  <- overlap
+   32.0   2228    989      2      2  <- overlap
+   32.5   2155   1192      0      0  <- overlap
+   33.0   2071   1390      1      0  <- overlap
+   33.5   1969   1576      1      1  <- overlap
+   34.0   1861   1757      1      0  <- overlap
+   34.5   1739   1927      1      1  <- overlap
+   35.0   1607   2075      1      0  <- overlap
+   35.5   1465   2222      2      0  <- overlap
+   36.0   1310   2348      0      3  <- overlap
+   36.5   1152   2462      0      1  <- overlap
+   37.0    985   2555      1      0  <- overlap
+   37.5    812   2646      1      1  <- overlap
+   38.0    634   2707      0      2  <- overlap
+   38.5    453   2762      1      0  <- overlap
+   39.0    268   2797      0      1
+   61.0      0   2760    477      1  <- overlap
+   61.5      1   2703    655      1  <- overlap
+   62.0      1   2632    826      1  <- overlap
+   62.5      1   2547    993      1  <- overlap
+   63.0      1   2440   1153      0  <- overlap
+   63.5      1   2326   1306      0  <- overlap
+   64.0      1   2193   1453      0  <- overlap
+   64.5      2   2047   1589      1  <- overlap
+   65.0      1   1891   1717      1  <- overlap
+   65.5      4   1667   1821      8  <- overlap
+   66.0      4   1520   1926      1  <- overlap
+   66.5      1   1341   2024      2  <- overlap
+   67.0      2   1143   2108      3  <- overlap
+   67.5      4    924   2179      2  <- overlap
+   68.0      3    706   2231      2  <- overlap
+   68.5      2    494   2264      2  <- overlap
+   69.0      4    266   2290      1
+received audio total: 95.4s

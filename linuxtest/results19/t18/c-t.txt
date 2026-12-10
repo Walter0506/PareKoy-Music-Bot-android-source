@@ -1,0 +1,15 @@
+# 0.18 run C: host cancels a shared playlist, someone else can't start a second one, then a solo Double while playing
+2 PM p ed sheeran perfect
+8 PM 2
+10 PM 2
+14 PM 0
+16 PM 2
+18 PM 1
+20 PM adele hello
+22 PM coldplay yellow
+24 PM 1
+26 PM 2
+38 PM q
+40 PM j 9999
+52 PM q
+54 PM t

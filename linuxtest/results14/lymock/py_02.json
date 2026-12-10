@@ -1,0 +1,17 @@
+{
+ "query": "Eraserheads - Ang Huling El Bimbo",
+ "artist": "Eraserheads",
+ "title": "Ang Huling El Bimbo",
+ "found": [
+  [
+   "Genius",
+   "13 ContributorsTranslationsEnglish\n\n[Pre-Chorus]\nSana noon pa man ay sinabi na sa iyo\nKahit hindi na uso ay ito lang ang alam ko\n\n[Chorus]\nMagkahawak ang ating kamay\nAt walang kamalay-malay\nNa tinuruan mo ang puso ko\nNa umibig ng tunay\n\n[Interlude]\nLa-la-la-la, la-la, la-la, la-la-la\n\n[Verse 3]\nLumipas ang maraming taon\n'Di na tayo nagkita\nBalita ko'y may anak ka na\nNgunit walang asawa\nTagahugas ka raw ng pinggan sa may Ermita\nAt isang gabi, nasagasaan\nSa isang madilim na eskenita\n\n[Pre-Chorus]\nLahat ng pangarap ko'y bigla lang natunaw\nSa panaginip na lang pala kita maisasayaw\n\n[Chorus]\nMagkahawak ang ating kamay\nAt walang kamalay-malay\nNa tinuruan mo ang puso ko\nNa umibig ng tunay\nMagkahawak ang ating kamay\nAt walang kamalay-malay\nNa tinuruan mo ang puso ko\nNa umibig ng tunay\n\n[Outro]\nLa-la-la-la, la-la, la-la, la-la-la\nLa-la-la-la, la-la, la-la, la-la-la"
+  ]
+ ],
+ "logs": [
+  "Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_eheads.html",
+  "Genius: successfully fetched lyrics (868 chars).",
+  "Musixmatch: no lyrics link found in search results.",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "query": "Rivermaya - Kisapmata",
+ "artist": "Rivermaya",
+ "title": "Kisapmata",
+ "found": [],
+ "logs": [
+  "Genius fetch error: HTTP Error 403: Forbidden",
+  "Musixmatch fetch error: HTTP Error 403: Forbidden",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

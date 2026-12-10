@@ -1,0 +1,11 @@
+t=  10.1 xf 0    f440  -> f880  | silence   40 ms (+ran dry   0 ms) | dips  60 ms | both heard   260 ms | new heard 260 ms after
+t=  16.1 xf 0    f880  -> f660  | silence    0 ms (+ran dry   0 ms) | dips  20 ms | both heard   260 ms | new heard 340 ms after
+t=  22.1 xf 1    f660  -> f1320 | silence   40 ms (+ran dry   0 ms) | dips  60 ms | both heard   920 ms | new heard 200 ms after
+t=  28.1 xf 1    f1320 -> f440  | silence   40 ms (+ran dry   0 ms) | dips  40 ms | both heard   880 ms | new heard 200 ms after
+t=  34.0 xf 3    f440  -> f880  | silence   40 ms (+ran dry   0 ms) | dips  40 ms | both heard  2620 ms | new heard 440 ms after
+t=  42.0 xf 3    f880  -> f660  | silence    0 ms (+ran dry   0 ms) | dips   0 ms | both heard  2620 ms | new heard 240 ms after
+t=  51.0 xf 5    f660  -> f1320 | silence   40 ms (+ran dry   0 ms) | dips  40 ms | both heard  4360 ms | new heard 560 ms after
+t=  61.0 xf 5    f1320 -> f440  | silence    0 ms (+ran dry   0 ms) | dips   0 ms | both heard  4400 ms | new heard 280 ms after
+t=  71.0 xf 10   f440  -> f880  | silence    0 ms (+ran dry   0 ms) | dips   0 ms | both heard  8740 ms | new heard 280 ms after
+t=  86.0 xf 10   f880  -> f660  | silence    0 ms (+ran dry   0 ms) | dips   0 ms | both heard  8700 ms | new heard 240 ms after
+t=  99.0 xf 60   f660  -> f1320 | silence   40 ms (+ran dry  37 ms) | dips  40 ms | both heard 52260 ms | new heard 240 ms after

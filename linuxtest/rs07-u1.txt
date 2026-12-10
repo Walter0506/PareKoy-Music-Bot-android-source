@@ -1,0 +1,2 @@
+24 CH p hello
+40 CH np

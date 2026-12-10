@@ -1,0 +1,4 @@
+2 CH u http://127.0.0.1:8099/multi.flac
+60 CH rs
+62 CH 1
+64 CH eq test

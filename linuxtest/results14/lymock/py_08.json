@@ -1,0 +1,11 @@
+{
+ "query": "a - b - c",
+ "artist": "a",
+ "title": "b - c",
+ "found": [],
+ "logs": [
+  "Genius: no song result found.",
+  "Musixmatch: no lyrics link found in search results.",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

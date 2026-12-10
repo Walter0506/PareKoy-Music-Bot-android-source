@@ -1,0 +1,81 @@
+Parekoy Android 0.12 - what was tested, on Linux only (no phone)
+=================================================================
+
+New in 0.12: More options > Setup Equalizer, copied from the Python Parekoy 3.3
+EqualizerDialog (yt_streamer.pyw: EQ_PRESETS, PRESET_REVERB, the custom room,
+Dolby Atmos and the alimiter at the end of the chain).
+
+Bot tests ran against the test TeamTalk 5 server on this Linux machine
+(127.0.0.1:10333), with the same bot code the APK uses.
+
+1. Same sound as Python (eqcompare.py -> eqcompare.txt)
+------------------------------------------------------
+For each setting the Java code prints the exact ffmpeg filter string Python
+3.3 builds; 12 s of stereo noise goes through ffmpeg 8 with that string and
+through Parekoy's Java equalizer, and the band levels are compared at 19
+frequencies. 42 settings: each of the 10 bands at +12 and at -24, all 15
+presets, two custom rooms, three Atmos settings, Rock + Atmos, all bands +12.
+
+Result: 40 of 42 within 0.12 dB (most within 0.01 dB; all bands +12, where
+the limiter works hardest, is 0.12 dB; 16kHz +12 is 0.08 dB).
+The other two are Flat and Studio, 0.48 dB apart on purpose: Python still runs
+its limiter on a flat chain, which makes it about 0.45 dB louder; Parekoy
+leaves the sound untouched there.
+eqcompare-before-fixes.txt is the earlier run, before the shelf-Q and
+limiter fixes.
+
+2. On the test server (from the earlier 0.12 run, same DSP code)
+----------------------------------------------------------------
+- eq-bands-live.txt: ten test tones; each band at +12 and -24 moved its own
+  tone. 125Hz-4kHz landed within about 1 dB; 31Hz, 62Hz, 8kHz and 16kHz were
+  off by up to 9 dB because the test channel uses 32 kbps voice Opus.
+- eq-presets-reset-rs-restart.txt: Bass Boost, Treble Boost, back to Custom,
+  Reset All, then rs and a bot restart: the setting stayed.
+- eq-radio.txt: a live SomaFM stream, 1kHz at -24 and back.
+
+3. Crossfade with the equalizer on (xf1eq.*)
+--------------------------------------------
+Same three-tone test as 0.10/0.11 (xf 10), with Concert Hall + Dolby Atmos
+50/50/50 (xfeq12.json): 0 gaps, 95.4 s of audio received, same as without
+the equalizer (xf1.*: 0 gaps, 95.4 s) and as 0.11.
+
+4. Earlier command test (batch12.sh, compared with 0.11 by cmpreg12.sh)
+-----------------------------------------------------------------------
+regression/*.diff. Equalizer at its default (Custom, all 0 = untouched).
+- q09b, q09c, q09d, nr09, u8b, rs (both users): identical replies.
+- qd09: the first run got 403 Forbidden from YouTube for the song; run again,
+  it played, and only the YouTube title of the first result differed
+  (qd09-first.* is the 403 run).
+- reg, st: the version in h (0.12), the queue list racing the q reply (the
+  search finished sooner, so the list showed 2 songs instead of 1), the
+  Tones test playlist from the 0.11 run no longer in the pl list, and the
+  il (Bilibili.tv) error text: Bilibili now answers "no playable format"
+  instead of the region error. The code there is unchanged from 0.11.
+- u8a: only the live radio song title.
+
+5. Screen tests (Robolectric, unit/*.xml): 32 tests, 0 failures
+----------------------------------------------------------------
+The 24 from 0.11, with the More options test updated (2 items: Import/Export,
+Setup Equalizer), plus:
+- MainScreenTest.moreOptions_setupEqualizer_opensTheScreen
+- EqualizerScreenTest (7): TalkBack order and labels ("Equalizer preset,
+  Custom", "Enable Dolby Atmos, not checked", "31Hz, 0 dB" ... "16kHz, 0 dB",
+  Reset All, "Edit Custom EQ room reverb", Close); slider labels like
+  "31Hz, 3 dB", "16kHz, -24 dB", "1kHz, 12 dB"; swipe up/down = 1 dB on a
+  band and 5% on room/Atmos sliders; the 16 presets in Python's order;
+  sliders locked outside Custom; decimals ("500Hz, 1.5 dB" on Small Room);
+  Custom keeps its own levels; Reset All; Edit Room and Dolby Atmos dialogs;
+  saving under Python's keys on Close and when leaving the screen, loaded on
+  the next start; touch targets and Google's accessibility checks (0
+  problems on the screen).
+Found and fixed by these tests: TalkBack's swipe moved a band 2 dB (Android's
+default of 1/20 of the range); it now moves 1 dB.
+
+6. APK
+------
+versionCode 12 (0.11 was 11), same signing certificate as 0.11
+(SHA-256 436bbb34...915ef), so it installs over 0.11 and keeps saved servers.
+
+Not tested on a real phone: the Setup Equalizer screen with TalkBack, the
+sound of the equalizer through a phone, CPU use with the equalizer and
+crossfade at the same time, saving after closing and opening the app.

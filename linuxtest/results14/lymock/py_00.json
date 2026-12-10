@@ -1,0 +1,17 @@
+{
+ "query": "Buwan by Juan Karlos",
+ "artist": "Juan Karlos",
+ "title": "Buwan",
+ "found": [
+  [
+   "Genius",
+   "30 ContributorsTranslationsEnglish\n\n[Bridge]\nAng iyong ganda'y umaabot sa buwan\nAng tibok ng puso'y dinig sa kalawakan\nAt bumabalik dito sa akin\nIkaw ang mahal, ikaw lang ang mamahalin\nPakinggan ang puso't damdamin\nDamdamin aking damdamin\n\n[Chorus]\nSa ilalim ng puting ilaw (Ang iyong ganda'y)\nSa dilaw na buwan (Umaabot sa buwan)\nPakinggan mo ang aking sigaw (Ang tibok ng puso'y)\nSa dilaw na buwan (Rinig sa kalawakan)\nTa-ta-ah\nSa ilalim ng puting ilaw (Ang iyong ganda'y)\nSa dilaw na buwan (Umaabot sa buwan)\nLa-ah, pakinggan mo ang aking sigaw (Ang tibok ng puso'y)\nSa dilaw na buwan (Rinig sa kalawakan)\n\n[Outro]\nLa-ah\nLa-la-la-la-la\nLa-la-la-la-la-la\nPakinggan, pakingan, pakingan\nPakinggan mo ang aking sigaw o sinta\nSa dilaw na buwan"
+  ]
+ ],
+ "logs": [
+  "Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_buwan.html",
+  "Genius: successfully fetched lyrics (741 chars).",
+  "Musixmatch: no lyrics link found in search results.",
+  "Lyrics.ovh fetch error: HTTP Error 404: Not Found"
+ ]
+}

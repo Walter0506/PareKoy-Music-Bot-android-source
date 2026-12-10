@@ -1,0 +1,40 @@
+### hello there, kumusta?
+REPLY: 🤔 Thinking...
+REPLY: 🤖 You asked: hello there, kumusta?
+total 0.0 s
+### long answer please
+REPLY: 🤔 Thinking...
+REPLY: 🤖 Line one of a long answer about OPM.
+REPLY: OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original
+REPLY: Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music. OPM means Original Pilipino Music.
+Point 1: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 2: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 3: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 4: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 5: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+REPLY: Point 6: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 7: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 8: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 9: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+Point 10: Ben&Ben, Eraserheads and Moira Dela Torre are well known.
+total 1.2 s
+### empty
+REPLY: 🤔 Thinking...
+REPLY: 🤖 I couldn't find an answer.
+total 0.0 s
+### err500
+REPLY: 🤔 Thinking...
+  attempt 1 failed after 0.0 s: <HTTPError 500: 'Internal Server Error'>
+  attempt 2 failed after 2.0 s: <HTTPError 500: 'Internal Server Error'>
+  attempt 3 failed after 4.0 s: <HTTPError 500: 'Internal Server Error'>
+LOG: Gemini AI error: HTTP Error 500: Internal Server Error
+REPLY: AI error: HTTP Error 500: Internal Server Error
+total 4.0 s
+### notjson
+REPLY: 🤔 Thinking...
+  attempt 1 failed after 0.0 s: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  attempt 2 failed after 2.0 s: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  attempt 3 failed after 4.0 s: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+LOG: Gemini AI error: Expecting value: line 1 column 1 (char 0)
+REPLY: AI error: Expecting value: line 1 column 1 (char 0)
+total 4.0 s

@@ -1,0 +1,8 @@
+2 CH xf 4
+3 CH p http://127.0.0.1:8126/stall/long4.mp3?r=3&n=2
+45 CH t
+70 CH t
+90 CH t
+92 CH q http://127.0.0.1:8126/s12g.mp3
+94 CH n
+100 CH s

@@ -1,0 +1,3 @@
+t19/ap/bot1.log: 28 picks, 28 artists, 0 artist(s) back within 6 picks, 0 song(s) twice
+t19/ap/bot2.log: 28 picks, 28 artists, 0 artist(s) back within 6 picks, 0 song(s) twice
+t19/ap/bot3.log: 27 picks, 25 artists, 0 artist(s) back within 6 picks, 0 song(s) twice

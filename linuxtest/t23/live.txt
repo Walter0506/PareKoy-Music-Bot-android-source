@@ -1,0 +1,11 @@
+# 0.23 live, with the phone's ffmpeg 7.1.1 (qemu). Kapamilya Online first (geo-blocked here), then others.
+1 CH p kapamilya online live
+20 CH p https://www.youtube.com/@ABSCBNEntertainment/live
+40 CH p dzmm teleradyo live
+75 CH t
+77 CH j 30
+80 CH p https://www.youtube.com/watch?v=jfKfPfyJRdk
+115 CH t
+118 CH p https://www.youtube.com/@LofiGirl/live
+152 CH t
+155 CH s

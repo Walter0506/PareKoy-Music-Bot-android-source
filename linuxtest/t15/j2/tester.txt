@@ -1,0 +1,16 @@
+1 MKUSER p3 testpass 7
+26 JOIN /jail
+30 JOIN /
+50 PM jail p2 2 being noisy
+53 PM jailed
+55 PM jailtime p2 +1 still noisy
+58 PM jailtime p2 -2 less noisy
+61 PM unjail p2 sorry about that
+63 PM jailed
+65 PM jail nobody 1
+67 PM jail p2
+69 PM unjail nobody
+71 PM jailtime p2 0 nothing
+80 PM jail p2 1 timer test
+84 PM jailed
+130 CHANS /jail

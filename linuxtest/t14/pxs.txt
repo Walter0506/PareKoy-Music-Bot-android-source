@@ -1,0 +1,3 @@
+3 CH p http://127.0.0.1:8907/tone.mp3
+12 CH ap mohsen yeganeh
+26 CH s

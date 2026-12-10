@@ -1,0 +1,75 @@
+== 'Buwan by Juan Karlos' -> artist='Juan Karlos' title='Buwan'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_buwan.html
+   LOG: Genius: successfully fetched lyrics (741 chars).
+   LOG: Musixmatch: no lyrics link found in search results.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: ['Genius'] [741]
+== 'Queen - Bohemian Rhapsody' -> artist='Queen' title='Bohemian Rhapsody'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_queen.html
+   LOG: Genius: successfully fetched lyrics (1254 chars).
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Queen-Bohemian-Rhapsody
+   LOG: Musixmatch: successfully fetched lyrics (128 chars).
+   sources: ['Genius', 'Musixmatch', 'Lyrics.ovh'] [1254, 128, 94]
+== 'Eraserheads - Ang Huling El Bimbo' -> artist='Eraserheads' title='Ang Huling El Bimbo'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_eheads.html
+   LOG: Genius: successfully fetched lyrics (868 chars).
+   LOG: Musixmatch: no lyrics link found in search results.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: ['Genius'] [868]
+== 'Moira Dela Torre - Tagpuan' -> artist='Moira Dela Torre' title='Tagpuan'
+   LOG: Genius: no song result found.
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Moira-Dela-Torre-Tagpuan
+   LOG: Musixmatch: successfully fetched lyrics (83 chars).
+   sources: ['Musixmatch', 'Lyrics.ovh'] [83, 32]
+== 'Leaves' -> artist='' title='Leaves'
+   LOG: Genius: no song result found.
+   LOG: Musixmatch: no lyrics link found in search results.
+   sources: ['Lyrics.ovh'] [25]
+== 'Short - Song' -> artist='Short' title='Song'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/short
+   LOG: Genius: extracted lyrics too short.
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Short-Song
+   LOG: Musixmatch: extracted lyrics too short, likely incomplete.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: [] []
+== 'No Container' -> artist='' title='No Container'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/nocont
+   LOG: Genius: could not find lyrics container.
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/No-Container
+   LOG: Musixmatch: could not extract lyrics from page (bot protection likely).
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: [] []
+== '  Bohemian Rhapsody   BY   Queen  ' -> artist='Queen' title='Bohemian Rhapsody'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_queen.html
+   LOG: Genius: successfully fetched lyrics (1254 chars).
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Queen-Bohemian-Rhapsody
+   LOG: Musixmatch: successfully fetched lyrics (128 chars).
+   sources: ['Genius', 'Musixmatch', 'Lyrics.ovh'] [1254, 128, 94]
+== 'a - b - c' -> artist='a' title='b - c'
+   LOG: Genius: no song result found.
+   LOG: Musixmatch: no lyrics link found in search results.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: [] []
+== 'Nothing - Here' -> artist='Nothing' title='Here'
+   LOG: Genius: no song result found.
+   LOG: Musixmatch: no lyrics link found in search results.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: [] []
+== 'Bohemian Rhapsody\xa0by\u3000Queen' -> artist='Queen' title='Bohemian Rhapsody'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_queen.html
+   LOG: Genius: successfully fetched lyrics (1254 chars).
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Queen-Bohemian-Rhapsody
+   LOG: Musixmatch: successfully fetched lyrics (128 chars).
+   sources: ['Genius', 'Musixmatch', 'Lyrics.ovh'] [1254, 128, 94]
+== 'Buwan\u2003BY\u2003Juan Karlos' -> artist='Juan Karlos' title='Buwan'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_buwan.html
+   LOG: Genius: successfully fetched lyrics (741 chars).
+   LOG: Musixmatch: no lyrics link found in search results.
+   LOG: Lyrics.ovh fetch error: HTTP Error 404: Not Found
+   sources: ['Genius'] [741]
+== 'Queen - Bohemian Rhapsody\n' -> artist='Queen' title='Bohemian Rhapsody'
+   LOG: Genius: fetching lyrics from http://127.0.0.1:8131/genius-page/genius_queen.html
+   LOG: Genius: successfully fetched lyrics (1254 chars).
+   LOG: Musixmatch: fetching lyrics from http://127.0.0.1:8131/lyrics/Queen-Bohemian-Rhapsody
+   LOG: Musixmatch: successfully fetched lyrics (128 chars).
+   sources: ['Genius', 'Musixmatch', 'Lyrics.ovh'] [1254, 128, 94]

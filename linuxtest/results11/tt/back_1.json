@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "gender": 256,
+  "channel": "/Music/",
+  "udpPort": 10334,
+  "crossfade": 10,
+  "autoplay": false,
+  "tcpPort": 10333,
+  "volume": 40,
+  "channelPassword": "chpw",
+  "password": "pw&<x>",
+  "encrypted": false,
+  "name": "TeamTalk Made",
+  "host": "127.0.0.1",
+  "nickname": "Elle TT",
+  "id": "518fbda9-81cb-49a0-883a-6b0fbdf4a78f",
+  "admins": "",
+  "username": "tester2",
+  "status": "listening"
+}

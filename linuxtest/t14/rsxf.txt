@@ -1,0 +1,8 @@
+3 CH p http://127.0.0.1:8099/c3.mp3
+5 CH q http://127.0.0.1:8099/c2.mp3
+45 CH rs
+47 CH 1
+49 CH crossfade test
+90 CH np
+92 CH st
+120 CH s

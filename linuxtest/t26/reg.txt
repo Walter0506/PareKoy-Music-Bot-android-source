@@ -1,0 +1,19 @@
+2 CH p lofi girl live
+30 CH np
+32 CH p https://www.youtube.com/@LofiGirl/live
+58 CH np
+60 CH rf monster rx
+85 CH np
+87 CH p http://127.0.0.1:8125/song1.mp3
+90 CH q http://127.0.0.1:8125/song2.mp3
+92 CH q
+94 CH s
+100 CH np
+102 CH a
+104 CH ss
+106 CH p never gonna give you up
+130 CH np
+132 CH q lofi girl
+140 CH q
+150 CH n
+165 CH np
