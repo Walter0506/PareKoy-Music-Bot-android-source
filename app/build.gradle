@@ -68,10 +68,12 @@ android {
             signingConfig signingConfigs.parekoy
         }
         release {
-            // 1.9.31: R8 on, with the keep rules in proguard-rules.pro.
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 2.0 (versionCode 235): R8 is OFF. It broke the first-run unpack of yt-dlp and ffmpeg
+            // on a fresh install: commons-compress was renamed and ExtraFieldUtils looks its classes
+            // up by name at runtime, so 2.0 could not unpack on a clean install at all.
+            // app/proguard-rules.pro is left in the tree, unused, in case this is tried again.
+            minifyEnabled false
+            shrinkResources false
             signingConfig signingConfigs.parekoy
         }
     }
