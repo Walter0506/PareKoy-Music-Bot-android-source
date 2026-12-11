@@ -42,6 +42,12 @@ final class DjSession {
         if(SongKey.matches(e.title,e.channel,songKeys)) return false;
         videoIds.add(e.id); songKeys.addAll(SongKey.keys(e.title,e.channel)); return true;
     }
+    /** 1.9.32: true when this track already played in this set. Unlike reserve(), it changes nothing. */
+    synchronized boolean played(YouTube.MixEntry e) {
+        if(e==null || e.id==null) return false;
+        return videoIds.contains(e.id) || SongKey.matches(e.title,e.channel,songKeys);
+    }
+
     synchronized boolean shouldBreak() { return active && playedInSet>0 && playedInSet%5==0; }
     synchronized void completedSong() { if(active) { playedInSet++; totalCompleted++; } }
     synchronized int totalCompleted() { return totalCompleted; }

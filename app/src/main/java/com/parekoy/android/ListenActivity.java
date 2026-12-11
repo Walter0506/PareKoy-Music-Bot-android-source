@@ -84,10 +84,10 @@ public class ListenActivity extends Activity {
             @Override public void onNothingSelected(AdapterView<?> p) { refresh(); }
         });
 
-        box.addView(Ui.text(this, "Speaker (Output): this phone's speaker or headphones."));
-        volume = new EqualizerActivity.Slider(this, "Speaker", 1, 100, 1, v -> (int) v + "%", v -> {
+        box.addView(Ui.text(this, "Volume: one level for the stream to the channel and for this phone's speaker."));
+        volume = new EqualizerActivity.Slider(this, "Volume", 0, 250, 1, v -> (int) v + "%", v -> {
             ParekoyBot bot = bot();
-            if (bot != null) bot.premium.setListenVolume((int) v);
+            if (bot != null) bot.setVolume((int) v);
         }, "Speaker volume");
         box.addView(volume.row);
         box.addView(Ui.text(this, "Microphone (Talk): this phone's microphone."));
@@ -168,7 +168,7 @@ public class ListenActivity extends Activity {
         micStatus.setText(Lang.ui(talking ? "Mic: Talking (stream unaffected)" : "Mic: Off (not talking)"));
         micToggle.setText(Lang.ui(talking ? "Stop Talking" : "Start Talking"));
         if (bot != null) {
-            volume.show(bot.premium.listenVolume());
+            volume.show(bot.volume());
             gain.show(bot.premium.micGain());
         }
     }

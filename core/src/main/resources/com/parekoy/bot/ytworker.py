@@ -47,6 +47,19 @@ class Quiet:
     def error(self, m): pass
 
 
+class Collect(Quiet):
+    """1.9.33: keeps yt-dlp's own complaint, so a failed lookup can say what actually happened
+    instead of only "no info". Used only on the adult-site resolve path."""
+    def __init__(self):
+        self.msgs = []
+    def warning(self, m):
+        self.msgs.append(str(m))
+    def error(self, m):
+        self.msgs.append(str(m))
+    def why(self):
+        return self.msgs[-1].strip() if self.msgs else ""
+
+
 # 1.4 Proxy setting: the app's local proxy (http://127.0.0.1:port), which sends YouTube on through
 # the user's proxy and everything else straight out. "" when the proxy is off. The app sends it
 # with every request, so turning it on or off takes effect on the next song.
@@ -65,11 +78,11 @@ def set_proxy(px):
     sys.stderr.flush()
 
 
-def make(args):
+def make(args, logger=None):
     base = ["--no-playlist", "--no-warnings", "--quiet", "-f", "bestaudio/best",
             "--socket-timeout", "15"]
     opts = yt_dlp.parse_options(base + EXTRA + args).ydl_opts
-    opts["logger"] = Quiet()
+    opts["logger"] = logger if logger is not None else Quiet()
     if PROXY[0]:
         opts["proxy"] = PROXY[0]
     return yt_dlp.YoutubeDL(opts)
@@ -358,25 +371,55 @@ def _search_words(q):
     return (int(m.group(1) or 1), m.group(2)) if m else (None, None)
 
 
+SITE_ROOT = {"pornhub": "https://www.pornhub.com/", "xnxx": "https://www.xnxx.com/"}
+
+
+def _site_headers(site):
+    """2.0: the headers a browser sends, used for the one retry after a refused page."""
+    return ["--add-header", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "--add-header", "Accept-Language: en-US,en;q=0.9",
+            "--add-header", "Referer: " + SITE_ROOT.get(site, "https://www." + (site or "") + ".com/")]
+
+
 def resolve_site(q, site):
     """Resolve adult-site pages to one muxed format, preserving extractor headers/cookies."""
     attempts = ["best[protocol^=http]/best", "best"]
     errors = []
     ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    # 2.0: with no cookies file the "with cookies" pass was byte-identical to the one without, so
+    # half the attempts repeated a request that had just failed. Only try it when there is a file.
+    cookie_passes = (True, False) if cookie_mark() is not None else (False,)
     for fmt in attempts:
-        for use_cookies in (True, False):
-            args = ["--no-playlist", "--no-warnings", "--quiet", "--format", fmt,
-                    "--socket-timeout", "25", "--geo-bypass", "--user-agent", ua]
-            if site in ("pornhub", "xnxx"):
-                args.append("--no-check-certificates")
-            if use_cookies and cookie_mark() is not None:
-                args += ["--cookies", COOKIES]
-            try:
-                dl = make(args)
-                info = first(dl.extract_info(q, download=False))
+        for use_cookies in cookie_passes:
+            for with_headers in (False, True):
+                args = ["--no-playlist", "--no-warnings", "--quiet", "--format", fmt,
+                        "--socket-timeout", "25", "--geo-bypass", "--user-agent", ua]
+                if site in ("pornhub", "xnxx"):
+                    args.append("--no-check-certificates")
+                if use_cookies:
+                    args += ["--cookies", COOKIES]
+                if with_headers:
+                    args += _site_headers(site)
+                try:
+                    coll = Collect()
+                    dl = make(args, coll)
+                    info = first(dl.extract_info(q, download=False))
+                except Exception as ex:
+                    msg = str(ex)
+                    errors.append(msg)
+                    # 2.0: a 403 is the page itself being refused, so the same request is worth one
+                    # more try as a browser. Any other failure is not a header problem, so it does
+                    # not get the extra attempt.
+                    if "403" in msg and not with_headers:
+                        continue
+                    break
                 if not info:
-                    errors.append("site extractor returned no info")
-                    continue
+                    # 1.9.33: yt-dlp's own words, not just "no info". "Sign in to confirm your age"
+                    # means the cookies gate, "not available in your country" means geo, an
+                    # unsupported-URL complaint means the page shape changed, and a 404 means gone.
+                    why = coll.why()
+                    errors.append("site extractor returned no info" + (": " + why if why else ""))
+                    break
                 info = dict(info)
                 formats = info.get("formats") or []
                 muxed = [f for f in formats if f.get("url") and f.get("vcodec") not in (None, "none")
@@ -393,9 +436,14 @@ def resolve_site(q, site):
                 if info.get("url"):
                     return track(info, "site:" + site, dl)
                 errors.append("no playable muxed media format")
-            except Exception as ex:
-                errors.append(str(ex))
-    raise Exception(errors[-1] if errors else "no playable format")
+                break
+    last = errors[-1] if errors else "no playable format"
+    if "403" in last:
+        # 2.0: say what it means and what he can do, instead of only the raw code.
+        raise Exception("the site refused the page (HTTP 403), even with a browser's headers. That "
+                        "looks like the site is blocked from this network. If other sites play fine, "
+                        "turn on the proxy in More options and try again. (" + last + ")")
+    raise Exception(last)
 
 
 def resolve(q, nocache=False):

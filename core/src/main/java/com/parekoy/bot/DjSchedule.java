@@ -68,7 +68,14 @@ final class DjSchedule {
 
     /** Candidate policy shared by every scheduled DJ slot. Duration is seconds. */
     static boolean candidateAllowed(Slot slot, YouTube.MixEntry e) {
-        if (slot==null || e==null || e.id==null || !e.id.matches("[\\w-]{11}") || e.duration<60 || e.duration>420) return false;
+        return safeCandidate(e) && matchesGenre(slot, e.title, e.channel);
+    }
+
+    /** 1.9.32: every check candidateAllowed makes EXCEPT the genre keyword. The slot's own search
+     *  query already targets the genre, so these are still that genre's tracks; the keyword was
+     *  only a second guess at the same thing, and it rejected most of a correct result list. */
+    static boolean safeCandidate(YouTube.MixEntry e) {
+        if (e==null || e.id==null || !e.id.matches("[\\w-]{11}") || e.duration<60 || e.duration>420) return false;
         String title=(e.title==null?"":e.title).toLowerCase(Locale.ROOT);
         String t=(title+" "+(e.channel==null?"":e.channel)).toLowerCase(Locale.ROOT);
         String[] longForm={"1 hour","1-hour","one hour","hour mix","nonstop","non-stop","compilation","playlist","full album","extended","live set","loop","continuous","longplay","long play","full concert","full show"};
@@ -85,7 +92,7 @@ final class DjSchedule {
         if(t.contains("shorts") || t.contains("teaser") || t.contains("trailer") || t.contains("reaction") || t.contains("review") || t.contains("tutorial")) return false;
         // Prefer clean lyric/audio uploads. Avoid noisy or explicit versions when identifiable.
         if(t.contains("explicit") || t.contains("dirty version") || t.contains("uncensored") || t.contains("parental advisory")) return false;
-        return matchesGenre(slot,e.title,e.channel);
+        return true;
     }
 
     /** Conservative title gate for the special dance-only slot. Search-query match alone is not enough. */

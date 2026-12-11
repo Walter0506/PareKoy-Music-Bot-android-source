@@ -65,13 +65,11 @@ public final class Premium {
     // ------------------------------------------------------------------ Listen Mode
 
     private volatile boolean listenOn;
-    private volatile int listenVol = 50;    // Python's _listen_output_volume default
     private volatile PcmSink listenSink;
     private boolean audioOn;                // bot thread only
     private volatile long blocks;
 
     public boolean listenOn() { return listenOn; }
-    public int listenVolume() { return listenVol; }
     public long audioBlocks() { return blocks; }
 
     /** Python enable_listen_mode / disable_listen_mode. Returns null, or why it can't. */
@@ -82,13 +80,10 @@ public final class Premium {
         listenOn = on;
         if (on) startPump(); else listenMix.clear();
         bot.postTask(this::syncAudio);
-        bot.pfRef().log(on ? "Listen mode: ON (channel audio goes to this phone's speaker, volume " + listenVol + ")"
+        bot.pfRef().log(on ? "Listen mode: ON (channel audio goes to this phone's speaker, volume " + bot.volume() + ")"
                 : "Listen mode: OFF");
         return null;
     }
-
-    /** Python set_listen_output_volume (1-100, cubic, SDK 32000 at 100). */
-    public void setListenVolume(int ui) { listenVol = Math.max(1, Math.min(100, ui)); }
 
     // each person in the bot's channel, buffered on their own and mixed here (TeamTalk's own mixed
     // stream also has the bot's music in it, which Python's speaker output never had)
@@ -106,7 +101,8 @@ public final class Premium {
                 for (LiveMix m : listenMix.values()) got += m.mixInto(out, frames);
                 PcmSink s = listenSink;
                 if (got > 0 && s != null) {
-                    try { s.pcm(out, Player.CHANNELS, Player.SAMPLE_RATE, LiveMix.listenGain(listenVol)); }
+                    // 1.9.30: Listen Mode follows the stream volume, so one volume drives both.
+                    try { s.pcm(out, Player.CHANNELS, Player.SAMPLE_RATE, Player.gainFor(bot.volume())); }
                     catch (Throwable e) { bot.pfRef().log("Listen: speaker error: " + e); }
                 }
                 long w = st + (k + 1) * 20L - System.currentTimeMillis();

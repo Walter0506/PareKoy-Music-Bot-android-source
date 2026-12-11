@@ -360,6 +360,19 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private final DjRotation djRotation;
     private int djNoCandidatePasses;
 
+    /** 1.9.30: one volume for the stream and for Listen Mode, so both levels move together. */
+    public int volume() { return volume; }
+
+    /** 1.9.30: the same path the v command takes: clamp, apply, save for this server. */
+    public void setVolume(int v) {
+        volume = Math.max(0, Math.min(250, v));
+        player.setVolume(volume);
+        // Python: self.config['volume'] = v; self.manager.save() - the server keeps it.
+        cfg.volume = volume;
+        pf.saveVolume(volume);
+        pf.log("Volume " + volume + "% saved for this server");
+    }
+
     public ParekoyBot(BotConfig cfg, Platform pf) {
         this.cfg = cfg;
         this.pf = pf;
@@ -2098,12 +2111,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if (arg.isEmpty()) { reply.say("Volume: " + volume + "%"); return; }
                 try {
                     int v = Integer.parseInt(arg.replace("%", "").trim());
-                    volume = Math.max(0, Math.min(250, v));
-                    player.setVolume(volume);
-                    // Python: self.config['volume'] = v; self.manager.save() - the server keeps it.
-                    cfg.volume = volume;
-                    pf.saveVolume(volume);
-                    pf.log("Volume " + volume + "% saved for this server");
+                    setVolume(v);
                     reply.say("Volume set to " + volume + "%");
                 } catch (NumberFormatException e) {
                     reply.say("Volume: " + volume + "%");
@@ -6127,14 +6135,31 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if(!dj.active() || generation!=djGeneration || dj.slot()!=slot) return;
                 if(found==null || found.isEmpty()) { pf.log("DJ search failed for "+slot.name+": "+why); djNoCandidatePasses++; if(djNoCandidatePasses<4) fetchDjSet(generation,attempt+1); else stopDj(null,"DJ set stopped: no songs found in the "+slot.genre+" slot."); return; }
                 List<YouTube.MixEntry> accepted=new ArrayList<>();
+                List<YouTube.MixEntry> sameGenre=new ArrayList<>();
+                List<YouTube.MixEntry> repeat=new ArrayList<>();
                 int genreOk=0, titleOk=0;
                 for(YouTube.MixEntry e:found) {
                     if(e!=null && DjSchedule.matchesGenre(slot,e.title,e.channel)) genreOk++;
                     if(e!=null && e.id!=null && e.id.matches("[\\w-]{11}") && e.duration>=60 && e.duration<=420
                             && (e.title+" "+e.channel).toLowerCase(Locale.ROOT).matches("(?s).*(lyrics|lyric video|official audio|audio track|topic|audio).*")) titleOk++;
-                    if(djCandidateAllowed(slot,e) && !djPlayedForSession(e)) accepted.add(e);
+                    if(!DjSchedule.safeCandidate(e)) continue;
+                    if(dj.played(e)) continue;                  // 1.9.32: never twice in one set
+                    if(djRotation.contains(e)) { repeat.add(e); continue; }
+                    if(DjSchedule.matchesGenre(slot,e.title,e.channel)) accepted.add(e);
+                    else sameGenre.add(e);
                 }
-                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", finalUnused="+accepted.size());
+                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", strictUnused="+accepted.size()+", sameGenreUnused="+sameGenre.size()+", repeatable="+repeat.size());
+                // 1.9.32: a slot used to stop with nothing rather than relax its genre keyword. These
+                // tracks came from the slot's own genre search, so they ARE the genre it has; the
+                // keyword was a second, stricter guess at the same thing and it emptied whole slots.
+                if(accepted.isEmpty() && !sameGenre.isEmpty()) {
+                    pf.log("DJ: no title keyword for "+slot.genre+"; playing the slot's own search results");
+                    accepted.addAll(sameGenre);
+                }
+                if(accepted.isEmpty() && !repeat.isEmpty()) {
+                    pf.log("DJ: every "+slot.genre+" result was played in an earlier set; allowing a repeat rather than silence");
+                    accepted.addAll(repeat);
+                }
                 if(accepted.isEmpty()) { djNoCandidatePasses++; if(djNoCandidatePasses<4) fetchDjSet(generation,attempt+1); else { pf.log("DJ: zero genre-approved unused tracks for "+slot.name+" ("+slot.genre+"); stopping rather than relaxing the genre gate"); stopDj(null,"DJ set stopped: no fresh songs found in the "+slot.genre+" genre. I will not play a different genre."); } return; }
                 djNoCandidatePasses=0;
                 int limit=Math.min(5,accepted.size());

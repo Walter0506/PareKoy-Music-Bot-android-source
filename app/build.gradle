@@ -10,8 +10,8 @@ android {
         applicationId 'com.parekoy.android'
         minSdk 24
         targetSdk 35
-        versionCode 229
-        versionName '1.9.29'
+        versionCode 234
+        versionName '2.0'
         // 1.9.1: English is the only built-in language (others are files in the language folder),
         // so the libraries' own translations are left out too
         resourceConfigurations += ['en']
@@ -68,7 +68,10 @@ android {
             signingConfig signingConfigs.parekoy
         }
         release {
-            minifyEnabled false
+            // 1.9.31: R8 on, with the keep rules in proguard-rules.pro.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.parekoy
         }
     }
