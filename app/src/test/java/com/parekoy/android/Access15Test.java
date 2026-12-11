@@ -284,21 +284,6 @@ public class Access15Test {
         assertNone(check(p, "ahangify", true));
     }
 
-    @Test
-    public void audioVaultScreen() throws Exception {   // 1.9.5
-        com.parekoy.bot.AudioVault.setAccount(null);
-        AudioVaultActivity p = Robolectric.buildActivity(AudioVaultActivity.class).setup().get();
-        assertNone(check(p, "audiovault", true));
-        org.junit.Assert.assertEquals("AudioVault", p.getTitle().toString());
-        int pw = android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD;
-        org.junit.Assert.assertEquals("the password is hidden", pw, p.pass.getInputType());
-        org.junit.Assert.assertTrue(p.status.getText().toString().startsWith("Not signed in"));
-        org.junit.Assert.assertFalse(p.signOut.isEnabled());
-        org.junit.Assert.assertTrue(String.valueOf(p.user.getContentDescription()) + "|" + p.user.getHint(),
-                (String.valueOf(p.user.getContentDescription()) + "|" + p.user.getHint() + "|" + labelFor(p, p.user)).contains("Email"));
-        org.junit.Assert.assertTrue((String.valueOf(p.pass.getContentDescription()) + "|" + p.pass.getHint() + "|" + labelFor(p, p.pass)).contains("Password"));
-    }
-
     static String labelFor(android.app.Activity a, View v) {
         StringBuilder b = new StringBuilder();
         java.util.ArrayDeque<View> q = new java.util.ArrayDeque<>();

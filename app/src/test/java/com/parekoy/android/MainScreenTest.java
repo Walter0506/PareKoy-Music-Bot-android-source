@@ -427,10 +427,9 @@ public class MainScreenTest {
         assertEquals("More options", sd.getTitle().toString());
         // 0.12: Import/Export first, then Setup Equalizer; 0.22: Merge Server (Bridge) right after it.
         // 0.26: Import cookies.txt last.
-        assertEquals(12, sd.getItems().length);   // 1.9.8: Backup and Restore; 1.9.5: AudioVault; 1.9: Language; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for updates; 1.8: Gemini API key
+        assertEquals(11, sd.getItems().length);   // 1.9.8: Backup and Restore; 1.9: Language; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for updates; 1.8: Gemini API key
         assertEquals("Proxy", sd.getItems()[5].toString());
         assertEquals("Ahangify account", sd.getItems()[6].toString());
-        assertEquals("AudioVault", sd.getItems()[7].toString());
         assertEquals("Gemini API key", sd.getItems()[8].toString());
         assertEquals("Check for updates", sd.getItems()[9].toString());
         assertEquals("Import/Export", sd.getItems()[0].toString());

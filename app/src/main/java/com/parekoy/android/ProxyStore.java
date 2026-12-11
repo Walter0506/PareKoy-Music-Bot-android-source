@@ -33,6 +33,5 @@ final class ProxyStore {
         ProxyBridge.log = line -> { try { m.appLog(line); } catch (Throwable ignored) { } };
         ProxyBridge.configure(load(c));
         AhangifyStore.apply(c);
-        AudioVaultStore.apply(c);   // 1.9.5
     }
 }

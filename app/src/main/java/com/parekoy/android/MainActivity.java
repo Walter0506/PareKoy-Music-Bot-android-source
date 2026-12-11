@@ -577,7 +577,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
         String[] items = {getString(R.string.import_export), getString(R.string.setup_equalizer),
                 getString(R.string.merge_server), getString(R.string.import_cookies),
                 getString(R.string.background_running), getString(R.string.proxy),
-                getString(R.string.ahangify_account), getString(R.string.audiovault), getString(R.string.gemini_key), getString(R.string.check_updates),
+                getString(R.string.ahangify_account), getString(R.string.gemini_key), getString(R.string.check_updates),
                 getString(R.string.language), getString(R.string.backup_restore)};
         moreDialog = new Ui.Dialog(this)
                 .setTitle(R.string.more_options)
@@ -589,10 +589,9 @@ public class MainActivity extends Activity implements BotManager.Listener {
                     else if (which == 4) showBackground();          // 1.1: battery and auto-start help
                     else if (which == 5) startActivity(new Intent(this, ProxyActivity.class));    // 1.4
                     else if (which == 6) startActivity(new Intent(this, AhangifyActivity.class)); // 1.4
-                    else if (which == 7) startActivity(new Intent(this, AudioVaultActivity.class)); // 1.9.5
-                    else if (which == 8) startActivity(new Intent(this, GeminiKeyActivity.class)); // 1.8
-                    else if (which == 9) AppUpdater.checkNow(this); // 1.4
-                    else if (which == 10) showLanguage();           // 1.9
+                    else if (which == 7) startActivity(new Intent(this, GeminiKeyActivity.class)); // 1.8
+                    else if (which == 8) AppUpdater.checkNow(this); // 1.4
+                    else if (which == 9) showLanguage();            // 1.9
                     else startActivity(new Intent(this, BackupActivity.class)); // 1.9.6
                 })
                 .setNegativeButton(R.string.cancel, null)

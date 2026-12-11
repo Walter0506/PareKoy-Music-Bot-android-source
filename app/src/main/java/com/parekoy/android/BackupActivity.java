@@ -146,7 +146,6 @@ public class BackupActivity extends Activity {
                 text = getString(R.string.br_done, m.file.getName(), m.file.getParent(), m.servers, m.playlists);
                 if (m.secrets) text += "\n\n" + getString(R.string.br_done_secrets);
                 else if (!m.leftOut.isEmpty()) text += "\n\n" + getString(R.string.br_done_no_secrets);
-                text += "\n\n" + getString(R.string.br_done_audiovault);
             } catch (Backup.BackupException e) {
                 text = e.text(this);
             }
@@ -239,7 +238,6 @@ public class BackupActivity extends Activity {
                     if (ServerStore.get(this, id) != null) { BotService.startBot(this, id); again++; }
                 }
                 if (again > 0) text += "\n\n" + getString(R.string.br_restarted, again);
-                text += "\n\n" + getString(R.string.br_done_audiovault);
             } catch (Backup.BackupException ex) {
                 text = ex.text(this);
             }

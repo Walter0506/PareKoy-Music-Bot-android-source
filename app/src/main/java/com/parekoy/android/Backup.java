@@ -49,7 +49,7 @@ import javax.crypto.spec.SecretKeySpec;
  * Passwords and keys are never written as plain text. With a backup password they go into a
  * "secrets" block encrypted with AES-256-GCM and a key made from that password (PBKDF2): the
  * TeamTalk server and channel passwords, the proxy password, the Ahangify account, the Gemini API
- * key and cookies.txt. Without one they are left out. The AudioVault sign-in is always left out
+ * key and cookies.txt. Without one they are left out. The Ahangify and Gemini sign-ins are always left out
  * (sign in again after a restore).
  *
  * The format has a version (FORMAT_VERSION). A newer app reads older backups; a backup made by a
@@ -68,7 +68,7 @@ final class Backup {
     static final int ITERATIONS = 60000;
 
     /** The settings files in a backup. Not here: crash and exit logs, the encrypted Gemini key and
-     *  AudioVault sign-in (keys inside the phone's keystore, gone after an uninstall), and the
+     *  Ahangify and Gemini sign-ins (keys inside the phone's keystore, gone after an uninstall), and the
      *  Ahangify account (in the secrets block). */
     static final String[] PREF_FILES = {"parekoy", "parekoy_proxy", "parekoy_ui", "background", "MainActivity"};
 

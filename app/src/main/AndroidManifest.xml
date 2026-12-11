@@ -82,7 +82,6 @@
         <activity android:name=".ProxyActivity" android:exported="false" />
         <activity android:name=".GeminiKeyActivity" android:exported="false" />
         <activity android:name=".AhangifyActivity" android:exported="false" />
-        <activity android:name=".AudioVaultActivity" android:exported="false" />
         <activity android:name=".BackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <receiver android:name=".AppUpdater$InstallResult" android:exported="false" />
     </application>

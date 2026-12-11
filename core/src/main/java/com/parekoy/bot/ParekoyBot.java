@@ -304,8 +304,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private int flIndex;
     private int apIndex;
     private List<Ahangify.Result> ahList;    // 1.4: ah's results, for nn and bb
-    private List<AudioVault.Result> avList;  // 1.9.5: a's results, for nn, bb and a <number>
-    private int avIndex;
     private List<AdultVideo.Result> adultList;
     private int adultIndex;
     private AdultVideo.Site adultSite;
@@ -2087,7 +2085,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if ("ap".equals(lastSearch) && apList != null && !apList.isEmpty()) { apStep(-1, nick, reply); return; }
                 if ("fl".equals(lastSearch) && flList != null && !flList.isEmpty()) { flStep(-1, nick, reply); return; }
                 if ("ah".equals(lastSearch) && ahList != null && !ahList.isEmpty()) { ahStep(-1, nick, reply); return; }
-                if ("a".equals(lastSearch) && avList != null && !avList.isEmpty()) { avStep(-1, nick, reply); return; }
                 if ("adult".equals(lastSearch) && adultList != null && !adultList.isEmpty()) { adultStep(-1, nick, reply); return; }
                 searchStep(-1, nick, reply);
                 return;
@@ -2099,7 +2096,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if ("ap".equals(lastSearch) && apList != null && !apList.isEmpty()) { apStep(1, nick, reply); return; }
                 if ("fl".equals(lastSearch) && flList != null && !flList.isEmpty()) { flStep(1, nick, reply); return; }
                 if ("ah".equals(lastSearch) && ahList != null && !ahList.isEmpty()) { ahStep(1, nick, reply); return; }
-                if ("a".equals(lastSearch) && avList != null && !avList.isEmpty()) { avStep(1, nick, reply); return; }
                 if ("adult".equals(lastSearch) && adultList != null && !adultList.isEmpty()) { adultStep(1, nick, reply); return; }
                 searchStep(1, nick, reply);
                 return;
@@ -2150,11 +2146,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             case "il": case "bili":
                 if (arg.isEmpty()) { reply.say("Usage: bili <url or search>"); return; }
                 cmdBili(arg, nick, reply);
-                return;
-            case "a": case "audiovault":
-                // 1.9.5: AudioVault (audiovault.net) movies with audio description, with the account signed in on the phone
-                if (arg.isEmpty()) { reply.say("Usage: a <movie title> \u2014 plays the audio-described movie from AudioVault. a <number> plays that one from the last list."); return; }
-                cmdAudioVault(arg, nick, reply);
                 return;
             case "ah": case "ahangify":
                 // 1.4: Ahangify with the account saved on the phone
@@ -2846,7 +2837,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private static final java.util.Set<String> KNOWN_CMDS = new java.util.HashSet<>(java.util.Arrays.asList(
             "p", "play", "q", "queue", "n", "next", "s", "stop", "un", "autoplay", "v", "volume", "rf", "radio",
             "cm", "cn", "bm", "setmotd", "cl",
-            "dl", "download", "fw", "follow", "h", "help", "ch", "changes", "gs", "dj", "il", "bili", "xn", "xnxx", "ph", "pornhub", "ap", "aparat", "apm", "aparatmusic", "ah", "ahangify", "a", "audiovault", "pl", "playlist", "ad", "add", "pln",
+            "dl", "download", "fw", "follow", "h", "help", "ch", "changes", "gs", "dj", "il", "bili", "xn", "xnxx", "ph", "pornhub", "ap", "aparat", "apm", "aparatmusic", "ah", "ahangify", "pl", "playlist", "ad", "add", "pln",
             "del", "glp", "dlp", "gl", "getlink", "cr", "credits", "about", "st", "cs", "status", "np",
             "lock", "unlock", "rs", "soft_restart", "u", "url",
             "pq", "play_queue", "qd", "queue_delete", "m", "mode", "sh", "shuffle", "xf", "crossfade", "b", "prev",
@@ -4669,91 +4660,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         return ahList.size() > 1 ? ". There was no other copy with the same name; nn plays the next result" : "";
     }
 
-    // ------------------------------------------------------------------ AudioVault (1.9.5)
-
-    /** How many of a's results are read out as a numbered list. */
-    static final int AV_SHOWN = 5;
-
-    private void cmdAudioVault(String arg, String nick, Replier reply) {
-        String q = arg.trim();
-        // a <number>: one from the last list (a title that is only a number is still searched when no list has it)
-        if (q.matches("\\d{1,2}") && "a".equals(lastSearch) && avList != null) {
-            int n = Integer.parseInt(q);
-            if (n >= 1 && n <= Math.min(AV_SHOWN, avList.size())) {
-                if (!AudioVault.signedIn()) { reply.say(AudioVault.NEED_ACCOUNT); return; }
-                avIndex = n - 1;
-                playAudioVault(nick, reply, false);
-                return;
-            }
-        }
-        if (!AudioVault.signedIn()) { reply.say(AudioVault.NEED_ACCOUNT); return; }
-        if (AudioVault.id(q) != null) {
-            avList = null;
-            Track req = Track.request(q, nick);
-            req.source = "AudioVault";
-            pmPlayNow(req);
-            playItem(req, reply, true);
-            return;
-        }
-        if (isLink(q)) { reply.say("That isn't an AudioVault download link. Use u <link> for other sites."); return; }
-        pf.log("AudioVault search: " + q);
-        reply.say("\uD83D\uDD0E Searching AudioVault...");
-        lookups.submit(() -> {
-            List<AudioVault.Result> res = null;
-            String err = null;
-            long t0 = System.currentTimeMillis();
-            try {
-                res = AudioVault.search(q);
-            } catch (Throwable e) {
-                err = e.getMessage() == null ? e.toString() : e.getMessage();
-            }
-            final long ms = System.currentTimeMillis() - t0;
-            final List<AudioVault.Result> r = res;
-            final String e2 = err;
-            post(() -> {
-                if (e2 != null) { pf.log("AudioVault search failed: " + e2); reply.say("AudioVault Error: " + e2); return; }
-                if (r == null || r.isEmpty()) { reply.say("No movies found on AudioVault for: " + q); return; }
-                pf.log("AudioVault: " + r.size() + " results in " + ms + " ms");
-                avList = r;
-                avIndex = 0;
-                playAudioVault(nick, reply, r.size() > 1);
-            });
-        });
-    }
-
-    /** The numbered list of the first results, for a &lt;number&gt;. */
-    static String avListText(List<AudioVault.Result> list) {
-        StringBuilder b = new StringBuilder("Found " + list.size() + " on AudioVault:");
-        for (int i = 0; i < Math.min(AV_SHOWN, list.size()); i++) b.append("\n").append(i + 1).append(". ").append(list.get(i).title);
-        if (list.size() > AV_SHOWN) b.append("\n...and ").append(list.size() - AV_SHOWN).append(" more (nn/bb).");
-        b.append("\nPlaying 1. For another one: a <number>.");
-        return b.toString();
-    }
-
-    private void playAudioVault(String nick, Replier reply, boolean showList) {
-        AudioVault.Result a = avList.get(avIndex);
-        Track req = Track.request(a.url(), nick);
-        req.title = a.title;
-        req.keepTitle = true;
-        req.source = "AudioVault";
-        String more = avList.size() > 1 ? " (" + (avIndex + 1) + "/" + avList.size() + ", nn/bb for others)" : "";
-        req.announce = "Now Playing: " + a.title + " [AudioVault, audio description]" + more;
-        lastSearch = "a";
-        if (showList) reply.say(avListText(avList));
-        reply.say(req.announce);
-        req.npSaid = true;
-        req.npId = null;
-        pmPlayNow(req);
-        playItem(req, reply, false);
-    }
-
-    private void avStep(int step, String nick, Replier reply) {
-        int n = avList.size();
-        avIndex = (((avIndex + step) % n) + n) % n;
-        reply.say(step > 0 ? "\u23ED Next result." : "\u23EE Previous result.");
-        playAudioVault(nick, reply, false);
-    }
-
     private void ahStep(int step, String nick, Replier reply) {
         int n = ahList.size();
         ahAutoTries = 0;      // 1.8.1: nn and bb start the copy count again
@@ -5895,7 +5801,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 + "New in 1.9.8: ch shows What's New and recent changes, newest first, with a pause between entries; h now shows only the command list\n\n"
                 + "New in 1.9.7: p <song> plays that song now again; p alone still resumes or restarts the current song. A message starting with a space is not a song request. Equalizer bands are named for TalkBack with current gain\n\n"
                 + "New in 1.9.6: the bot's phone can back up everything (servers, equalizer, playlists, language and all settings) in More options, Backup and Restore. The backup is a file in the Parekoy folder that stays after an uninstall, and Restore puts it back\n\n"
-                + "New in 1.9.5: a <movie title> plays a movie with audio description from AudioVault (audiovault.net), after the bot's phone signs in to AudioVault in More options. It streams, so it starts playing right away\n\n"
                 + "New in 1.9.3: on phones with little memory (Android Go, or 3 GB or less, such as the realme C30s) Parekoy uses much less memory per playing bot, so Android no longer closes it with many bots running. Other phones keep the same sound as before\n\n"
                 + "New in 1.9.3: on a phone with 4 GB or less, the app says when it opens how many bots the phone can run at the same time, and starting more than that gives a short note\n\n"
                 + "New in 1.9.3: the crash on Android 15 after an update from inside the app is fixed, and the log line about the phone closing Parekoy now always says how many bots were running\n\n"
@@ -5948,7 +5853,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 + "apm <search or Aparat Music link> - search and play songs from Aparat Music; nn and bb go through the results (aparatmusic works too)\n"
                 + "fl <search or Filo link> - search and play Filo videos (ifilo.net; Persian or English words); nn and bb go through the results (filo works too)\n"
                 + "ah <search or Ahangify link> - play full songs from Ahangify (needs an Ahangify account on the phone: More options, Ahangify account); nn and bb go through the results (ahangify works too)\n"
-                + "a <movie title> - play a movie with audio description from AudioVault (needs an AudioVault account on the phone: More options, AudioVault); with several matches it lists the first 5, a <number> plays one of them, nn and bb go through all of them (audiovault works too)\n"
                 + "pl - list playlists; pl <number> plays one\n"
                 + "ad - add the song that's playing to a playlist\n"
                 + "pln <name> - make a new playlist\n"
@@ -6454,7 +6358,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         found.source = req.source;
         if (Aparat.link(req.query) != null) found.source = Aparat.sourceOf(Aparat.link(req.query)); // 1.3
         if (Ahangify.songId(req.query) != null) found.source = "Ahangify";                         // 1.4
-        if (AudioVault.id(req.query) != null) found.source = "AudioVault";                         // 1.9.5
         if (Filo.link(req.query) != null) found.source = "Filo";                                    // 1.9
         if (req.announce != null) found.announce = req.announce;
         found.startAt = req.startAt;
@@ -6606,7 +6509,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (apLink != null && !req.directRadio) return Aparat.resolve(pf, apLink);   // 1.3: ap, and Aparat links in p, q, pn, u
         String flLink = Filo.link(req.query);
         if (flLink != null && !req.directRadio) return Filo.resolve(pf, flLink);     // 1.9: fl, and Filo links in p, q, pn, u
-        if (AudioVault.id(req.query) != null && !req.directRadio) return AudioVault.resolve(pf, req.query);   // 1.9.5: a, and AudioVault links in p, q, pn
         if (Ahangify.songId(req.query) != null && !req.directRadio) return Ahangify.resolve(pf, req.query, ahSkipFor(req)); // 1.4: ah, and Ahangify links in p, q, pn
         if (req.directRadio) {
             Radio.Check chk = Radio.checkStream(req.query, 7000, 0);

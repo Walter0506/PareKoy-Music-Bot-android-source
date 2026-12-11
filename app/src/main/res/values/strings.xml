@@ -93,19 +93,11 @@
     <string name="proxy_saved_on">Proxy saved. YouTube goes through it from the next song.</string>
     <string name="proxy_saved_off">Proxy off. YouTube goes straight out again.</string>
     <!-- 1.4 Ahangify -->
-    <string name="audiovault">AudioVault</string>
     <string name="signin_need_fields">Type your email (or username) and password first.</string>
-    <string name="av_hint">The a command plays movies with audio description from AudioVault (audiovault.net), which needs a free AudioVault account. Sign in with your AudioVault email and password. The bot checks them on audiovault.net, then keeps only the site\'s sign-in (encrypted on this phone), not your password. In TeamTalk, type: a and the movie title, for example: a Frozen</string>
     <string name="av_user">Email</string>
     <string name="av_pass">Password</string>
     <string name="av_sign_in">Sign in</string>
     <string name="av_sign_out">Sign out</string>
-    <string name="av_status_in">Signed in to AudioVault as %1$s. The a command works.</string>
-    <string name="av_status_out">Not signed in. The a command won\'t play until you sign in.</string>
-    <string name="av_working">Checking with AudioVault\u2026</string>
-    <string name="av_ok">Signed in to AudioVault as %1$s. In TeamTalk, a and a movie title now plays it.</string>
-    <string name="av_failed">Couldn\'t sign in to AudioVault: %1$s</string>
-    <string name="av_signed_out">Signed out of AudioVault. The sign-in was removed from this phone.</string>
     <string name="ahangify_account">Ahangify account</string>
     <string name="ahangify_hint">The ah command plays full songs from Ahangify, which needs a free Ahangify account. Sign in with your Ahangify username (or email) and password. If you made the account with Telegram, Google or Apple, first set a password in your profile on ahangify.com, or sign in on ahangify.com in a browser, import its cookies.txt in More options, Import cookies.txt, and tap Use cookies.txt.</string>
     <string name="ahangify_user">Username or email</string>
@@ -311,8 +303,6 @@ Please send it to the developer so it can be fixed.</string>
     <string name="h_proxy_port">A number, for example 8080 or 1080.</string>
     <string name="h_proxy_user">Only if your proxy needs a login.</string>
     <string name="h_ahangify_user">The username or email of your Ahangify account.</string>
-    <string name="h_av_user">The email you signed up to AudioVault with. AudioVault signs in with the email, not a username.</string>
-    <string name="h_av_pass">Your AudioVault password. It is only sent to audiovault.net to sign in and is never saved.</string>
     <string name="h_ahangify_pass">Your Ahangify password. It stays on this phone.</string>
     <!-- 1.9: languages -->
     <string name="language">Language</string>
@@ -341,7 +331,6 @@ Please send it to the developer so it can be fixed.</string>
     <string name="br_done">Backup saved: %1$s in %2$s. It has %3$d servers and %4$d playlists.</string>
     <string name="br_done_secrets">Server passwords and keys are in it, encrypted with your backup password. Keep the password: without it they can\'t be restored.</string>
     <string name="br_done_no_secrets">Server passwords and keys were left out, because no backup password was typed. Everything else is in it.</string>
-    <string name="br_done_audiovault">The AudioVault sign-in is never backed up. After a restore on a new install, sign in again in More options, AudioVault.</string>
     <string name="br_none">No backups found in %1$s. Tap Backup first.</string>
     <string name="br_unreadable">Not listed, because they aren\'t Parekoy backups or are damaged (%1$d): %2$s</string>
     <string name="br_choose">Choose a backup</string>
