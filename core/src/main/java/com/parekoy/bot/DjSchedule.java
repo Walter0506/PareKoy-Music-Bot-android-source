@@ -51,6 +51,23 @@ final class DjSchedule {
     }
     static List<Slot> slots() { return Collections.unmodifiableList(Arrays.asList(SLOTS)); }
     static String searchForGenre(Slot slot) { return slot == null ? "" : slot.query; }
+
+    /** 2.0: a second, broader search for a slot whose own query is running thin. One query per
+     *  slot was not enough material: a thin slot filled its queue from a handful of results and
+     *  then had nothing fresh left, which is how a set ended up five songs long. */
+    static String altSearchQuery(Slot slot) {
+        if (slot == null) return "";
+        String g = slot.genre == null ? "" : slot.genre.toLowerCase(Locale.ROOT);
+        if (g.contains("dance")) return "dance songs official audio lyrics";
+        if (g.contains("hip-hop")) return "OPM rap songs official audio lyrics";
+        if (g.contains("gospel")) return "Tagalog gospel worship songs official audio lyrics";
+        if (g.contains("reggae")) return "reggae budots remix official audio lyrics";
+        if (g.contains("driving")) return "OPM road trip upbeat songs official audio lyrics";
+        if (g.contains("chill")) return "OPM chill mellow songs official audio lyrics";
+        if (g.contains("mellow") || g.contains("siesta")) return "OPM acoustic mellow songs official audio lyrics";
+        if (g.contains("quiet")) return "OPM acoustic soft love songs official audio lyrics";
+        return slot.query + " songs";
+    }
     static boolean matchesGenre(Slot slot, String title, String channel) {
         if(slot==null) return false;
         String t=((title==null?"":title)+" "+(channel==null?"":channel)).toLowerCase(Locale.ROOT);

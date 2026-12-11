@@ -360,6 +360,14 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private final DjRotation djRotation;
     private int djNoCandidatePasses;
 
+    /** 2.0: how many tracks one DJ fill queues at once. It was 5, which is why a set was five
+     *  songs long and then started again from the same five. */
+    static final int DJ_SET_SIZE = 20;
+    /** 2.0: a track cannot come back inside this window, however thin the pool is. Override with
+     *  -Dparekoy.dj.repeatHours=N. */
+    static final long DJ_REPEAT_WINDOW_MS =
+            Math.max(1L, Long.getLong("parekoy.dj.repeatHours", 12L)) * 3600L * 1000L;
+
     /** 1.9.30: one volume for the stream and for Listen Mode, so both levels move together. */
     public int volume() { return volume; }
 
@@ -6128,7 +6136,15 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         int n=Math.min(100,30+attempt*20);
         searches.submit(() -> {
             List<YouTube.MixEntry> results=null; String error="";
-            try { results=YouTube.searchList(pf,slot.searchQuery()+" official audio lyrics single song",n); }
+            try {
+                results=new ArrayList<>(YouTube.searchList(pf,slot.searchQuery()+" official audio lyrics single song",n));
+                // 2.0: a second query for the same slot, so a thin genre has more to draw on.
+                String alt=DjSchedule.altSearchQuery(slot);
+                if(!alt.isEmpty()) {
+                    try { results.addAll(YouTube.searchList(pf,alt,n)); }
+                    catch(Throwable e2) { pf.log("DJ second search for "+slot.name+" failed: "+(e2.getMessage()==null?e2.toString():e2.getMessage())); }
+                }
+            }
             catch(Throwable e) { error=e.getMessage()==null?e.toString():e.getMessage(); }
             final List<YouTube.MixEntry> found=results; final String why=error;
             post(() -> {
@@ -6144,11 +6160,16 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                             && (e.title+" "+e.channel).toLowerCase(Locale.ROOT).matches("(?s).*(lyrics|lyric video|official audio|audio track|topic|audio).*")) titleOk++;
                     if(!DjSchedule.safeCandidate(e)) continue;
                     if(dj.played(e)) continue;                  // 1.9.32: never twice in one set
-                    if(djRotation.contains(e)) { repeat.add(e); continue; }
+                    if(djRotation.contains(e)) {
+                        // 2.0: a track played inside the repeat window is not a candidate at all;
+                        // only one old enough to have fallen out of the window may be reused.
+                        if(!djRotation.recent(e, DJ_REPEAT_WINDOW_MS)) repeat.add(e);
+                        continue;
+                    }
                     if(DjSchedule.matchesGenre(slot,e.title,e.channel)) accepted.add(e);
                     else sameGenre.add(e);
                 }
-                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", strictUnused="+accepted.size()+", sameGenreUnused="+sameGenre.size()+", repeatable="+repeat.size());
+                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", strictUnused="+accepted.size()+", sameGenreUnused="+sameGenre.size()+", repeatable="+repeat.size()+", repeatWindowH="+(DJ_REPEAT_WINDOW_MS/3600000L));
                 // 1.9.32: a slot used to stop with nothing rather than relax its genre keyword. These
                 // tracks came from the slot's own genre search, so they ARE the genre it has; the
                 // keyword was a second, stricter guess at the same thing and it emptied whole slots.
@@ -6157,12 +6178,12 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                     accepted.addAll(sameGenre);
                 }
                 if(accepted.isEmpty() && !repeat.isEmpty()) {
-                    pf.log("DJ: every "+slot.genre+" result was played in an earlier set; allowing a repeat rather than silence");
+                    pf.log("DJ: nothing fresh in "+slot.genre+" outside the "+(DJ_REPEAT_WINDOW_MS/3600000L)+"h repeat window; reusing the oldest of them rather than silence");
                     accepted.addAll(repeat);
                 }
                 if(accepted.isEmpty()) { djNoCandidatePasses++; if(djNoCandidatePasses<4) fetchDjSet(generation,attempt+1); else { pf.log("DJ: zero genre-approved unused tracks for "+slot.name+" ("+slot.genre+"); stopping rather than relaxing the genre gate"); stopDj(null,"DJ set stopped: no fresh songs found in the "+slot.genre+" genre. I will not play a different genre."); } return; }
                 djNoCandidatePasses=0;
-                int limit=Math.min(5,accepted.size());
+                int limit=Math.min(DJ_SET_SIZE,accepted.size());
                 List<YouTube.MixEntry> picked=new ArrayList<>();
                 Collections.shuffle(accepted,djRandom);
                 Set<String> pickedIds = new java.util.HashSet<>(), pickedTitles = new java.util.HashSet<>();
