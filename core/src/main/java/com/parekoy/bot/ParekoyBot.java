@@ -6057,6 +6057,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 List<YouTube.MixEntry> accepted=new ArrayList<>();
                 List<YouTube.MixEntry> sameGenre=new ArrayList<>();
                 List<YouTube.MixEntry> repeat=new ArrayList<>();
+                List<YouTube.MixEntry> oldest=new ArrayList<>();
                 int genreOk=0, titleOk=0;
                 for(YouTube.MixEntry e:found) {
                     if(e!=null && DjSchedule.matchesGenre(slot,e.title,e.channel)) genreOk++;
@@ -6068,12 +6069,13 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                         // 2.0: a track played inside the repeat window is not a candidate at all;
                         // only one old enough to have fallen out of the window may be reused.
                         if(!djRotation.recent(e, DJ_REPEAT_WINDOW_MS)) repeat.add(e);
+                        else oldest.add(e);   // 2.1: kept for the never-stop tier below
                         continue;
                     }
                     if(DjSchedule.matchesGenre(slot,e.title,e.channel)) accepted.add(e);
                     else sameGenre.add(e);
                 }
-                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", strictUnused="+accepted.size()+", sameGenreUnused="+sameGenre.size()+", repeatable="+repeat.size()+", repeatWindowH="+(DJ_REPEAT_WINDOW_MS/3600000L));
+                pf.log("DJ candidates for "+slot.name+": search="+found.size()+", genreMatch="+genreOk+", audioTitleMatch="+titleOk+", strictUnused="+accepted.size()+", sameGenreUnused="+sameGenre.size()+", repeatable="+repeat.size()+", inWindow="+oldest.size()+", repeatWindowH="+(DJ_REPEAT_WINDOW_MS/3600000L));
                 // 1.9.32: a slot used to stop with nothing rather than relax its genre keyword. These
                 // tracks came from the slot's own genre search, so they ARE the genre it has; the
                 // keyword was a second, stricter guess at the same thing and it emptied whole slots.
@@ -6085,11 +6087,22 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                     pf.log("DJ: nothing fresh in "+slot.genre+" outside the "+(DJ_REPEAT_WINDOW_MS/3600000L)+"h repeat window; reusing the oldest of them rather than silence");
                     accepted.addAll(repeat);
                 }
+                boolean byAge=false;
+                if(accepted.isEmpty() && !oldest.isEmpty()) {
+                    // 2.1: the set never goes quiet for lack of material. Everything this slot found
+                    // is still inside the repeat window, so continue with the track that has waited
+                    // longest. Ordered, not shuffled, so "least recently played" is what actually plays.
+                    oldest.sort(java.util.Comparator.comparingLong(djRotation::lastPlayed));
+                    accepted.addAll(oldest);
+                    byAge=true;
+                    pf.log("DJ: every "+slot.genre+" track is inside the repeat window; continuing with the least recently played rather than stopping");
+                }
                 if(accepted.isEmpty()) { djNoCandidatePasses++; if(djNoCandidatePasses<4) fetchDjSet(generation,attempt+1); else { pf.log("DJ: zero genre-approved unused tracks for "+slot.name+" ("+slot.genre+"); stopping rather than relaxing the genre gate"); stopDj(null,"DJ set stopped: no fresh songs found in the "+slot.genre+" genre. I will not play a different genre."); } return; }
                 djNoCandidatePasses=0;
                 int limit=Math.min(DJ_SET_SIZE,accepted.size());
                 List<YouTube.MixEntry> picked=new ArrayList<>();
                 Collections.shuffle(accepted,djRandom);
+                if(byAge) accepted.sort(java.util.Comparator.comparingLong(djRotation::lastPlayed));
                 Set<String> pickedIds = new java.util.HashSet<>(), pickedTitles = new java.util.HashSet<>();
                 for (YouTube.MixEntry e : accepted) {
                     if (picked.size() >= limit) break;

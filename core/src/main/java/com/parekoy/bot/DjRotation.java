@@ -51,6 +51,20 @@ final class DjRotation {
         return byTitle != null && now - byTitle < windowMs;
     }
 
+    /** 2.1: when this entry was last played, 0 if never. The newest of its id and title keys, so
+     *  "least recently played" is exact rather than guessed. */
+    synchronized long lastPlayed(YouTube.MixEntry entry) {
+        if (entry == null) return 0L;
+        long t = 0L;
+        Long byId = entry.id == null ? null : videoIds.get(entry.id);
+        if (byId != null) t = byId;
+        for (String k : SongKey.keys(entry.title, entry.channel)) {
+            Long v = songTitles.get(k);
+            if (v != null && v > t) t = v;
+        }
+        return t;
+    }
+
     /** The title key of this entry that is already known, or null. */
     private String matched(YouTube.MixEntry entry) {
         for (String k : SongKey.keys(entry.title, entry.channel)) if (songTitles.containsKey(k)) return k;
