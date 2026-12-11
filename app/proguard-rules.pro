@@ -74,6 +74,22 @@
 -keepnames class com.parekoy.android.AppUpdater$InstallResult
 
 # ---------------------------------------------------------------------------
+# Apache Commons Compress
+# ---------------------------------------------------------------------------
+# youtubedl-android unpacks its python and ffmpeg payload with this library on first
+# run, and ExtraFieldUtils resolves ZipExtraField implementations by class name at
+# runtime (newInstance(String, Class[], Object[])). R8 renamed the whole package to
+# q0.*, so that lookup threw a ClassNotFoundException whose message was the obfuscated
+# name, and 2.0 could not unpack yt-dlp or ffmpeg on a fresh install at all.
+-keep class org.apache.commons.compress.** { *; }
+# Its optional XZ/7z/brotli/zstd codecs reference classes that are not on the classpath. They
+# were invisible while R8 deleted the package; now that it is kept, R8 must be told they are
+# genuinely absent. Nothing loads them: the unpack only uses plain ZIP.
+-dontwarn org.tukaani.xz.**
+-dontwarn org.brotli.**
+-dontwarn com.github.luben.zstd.**
+
+# ---------------------------------------------------------------------------
 # Optional dependencies
 # ---------------------------------------------------------------------------
 -dontwarn dk.bearware.**
