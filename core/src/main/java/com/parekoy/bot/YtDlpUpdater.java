@@ -80,8 +80,6 @@ public final class YtDlpUpdater {
 
     static String english(String template, Object... args) { return I18n.fmt("en", template, args); }
 
-    public static final String API_LATEST = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
-    public static final String WEB_LATEST = "https://github.com/yt-dlp/yt-dlp/releases/latest";
     public static final String DOWNLOAD = "https://github.com/yt-dlp/yt-dlp/releases/download/";
 
     /** 1.9.1: where updates come from. Both publish the same zipimport file "yt-dlp" (run by the
