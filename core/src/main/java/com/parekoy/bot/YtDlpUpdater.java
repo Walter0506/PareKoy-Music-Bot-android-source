@@ -96,8 +96,11 @@ public final class YtDlpUpdater {
 
         public final String repo;
         Channel(String repo) { this.repo = repo; }
-        public String apiLatest() { return "https://api.github.com/repos/" + repo + "/releases/latest"; }
-        public String webLatest() { return "https://github.com/" + repo + "/releases/latest"; }
+        /** 2.1: the newest release in the list, NOT /releases/latest. On yt-dlp-nightly-builds that
+         *  pointer is maintained by hand and still said 2026.08.30 while 2026.12.10 was published,
+         *  so choosing Nightly installed an August build and then reported itself up to date. */
+        public String apiNewest() { return "https://api.github.com/repos/" + repo + "/releases?per_page=1"; }
+        public String webNewest() { return "https://github.com/" + repo + "/releases"; }
         public String download() { return "https://github.com/" + repo + "/releases/download/"; }
         /** The saved name ("stable"/"nightly"); anything else is Stable. */
         public String key() { return this == NIGHTLY ? "nightly" : "stable"; }
@@ -147,7 +150,7 @@ public final class YtDlpUpdater {
                 latest = latestTag(channel);
             } catch (IOException e) {
                 return offline(e) ? new Outcome(Kind.NO_INTERNET, from, null, e.toString())
-                        : new Outcome(Kind.FAILED, from, null, "GitHub didn't say which version is newest (" + e.getMessage() + ").");
+                        : new Outcome(Kind.FAILED, from, null, "GitHub didn't say which version is newest for the " + channel.label() + " channel (" + e.getMessage() + ").");
             }
             if (from != null && from.equals(latest)) return new Outcome(Kind.UP_TO_DATE, from, latest, null);
 
@@ -202,27 +205,28 @@ public final class YtDlpUpdater {
     /** The newest stable release's tag, e.g. 2026.10.26. */
     static String latestTag() throws IOException { return latestTag(Channel.STABLE); }
 
+    /** The newest release's tag on this channel, e.g. 2026.10.26. Asks for the newest entry in the
+     *  release list rather than the "latest" pointer, which is only as fresh as whoever last set it. */
     static String latestTag(Channel channel) throws IOException {
         IOException first;
         try {
-            String json = new String(get(channel.apiLatest(), 1 << 22), StandardCharsets.UTF_8);
+            String json = new String(get(channel.apiNewest(), 1 << 22), StandardCharsets.UTF_8);
+            // A JSON array, newest first: the first tag_name is the newest release.
             Matcher m = Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
             if (m.find()) return m.group(1).trim();
-            first = new IOException("no tag_name in GitHub's answer");
+            first = new IOException("no tag_name in GitHub's answer for the " + channel.label() + " channel");
         } catch (IOException e) {
             if (offline(e)) throw e;
             first = e; // GitHub's API limits how often one address may ask; the web page doesn't.
         }
-        HttpURLConnection c = open(channel.webLatest());
-        c.setInstanceFollowRedirects(false);
         try {
-            String loc = c.getHeaderField("Location");
-            if (loc != null) {
-                Matcher m = Pattern.compile("/releases/tag/([^/?#]+)").matcher(loc);
-                if (m.find()) return m.group(1).trim();
-            }
-        } finally {
-            c.disconnect();
+            String html = new String(get(channel.webNewest(), 1 << 22), StandardCharsets.UTF_8);
+            Matcher m = Pattern.compile("/releases/tag/([^/?#\"']+)").matcher(html);
+            if (m.find()) return m.group(1).trim();
+            first = new IOException("no release link on the " + channel.label() + " releases page");
+        } catch (IOException e) {
+            if (offline(e)) throw e;
+            // keep the API's complaint: it is usually the more informative one
         }
         throw first;
     }
