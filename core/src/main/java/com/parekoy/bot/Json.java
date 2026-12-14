@@ -10,6 +10,12 @@ import java.util.Map;
 final class Json {
     private final String s;
     private int i;
+    /** Stabilization: how deep the value being read is nested, and the deepest accepted. The reader is
+     *  recursive, so a deeply nested text used to end in a StackOverflowError: an Error, which none
+     *  of the callers' catch (Exception) blocks catch, so it took the thread (or the app) down.
+     *  200 is far past anything real: a Radio Browser answer is about five levels. */
+    private int depth;
+    static final int MAX_DEPTH = 200;
 
     private Json(String s) { this.s = s; }
 
@@ -62,49 +68,64 @@ final class Json {
         int st = i;
         while (i < s.length() && "+-0123456789.eE".indexOf(s.charAt(i)) >= 0) i++;
         if (st == i) throw new IllegalArgumentException("Bad JSON at " + i);
-        return Double.parseDouble(s.substring(st, i));
+        // Stabilization: a broken number ("1e", "--1", "1.2.3") is bad JSON, not a NumberFormatException
+        try { return Double.parseDouble(s.substring(st, i)); }
+        catch (NumberFormatException e) { throw new IllegalArgumentException("Bad JSON number at " + st); }
     }
 
     private Map<String, Object> object() {
-        Map<String, Object> m = new LinkedHashMap<>();
-        i++; ws();
-        if (i < s.length() && s.charAt(i) == '}') { i++; return m; }
-        while (true) {
-            ws();
-            String k = string();
-            ws();
-            if (s.charAt(i) != ':') throw new IllegalArgumentException("Bad JSON at " + i);
+        if (++depth > MAX_DEPTH) throw new IllegalArgumentException("JSON nested too deeply");
+        try {
+            Map<String, Object> m = new LinkedHashMap<>();
             i++; ws();
-            m.put(k, value());
-            ws();
-            char c = s.charAt(i++);
-            if (c == '}') return m;
-            if (c != ',') throw new IllegalArgumentException("Bad JSON at " + i);
+            if (i < s.length() && s.charAt(i) == '}') { i++; return m; }
+            while (true) {
+                ws();
+                String k = string();
+                ws();
+                if (i >= s.length() || s.charAt(i) != ':') throw new IllegalArgumentException("Bad JSON at " + i);
+                i++; ws();
+                m.put(k, value());
+                ws();
+                if (i >= s.length()) throw new IllegalArgumentException("JSON ended early");
+                char c = s.charAt(i++);
+                if (c == '}') return m;
+                if (c != ',') throw new IllegalArgumentException("Bad JSON at " + i);
+            }
+        } finally {
+            depth--;
         }
     }
 
     private List<Object> array() {
-        List<Object> a = new ArrayList<>();
-        i++; ws();
-        if (i < s.length() && s.charAt(i) == ']') { i++; return a; }
-        while (true) {
-            ws();
-            a.add(value());
-            ws();
-            char c = s.charAt(i++);
-            if (c == ']') return a;
-            if (c != ',') throw new IllegalArgumentException("Bad JSON at " + i);
+        if (++depth > MAX_DEPTH) throw new IllegalArgumentException("JSON nested too deeply");
+        try {
+            List<Object> a = new ArrayList<>();
+            i++; ws();
+            if (i < s.length() && s.charAt(i) == ']') { i++; return a; }
+            while (true) {
+                ws();
+                a.add(value());
+                ws();
+                if (i >= s.length()) throw new IllegalArgumentException("JSON ended early");
+                char c = s.charAt(i++);
+                if (c == ']') return a;
+                if (c != ',') throw new IllegalArgumentException("Bad JSON at " + i);
+            }
+        } finally {
+            depth--;
         }
     }
 
     private String string() {
-        if (s.charAt(i) != '"') throw new IllegalArgumentException("Bad JSON at " + i);
+        if (i >= s.length() || s.charAt(i) != '"') throw new IllegalArgumentException("Bad JSON at " + i);
         i++;
         StringBuilder b = new StringBuilder();
-        while (true) {
+        while (i < s.length()) {
             char c = s.charAt(i++);
             if (c == '"') return b.toString();
             if (c != '\\') { b.append(c); continue; }
+            if (i >= s.length()) throw new IllegalArgumentException("JSON ended early");
             char e = s.charAt(i++);
             switch (e) {
                 case 'n': b.append('\n'); break;
@@ -112,9 +133,16 @@ final class Json {
                 case 'r': b.append('\r'); break;
                 case 'b': b.append('\b'); break;
                 case 'f': b.append('\f'); break;
-                case 'u': b.append((char) Integer.parseInt(s.substring(i, i + 4), 16)); i += 4; break;
+                case 'u': {
+                    if (i + 4 > s.length()) throw new IllegalArgumentException("Bad JSON escape at " + i);
+                    try { b.append((char) Integer.parseInt(s.substring(i, i + 4), 16)); }
+                    catch (NumberFormatException bad) { throw new IllegalArgumentException("Bad JSON escape at " + i); }
+                    i += 4;
+                    break;
+                }
                 default: b.append(e);
             }
         }
+        throw new IllegalArgumentException("JSON ended early");
     }
 }
