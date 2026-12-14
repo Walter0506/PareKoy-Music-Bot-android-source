@@ -155,7 +155,11 @@ public class Background11Test {
         for (android.content.pm.ServiceInfo s : pi.services) if (s.name.endsWith(".BotService")) si = s;
         assertNotNull(si);
         assertFalse("not exported", si.exported);
-        assertEquals("1.9.28", pi.versionName);
+        // the version the build declares, passed in by build.gradle, so a bump cannot leave a
+        // stale literal here; a missing property is a build problem worth failing on
+        String declared = System.getProperty("parekoy.versionName");
+        assertNotNull("build.gradle should pass the version name to the tests", declared);
+        assertEquals(declared, pi.versionName);
     }
 
     // ---------------------------------------------------------------- nothing disconnects on the home screen

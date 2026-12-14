@@ -63,6 +63,14 @@ android {
         }
     }
 
+    // The unit tests check the manifest against the version this file declares, so a version bump
+    // cannot leave a stale literal behind in a test again (2.2 still carried one from 1.9.28).
+    testOptions {
+        unitTests.all {
+            systemProperty 'parekoy.versionName', android.defaultConfig.versionName
+        }
+    }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.parekoy
