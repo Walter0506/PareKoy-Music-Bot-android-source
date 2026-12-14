@@ -1,9 +1,10 @@
 # Restoring and building this source
 
-Sanitized source history of the Parekoy Android app (`com.parekoy.bot`), exported
+Sanitized source history of the Parekoy Android app (`com.parekoy.android`), exported
 from a private working repository so it can live in a private GitHub repo. Three
 things were removed on purpose and have to be supplied locally before a build
-will produce a signed APK.
+will produce a signed APK. The app's applicationId is `com.parekoy.android`; the shared bot
+code it builds on lives in the `com.parekoy.bot` package under `core/`.
 
 ## 1. The signing key (removed)
 
@@ -46,6 +47,15 @@ signing passwords are kept, not in this repository.
 
 `build/`, `.gradle/`, `*.apk`, `*.aab`, `local.properties` are ignored. The SDK
 path belongs in `local.properties`, which each machine writes for itself.
+
+## 4. One saved test fixture removed from the history
+
+`linuxtest/results14/lyreal/py_02.json` was removed from every commit. It was a saved
+output of a 0.14-era lyrics test, and the lyrics text it captured ends with a credit
+line carrying two unrelated people's email addresses. Nothing reads it: no script or
+test refers to `results14/lyreal`, and the lyric test that produced it writes its
+output to /tmp. Removing it changes every commit hash; the order, dates, messages and
+every other file are unchanged.
 
 ## Build prerequisites
 
