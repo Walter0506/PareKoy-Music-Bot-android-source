@@ -167,6 +167,14 @@ public class Player {
     }
     /** 1.4: set by setVolume; the feeding session re-sends the unheard part at the new level. */
     private volatile boolean volumeChanged;
+    /** 2.3: the shortest gap between two volume re-sends. Dragging the volume slider changes the
+     *  volume many times a second (2.2 gave Listen Mode the stream's own volume, so its slider
+     *  drives setVolume on every step), and every re-send starts a new TeamTalk stream, which drops
+     *  the old queue: a 20-step drag restarted the stream 19 times, so the listeners heard the same
+     *  moment start over and over. The gain itself still changes on the very next block, so the
+     *  volume stays immediate; only the re-send of the queued audio is held back. */
+    static final long RESEND_MIN_MS = 250;
+    private volatile long lastResendAt;
     /** 1.4: the gain on the last sample sent (the ramp goes from here to gain) and the limiter's
      *  state. Player-wide, because the stream goes on across songs and crossfades. */
     private float outGain = -1f;
@@ -1761,7 +1769,12 @@ public class Player {
          *  x (0.16), a new stream id drops that, and the part listeners haven't heard yet is sent
          *  again at the new level, starting where they are now. Nothing is skipped or repeated. */
         private void resendAtNewVolume() throws InterruptedException {
+            // 2.3: at most one re-send per RESEND_MIN_MS. volumeChanged stays set while the window
+            // is closed, so the newest volume still gets its re-send as soon as it passes.
+            long now = System.currentTimeMillis();
+            if (now - lastResendAt < RESEND_MIN_MS) return;
             volumeChanged = false;
+            lastResendAt = now;
             if (firstInsert == 0 || !sink.canTransmit() || userPaused) return; // nothing queued: the next block has it
             long unheard = sentMs - (System.currentTimeMillis() - firstInsert);
             long again = Math.max(0, Math.min(unheard, recentMs));
