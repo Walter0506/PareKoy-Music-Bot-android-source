@@ -184,7 +184,12 @@ public final class Aparat {
 
     static List<Result> searchMusic(String query) throws Exception {
         String body = musicGet("/api/v1/search/tracks?q=" + enc(query));
-        Object d = Json.parse(body);
+        Object d;
+        // an answer this build cannot read is a failed lookup, not an empty one: the caller says so
+        // instead of reporting "No results" for a server problem. The reason is ours; the payload is
+        // never logged.
+        try { d = Json.parse(body); }
+        catch (RuntimeException bad) { throw new Exception("Aparat Music sent an answer this build cannot read"); }
         List<Result> out = new ArrayList<>();
         if (!(d instanceof List)) return out;
         for (Object o : (List<?>) d) {
@@ -206,7 +211,9 @@ public final class Aparat {
 
     static List<Result> searchVideos(String query) throws Exception {
         String body = get("https://www.aparat.com/api/fa/v1/video/video/search/text/" + enc(query), null);
-        Object d = Json.parse(body);
+        Object d;
+        try { d = Json.parse(body); }
+        catch (RuntimeException bad) { throw new Exception("Aparat sent an answer this build cannot read"); }
         List<Result> out = new ArrayList<>();
         Object inc = d instanceof Map ? ((Map<?, ?>) d).get("included") : null;
         if (!(inc instanceof List)) return out;
@@ -249,7 +256,9 @@ public final class Aparat {
     private static Track resolveMusic(String link) throws Exception {
         Matcher m = MUSIC_LINK.matcher(link);
         if (!m.find()) throw new Exception("not an Aparat Music link");
-        Object o = Json.parse(musicGet("/api/v1/tracks/" + m.group(1)));
+        Object o;
+        try { o = Json.parse(musicGet("/api/v1/tracks/" + m.group(1))); }
+        catch (RuntimeException bad) { throw new Exception("Aparat Music sent an answer this build cannot read"); }
         String url = Json.str(o, "url");
         if (url.isEmpty() || !url.startsWith("http")) {
             String e = Json.str(o, "error");
@@ -282,7 +291,9 @@ public final class Aparat {
             if (msg(e).contains("404")) throw new Exception("this Aparat video doesn't exist or was removed");
             throw e;
         }
-        Object d = Json.parse(body);
+        Object d;
+        try { d = Json.parse(body); }
+        catch (RuntimeException bad) { throw new Exception("Aparat sent an answer this build cannot read"); }
         Object data = d instanceof Map ? ((Map<?, ?>) d).get("data") : null;
         Object a = data instanceof Map ? ((Map<?, ?>) data).get("attributes") : null;
         if (a == null) throw new Exception("this Aparat video doesn't exist or was removed");
