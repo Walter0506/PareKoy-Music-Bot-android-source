@@ -359,11 +359,11 @@ public final class Equalizer {
 
     /** 1.6: the octave bands as real filters: a low shelf for 31 Hz, peaks for 62 Hz to 8 kHz, a high
      *  shelf for 16 kHz ("air"), a little wider than an octave so neighbouring bands blend smoothly. */
-    static final double BAND_Q = 1.2, SHELF_Q6 = 0.70;
+    static final double BAND_Q = 1.40, SHELF_Q6 = 0.70;
 
     static Dsp.Biquad bandFilter(int i, double g, int rate) {
-        if (i == 0) return new Dsp.Biquad().set(Dsp.Biquad.LOWSHELF, 45, SHELF_Q6, g, rate);
-        if (i == BANDS - 1) return new Dsp.Biquad().set(Dsp.Biquad.HIGHSHELF, 11000, SHELF_Q6, g, rate);
+        if (i == 0) return new Dsp.Biquad().set(Dsp.Biquad.LOWSHELF, 40, SHELF_Q6, g, rate);
+        if (i == BANDS - 1) return new Dsp.Biquad().set(Dsp.Biquad.HIGHSHELF, 12000, SHELF_Q6, g, rate);
         return new Dsp.Biquad().set(Dsp.Biquad.PEAK, FREQS[i], BAND_Q, g, rate);
     }
 
