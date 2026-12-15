@@ -425,17 +425,16 @@ public class MainScreenTest {
         ShadowAlertDialog sd = Shadows.shadowOf(d);
         System.out.println("MORE OPTIONS dialog: " + sd.getTitle() + " " + java.util.Arrays.toString(sd.getItems()));
         assertEquals("More options", sd.getTitle().toString());
-        // 0.12: Import/Export first, then Setup Equalizer; 0.22: Merge Server (Bridge) right after it.
-        // 0.26: Import cookies.txt last.
-        assertEquals(11, sd.getItems().length);   // 1.9.8: Backup and Restore; 1.9: Language; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for updates; 1.8: Gemini API key
-        assertEquals("Proxy", sd.getItems()[5].toString());
-        assertEquals("Ahangify account", sd.getItems()[6].toString());
-        assertEquals("Gemini API key", sd.getItems()[8].toString());
-        assertEquals("Check for updates", sd.getItems()[9].toString());
-        assertEquals("Import/Export", sd.getItems()[0].toString());
-        assertEquals("Setup Equalizer", sd.getItems()[1].toString());
-        assertEquals("Merge Server (Bridge)", sd.getItems()[2].toString());
-        assertEquals("Import cookies.txt", sd.getItems()[3].toString());
+        // The whole menu in order, so a missing or reordered entry fails here instead of on the phone.
+        // 0.12: Import/Export first, then Setup Equalizer; 0.22: Merge Server (Bridge) right after it;
+        // 0.26: Import cookies.txt; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for
+        // updates; 1.8: Gemini API key; 1.9: Language; 1.9.6: Backup and Restore.
+        String[] expected = {"Import/Export", "Setup Equalizer", "Merge Server (Bridge)", "Import cookies.txt",
+                "Background running", "Proxy", "Ahangify account", "Gemini API key", "Check for updates",
+                "Language", "Backup and Restore"};
+        assertEquals(11, sd.getItems().length);
+        for (int i = 0; i < expected.length; i++)
+            assertEquals("More options item " + i, expected[i], sd.getItems()[i].toString());
         sd.clickOnItem(0);
         ShadowLooper.idleMainLooper();
         AlertDialog d2 = (AlertDialog) ShadowAlertDialog.getLatestDialog();
