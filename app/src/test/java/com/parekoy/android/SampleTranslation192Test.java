@@ -153,7 +153,8 @@ public class SampleTranslation192Test {
         allTranslated("Merge Server", t);
         assertTrue(t.contains("ZZ Start Bridge"));
         assertTrue(t.contains("ZZ Stop Bridge"));
-        assertTrue(t.toString(), t.contains("ZZ Bridge Volume is 20%:"));
+        assertTrue(t.toString(), t.contains("ZZ Bridge Volume is "
+                + com.parekoy.bot.Premium.BRIDGE_DEFAULT_VOLUME + "%:"));
         assertTrue(t.contains("ZZ Mute Bridge \u2014 silence audio between the two bridged bots"));
         // Start Bridge with nothing chosen: its dialog too
         for (Button b : find(m.getWindow().getDecorView(), Button.class))

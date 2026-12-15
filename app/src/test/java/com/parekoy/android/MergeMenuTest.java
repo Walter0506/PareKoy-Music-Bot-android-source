@@ -215,7 +215,8 @@ public class MergeMenuTest {
         m.controls.setVisibility(View.VISIBLE);
         t = texts(root);
         int ia = t.indexOf("Server A:"), ib = t.indexOf("Server B:"), st = t.indexOf("Status: Not bridged."),
-                vl = t.indexOf("Bridge Volume is 20%:"), sb = t.indexOf("Start Bridge"), sp = t.indexOf("Stop Bridge"),
+                vl = t.indexOf("Bridge Volume is " + com.parekoy.bot.Premium.BRIDGE_DEFAULT_VOLUME + "%:"),
+                sb = t.indexOf("Start Bridge"), sp = t.indexOf("Stop Bridge"),
                 mu = t.indexOf("Mute Bridge:  Off"); // 1.5: its state in words
         assertTrue(ia >= 0 && ia < ib && ib < st && st < vl && vl < sb && sb < sp && sp < mu);
         List<Spinner> sps = find(root, Spinner.class);
