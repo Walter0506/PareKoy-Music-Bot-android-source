@@ -229,6 +229,18 @@ public class MergeMenuTest {
         CheckBox mute = find(root, CheckBox.class).get(0);
         assertFalse(mute.isEnabled());   // Python: only with an active bridge
         assertEquals("Mute Bridge \u2014 silence audio between the two bridged bots", String.valueOf(mute.getContentDescription()));
+        // 2.5: the two per-direction mutes sit right under it, off and disabled until a bridge is up,
+        // and each says which direction it silences
+        java.util.List<CheckBox> boxes = find(root, CheckBox.class);
+        assertEquals(3, boxes.size());
+        assertEquals("Mute Server A \u2014 the people on Server A are no longer heard on Server B",
+                String.valueOf(boxes.get(1).getContentDescription()));
+        assertEquals("Mute Server B \u2014 the people on Server B are no longer heard on Server A",
+                String.valueOf(boxes.get(2).getContentDescription()));
+        assertFalse(boxes.get(1).isEnabled());
+        assertFalse(boxes.get(2).isEnabled());
+        assertFalse(boxes.get(1).isChecked());
+        assertFalse(boxes.get(2).isChecked());
         for (Button b : find(root, Button.class))
             assertFalse(b.getText().toString().isEmpty() && b.getContentDescription() == null && b.getText() == null);
         // Start Bridge with nothing selected: Python's message

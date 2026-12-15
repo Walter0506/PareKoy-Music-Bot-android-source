@@ -1520,3 +1520,10 @@ DJ second search for {0} failed: {1}
 DJ: no title keyword for {0}; playing the slot's own search results
 DJ: nothing fresh in {0} outside the {1}h repeat window; reusing the oldest of them rather than silence
 DJ: every {0} track is inside the repeat window; continuing with the least recently played rather than stopping
+Mute Server A
+Mute Server B
+Mute Server A — the people on Server A are no longer heard on Server B
+Mute Server B — the people on Server B are no longer heard on Server A
+Status: BRIDGED with '{0}'. (Server A muted)
+Status: BRIDGED with '{0}'. (Server B muted)
+Status: BRIDGED with '{0}'. (Server A and B muted)

@@ -43,7 +43,7 @@ public class MergeActivity extends Activity {
     List<String[]> servers;
     TextView status, volLabel, empty;
     EqualizerActivity.Slider volume;
-    CheckBox mute;
+    CheckBox mute, muteA, muteB;
     View controls;
     /** For the tests: the last message box. */
     AlertDialog lastDialog;
@@ -93,6 +93,17 @@ public class MergeActivity extends Activity {
         Ui.onOff(mute, "Mute Bridge", (c, on) -> { if (!quiet) onMute(); });
         mute.setContentDescription(Lang.ui("Mute Bridge \u2014 silence audio between the two bridged bots"));
         box.addView(mute, Ui.wide(this, 4));
+        // 2.5: one direction each, so he can stop one side being heard on the other and leave the
+        // other side playing. The spoken description carries the direction; the visible label is
+        // his own wording.
+        muteA = new CheckBox(this);
+        Ui.onOff(muteA, "Mute Server A", (c, on) -> { if (!quiet) onMuteSide(true); });
+        muteA.setContentDescription(Lang.ui("Mute Server A \u2014 the people on Server A are no longer heard on Server B"));
+        box.addView(muteA, Ui.wide(this, 4));
+        muteB = new CheckBox(this);
+        Ui.onOff(muteB, "Mute Server B", (c, on) -> { if (!quiet) onMuteSide(false); });
+        muteB.setContentDescription(Lang.ui("Mute Server B \u2014 the people on Server B are no longer heard on Server A"));
+        box.addView(muteB, Ui.wide(this, 4));
         root.addView(Ui.button(this, getString(R.string.close), null, v -> finish()), Ui.wide(this, 16));
         Ui.polish(root);
         setContentView(scroll);
@@ -162,16 +173,31 @@ public class MergeActivity extends Activity {
         quiet = true;
         if (a != null && a.premium.bridged()) {
             boolean muted = a.premium.bridgeMuted();
-            status.setText(muted ? Lang.fmt("Status: BRIDGED with '{0}'. (Muted)", a.premium.bridgePartnerName())
-                    : Lang.fmt("Status: BRIDGED with '{0}'.", a.premium.bridgePartnerName()));
+            boolean aMuted = a.premium.bridgeOutMuted();
+            ParekoyBot partner = a.premium.bridgePartner();
+            boolean bMuted = partner != null && partner.premium.bridgeOutMuted();
+            String with = a.premium.bridgePartnerName();
+            if (muted) status.setText(Lang.fmt("Status: BRIDGED with '{0}'. (Muted)", with));
+            else if (aMuted && bMuted) status.setText(Lang.fmt("Status: BRIDGED with '{0}'. (Server A and B muted)", with));
+            else if (aMuted) status.setText(Lang.fmt("Status: BRIDGED with '{0}'. (Server A muted)", with));
+            else if (bMuted) status.setText(Lang.fmt("Status: BRIDGED with '{0}'. (Server B muted)", with));
+            else status.setText(Lang.fmt("Status: BRIDGED with '{0}'.", with));
             v = a.premium.bridgeVolume();
             mute.setEnabled(true);
             mute.setChecked(muted);
+            muteA.setEnabled(true);
+            muteA.setChecked(aMuted);
+            muteB.setEnabled(true);
+            muteB.setChecked(bMuted);
         } else {
             status.setText(Lang.ui("Status: Not bridged."));
             v = Premium.BRIDGE_DEFAULT_VOLUME;
             mute.setChecked(false);
             mute.setEnabled(false);
+            muteA.setChecked(false);
+            muteA.setEnabled(false);
+            muteB.setChecked(false);
+            muteB.setEnabled(false);
         }
         quiet = false;
         volLabel.setText(Lang.fmt("Bridge Volume is {0}%:", v));
@@ -193,6 +219,24 @@ public class MergeActivity extends Activity {
         }
         String err = a.premium.toggleBridgeMute();
         if (err != null) lastDialog = box("Mute Bridge", err);
+        refresh();
+    }
+
+    /** 2.5: mute one direction. Server A is the one in the Server A picker, whose people go out on
+     *  the other server; Server B is its partner. The bridge stays up and the volume is untouched. */
+    void onMuteSide(boolean serverASide) {
+        ParekoyBot a = bot(serverA);
+        if (a == null || !a.premium.bridged()) {
+            lastDialog = box("No active bridge", "Select a bridged server first.");
+            refresh();
+            return;
+        }
+        Premium target = serverASide ? a.premium
+                : (a.premium.bridgePartner() == null ? null : a.premium.bridgePartner().premium);
+        if (target == null) { refresh(); return; }
+        boolean want = serverASide ? muteA.isChecked() : muteB.isChecked();
+        String err = target.setBridgeOutMuted(want);
+        if (err != null) lastDialog = box(serverASide ? "Mute Server A" : "Mute Server B", err);
         refresh();
     }
 

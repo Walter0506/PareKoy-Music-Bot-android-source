@@ -155,7 +155,10 @@ public final class Premium {
     public static final int BRIDGE_DEFAULT_VOLUME = 32;
     // 0.22: per bridge, like Python (both sides always hold the same values)
     private volatile int bridgeVol = BRIDGE_DEFAULT_VOLUME;   // Python's _listen_output_volume of a bridged bot
-    private volatile boolean bridgeMuted;                      // Python bridge_muted
+    private volatile boolean bridgeMuted;                      // Python bridge_muted (both directions)
+    /** 2.5: this side only. Set, the people on this server are not heard on the other one, while
+     *  the bridge stays up and the other direction keeps playing. Silence, not an attenuation. */
+    private volatile boolean bridgeOutMuted;
     private volatile int premuteVol = BRIDGE_DEFAULT_VOLUME;   // Python _bridge_premute_volume
 
     public boolean bridged() { return bridgeTo != null; }
@@ -179,6 +182,7 @@ public final class Premium {
             p.bridgeVol = BRIDGE_DEFAULT_VOLUME;
             p.premuteVol = BRIDGE_DEFAULT_VOLUME;
             p.bridgeMuted = false;
+            p.bridgeOutMuted = false;
         }
         pa.bridgePlayer = b.playerRef();
         pb.bridgePlayer = a.playerRef();
@@ -203,6 +207,7 @@ public final class Premium {
         for (Premium p : new Premium[]{this, other}) {
             p.bridgeTo = null;
             p.bridgeMuted = false;
+            p.bridgeOutMuted = false;
             p.bridgeVol = BRIDGE_DEFAULT_VOLUME;
             p.premuteVol = BRIDGE_DEFAULT_VOLUME;
             p.dropBridgeOut();
@@ -251,7 +256,25 @@ public final class Premium {
         return LiveMix.listenGain(vol) / LiveMix.listenGain(BRIDGE_DEFAULT_VOLUME);
     }
 
-    private float bridgeGain() { return bridgeMuted ? 0f : bridgeGainFor(bridgeVol); }
+    /** The gain with a mute in the way: exactly zero, not a small number, so a muted direction is
+     *  silent rather than merely quiet. */
+    static float bridgeGainFor(int vol, boolean muted) {
+        return muted ? 0f : bridgeGainFor(vol);
+    }
+
+    /** 2.5: mute just this side's direction. The people on this server stop being heard on the
+     *  other one; the bridge stays up and the other direction plays as it was. The volume and its
+     *  saved value are untouched, so unmuting comes back at the same level. */
+    public String setBridgeOutMuted(boolean muted) {
+        if (bridgeTo == null) return "There's no active bridge here.";
+        bridgeOutMuted = muted;
+        applyBridgeGain();
+        return null;
+    }
+
+    public boolean bridgeOutMuted() { return bridgeTo != null && bridgeOutMuted; }
+
+    private float bridgeGain() { return bridgeGainFor(bridgeVol, bridgeMuted || bridgeOutMuted); }
 
     private void applyBridgeGain() {
         float g = bridgeGain();
