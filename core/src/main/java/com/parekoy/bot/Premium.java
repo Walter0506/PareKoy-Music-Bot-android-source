@@ -149,8 +149,10 @@ public final class Premium {
     // this server's people, as they go out on the other server (on the other bot's player)
     private final java.util.concurrent.ConcurrentHashMap<Integer, LiveMix> bridgeOut = new java.util.concurrent.ConcurrentHashMap<>();
     private volatile Player bridgePlayer;
-    /** Python BotManager.BRIDGE_DEFAULT_VOLUME: every new Start Bridge begins at 20. */
-    public static final int BRIDGE_DEFAULT_VOLUME = 20;
+    /** Where a new Start Bridge begins. 20 (Python's BRIDGE_DEFAULT_VOLUME) is 0.256 on the volume
+     *  curve, about 12 dB below the source, so a fresh bridge played quieter than the server it came
+     *  from. 32 is the closest the integer curve gets to unity, and bridgeGainFor() makes it exact. */
+    public static final int BRIDGE_DEFAULT_VOLUME = 32;
     // 0.22: per bridge, like Python (both sides always hold the same values)
     private volatile int bridgeVol = BRIDGE_DEFAULT_VOLUME;   // Python's _listen_output_volume of a bridged bot
     private volatile boolean bridgeMuted;                      // Python bridge_muted
@@ -241,7 +243,15 @@ public final class Premium {
         return null;
     }
 
-    private float bridgeGain() { return bridgeMuted ? 0f : LiveMix.listenGain(bridgeVol); }
+    /** The gain a bridge applies at this volume. The curve is LiveMix's listen volume, divided by
+     *  its value at the default, so a brand new bridge is exactly unity: the music arriving on the
+     *  other server is at the same level as the source instead of about 12 dB down. Every other
+     *  volume keeps the same curve, only shifted by that one constant, so the slider feels the same. */
+    static float bridgeGainFor(int vol) {
+        return LiveMix.listenGain(vol) / LiveMix.listenGain(BRIDGE_DEFAULT_VOLUME);
+    }
+
+    private float bridgeGain() { return bridgeMuted ? 0f : bridgeGainFor(bridgeVol); }
 
     private void applyBridgeGain() {
         float g = bridgeGain();
