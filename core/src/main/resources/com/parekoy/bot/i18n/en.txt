@@ -1514,3 +1514,9 @@ yt-dlp worker output closed; songs will use one-off yt-dlp runs
 yt-dlp worker could not send the request in time; trying a one-off run
 
 New in 1.9.29: stopping cancels a song lookup in progress; slow server logins and channel joins time out clearly; playlist and saved settings are more reliable
+Volume: one level for the stream to the channel and for this phone's speaker.
+Volume
+DJ second search for {0} failed: {1}
+DJ: no title keyword for {0}; playing the slot's own search results
+DJ: nothing fresh in {0} outside the {1}h repeat window; reusing the oldest of them rather than silence
+DJ: every {0} track is inside the repeat window; continuing with the least recently played rather than stopping
