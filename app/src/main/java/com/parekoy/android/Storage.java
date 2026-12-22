@@ -74,6 +74,18 @@ final class Storage {
         }
     }
 
+    /** 2.6: the whole file as bytes. java.nio.file (Files.readAllBytes, File.toPath) only came with
+     *  Android 8, and calling it on Android 7 closes the app, so it is read with plain java.io. */
+    static byte[] readAllBytes(File f) throws java.io.IOException {
+        try (java.io.InputStream in = new java.io.FileInputStream(f)) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream((int) Math.max(256, Math.min(f.length(), 64L << 20)));
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        }
+    }
+
     static void copyFile(File src, File dst) throws java.io.IOException {
         try (java.io.InputStream in = new java.io.FileInputStream(src);
              java.io.OutputStream out = new java.io.FileOutputStream(dst)) {

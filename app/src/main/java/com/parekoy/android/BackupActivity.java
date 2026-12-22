@@ -62,7 +62,9 @@ public class BackupActivity extends Activity {
         root.addView(Ui.heading(this, getString(R.string.br_backup), 18));
         password = Ui.field(this, root, getString(R.string.br_password), getString(R.string.h_br_password), "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        password.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        // 2.6: setImportantForAutofill is only on Android 8 and newer (API 26); on Android 7 it
+        // threw NoSuchMethodError and this screen closed as soon as it opened.
+        if (Build.VERSION.SDK_INT >= 26) password.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         backup = Ui.button(this, getString(R.string.br_backup), null, v -> doBackup());
         backup.setLayoutParams(Ui.wide(this, 12));
         root.addView(backup);

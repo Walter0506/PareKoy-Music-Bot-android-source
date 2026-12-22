@@ -277,6 +277,9 @@ final class CrashLog {
     /** The run an exit record belongs to: from Android's record itself, else runs.txt by process
      *  id (the newest run with that id that had started by then). Null: not known (a version
      *  before 1.8 was running). */
+    // 2.6: an ApplicationExitInfo can only exist on Android 11 (API 30), and every caller
+    // of these helpers is behind an SDK_INT check, so the API 30 calls inside them are safe.
+    @android.annotation.SuppressLint("NewApi")
     static SessionLog.Run runOf(Context c, ApplicationExitInfo e) {
         try {
             byte[] s = e.getProcessStateSummary();
@@ -300,6 +303,7 @@ final class CrashLog {
     }
 
     /** "Parekoy 1.7 (170)": the version that was running when that process ended. */
+    @android.annotation.SuppressLint("NewApi")
     static String versionOf(Context c, ApplicationExitInfo e, PackageInfo pi) {
         SessionLog.Run r = runOf(c, e);
         if (r != null) return "Parekoy " + r.versionName + " (" + r.versionCode + ")";
@@ -330,16 +334,19 @@ final class CrashLog {
 
     /** Android 14 records a memory error that GWP-ASan caught while the app went on running as a
      *  native crash too, with this description. The app didn't close for it. */
+    @android.annotation.SuppressLint("NewApi")
     static boolean recoverable(ApplicationExitInfo e) {
         return e.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE && "recoverable_crash".equals(e.getDescription());
     }
 
+    @android.annotation.SuppressLint("NewApi")
     private static String kindOf(ApplicationExitInfo e, java.util.Map<ApplicationExitInfo, byte[]> traces) {
         if (e.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE && traces.containsKey(e)
                 && !Tombstone.whatCrashed(traces.get(e), e.getProcessName()).equals("app")) return FF_CRASH;
         return kindOf(e);
     }
 
+    @android.annotation.SuppressLint("NewApi")
     private static String kindOf(ApplicationExitInfo e) {
         if (e.getReason() == ApplicationExitInfo.REASON_ANR) return "Not responding";
         if (recoverable(e)) return "Memory error (the app kept running)";
@@ -418,6 +425,7 @@ final class CrashLog {
     static final String FF_CLOSING = "ffmpeg (the music decoder) crashed while closing \u2014 the app kept running";
     static final String FF_CRASH = "ffmpeg (the music decoder) crashed \u2014 the app kept running";
 
+    @android.annotation.SuppressLint("NewApi")
     private static byte[] readTrace(ApplicationExitInfo e) {
         try (InputStream in = e.getTraceInputStream()) {
             if (in == null) return null;
@@ -432,6 +440,7 @@ final class CrashLog {
     }
 
     /** "ffmpeg (...) crashed while closing — the app kept running: 10 times, 13:02 to 13:12, in Parekoy 1.8 (180)" */
+    @android.annotation.SuppressLint("NewApi")
     static String closingSummary(Context c, List<ApplicationExitInfo> list, PackageInfo pi) {
         long first = Long.MAX_VALUE, last = 0;
         java.util.LinkedHashSet<String> versions = new java.util.LinkedHashSet<>();
@@ -451,6 +460,7 @@ final class CrashLog {
         return b.toString();
     }
 
+    @android.annotation.SuppressLint("NewApi")
     private static void quietClosingReport(Context c, List<ApplicationExitInfo> list, byte[] trace, String line, PackageInfo pi) {
         ApplicationExitInfo e = list.get(0);
         StringBuilder d = new StringBuilder(line).append('\n');
@@ -465,6 +475,7 @@ final class CrashLog {
         write(c, "ffmpeg closing crash (the app kept running)", null, d.toString(), versionOf(c, e, pi), e.getTimestamp(), true);
     }
 
+    @android.annotation.SuppressLint("NewApi")
     private static File report(Context c, ApplicationExitInfo e, List<ApplicationExitInfo> more, PackageInfo pi,
                                java.util.Map<ApplicationExitInfo, byte[]> traces, String closingLine, boolean ffmpegOnly) {
         int why = e.getReason();

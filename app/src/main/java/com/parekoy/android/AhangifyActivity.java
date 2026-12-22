@@ -111,7 +111,7 @@ public class AhangifyActivity extends Activity {
             try {
                 java.io.File f = CookiesTxt.file(this);
                 if (!f.isFile()) throw new Exception(getString(R.string.ahangify_no_cookies));
-                String txt = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+                String txt = new String(Storage.readAllBytes(f), java.nio.charset.StandardCharsets.UTF_8);
                 java.util.Map<String, String> ck = Ahangify.cookiesFromTxt(txt);
                 if (ck.isEmpty()) throw new Exception(getString(R.string.ahangify_no_cookies));
                 msg = getString(R.string.ahangify_ok, Ahangify.useCookies(ck));

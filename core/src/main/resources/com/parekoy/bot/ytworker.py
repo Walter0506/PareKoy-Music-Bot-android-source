@@ -471,7 +471,12 @@ def resolve(q, nocache=False):
             return t
     live_hint = hint is not None and (hint.get("live_status") in ("is_live", "is_upcoming")
                                       or not hint.get("duration"))
-    if vid and not live_hint:
+    # 2.3: a retry (nocache) is asked for when the link just refused to play, so it must not go
+    # back to the same fast client that produced it: YouTube answers some videos' media URLs with
+    # 404 for the visionOS client, and the old code retried with exactly that client, so the retry
+    # failed the same way and the bot said "Server returned 404". A retry now uses yt-dlp's own
+    # clients only (with cookies first, then without).
+    if vid and not live_hint and not nocache:
         t = fast2(target, vid, hint)
         if t:
             cache_put(vid, t)
@@ -480,7 +485,8 @@ def resolve(q, nocache=False):
     cookie_err = None
     # 0.26: with cookies.txt, after the fast client (which can't use cookies) yt-dlp's own
     # clients run with the cookies first (members-only, age check), then without them.
-    for kind, ck in (("fast", False), ("full", True), ("full", False)):
+    kinds = (("full", True), ("full", False)) if nocache else (("fast", False), ("full", True), ("full", False))
+    for kind, ck in kinds:
         y = ydl(kind, ck)
         if y is None:
             continue

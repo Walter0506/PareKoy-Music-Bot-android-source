@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 1.5: plain http (no https).
-     blindtechno.com: the auto-updater reads http://blindtechno.com/parekoy/version.json and
-     downloads the APK from there.
      Everything else: radio stations are often plain http (the station check runs in the app), and
      the app's own small proxy for YouTube runs on 127.0.0.1, so plain http stays allowed for them
-     too, as it was with usesCleartextTraffic="true" in 1.4. -->
+     too, as it was with usesCleartextTraffic="true" in 1.4.
+     2.6: the blindtechno.com entry is gone. Nothing in the code has used it since the updater moved
+     to GitHub, and the base rule already allows the same traffic. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">blindtechno.com</domain>
-    </domain-config>
 </network-security-config>

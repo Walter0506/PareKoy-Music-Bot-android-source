@@ -203,10 +203,26 @@ final class AdultVideo {
         String value = s;
         for (int pass = 0; pass < 3; pass++) {
             String before = value;
-            value = ENTITY.matcher(value).replaceAll(m -> decodeEntity(m.group(1)));
+            value = decodeEntities(value);
             if (before.equals(value)) break;
         }
         return value;
+    }
+
+    /** 2.6: Matcher.replaceAll(Function) is only on Android 14 and newer (API 34), so on Android 7
+     *  to 13 every entity decode threw NoSuchMethodError and a search came back with an error
+     *  instead of titles. appendReplacement with a StringBuffer is on every Android version and
+     *  does the same thing (the StringBuilder form is API 34 too). quoteReplacement keeps a decoded
+     *  "$" or "\\" from being read as a group reference. */
+    private static String decodeEntities(String value) {
+        Matcher m = ENTITY.matcher(value);
+        if (!m.find()) return value;
+        StringBuffer out = new StringBuffer(value.length());
+        do {
+            m.appendReplacement(out, Matcher.quoteReplacement(decodeEntity(m.group(1))));
+        } while (m.find());
+        m.appendTail(out);
+        return out.toString();
     }
 
     private static String decodeEntity(String entity) {

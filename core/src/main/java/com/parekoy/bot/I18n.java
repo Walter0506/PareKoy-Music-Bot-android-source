@@ -344,7 +344,7 @@ public final class I18n {
     static void writeIfChanged(java.io.File f, String text) throws java.io.IOException {
         byte[] want = text.getBytes(StandardCharsets.UTF_8);
         if (f.isFile() && f.length() == want.length) {
-            byte[] have = java.nio.file.Files.readAllBytes(f.toPath());
+            byte[] have = Compat.readAllBytes(f); // 2.6: java.nio.file is not on Android 7
             if (java.util.Arrays.equals(have, want)) return;
         }
         java.io.File tmp = new java.io.File(f.getPath() + ".tmp");
