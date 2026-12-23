@@ -1119,9 +1119,19 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private final java.util.concurrent.locks.ReentrantReadWriteLock ttGate = new java.util.concurrent.locks.ReentrantReadWriteLock();
     private volatile boolean ttClosed;
 
+    /** 2.7: one gate for every call that touches TeamTalk's audio queue or its sound device. The
+     *  read lock above only keeps closeTeamTalk out; it is a SHARED lock, so two threads could be
+     *  inside insertAudioBlock at the same time, and the sound device could be closed while a
+     *  block was going in. The 2.6 crash (SIGSEGV inside opus_encode_native on the library's own
+     *  audio thread) is a fault in the prebuilt library, but this is the app-side window that can
+     *  reach it, so every such call is serialized on this one object from now on. */
+    final Object audioGate = new Object();
+
     @Override public boolean insert(int streamId, byte[] pcm, int frames) {
         if (ttClosed || !ttGate.readLock().tryLock()) return false;
-        try { return insertLocked(streamId, pcm, frames); } finally { ttGate.readLock().unlock(); }
+        try {
+            synchronized (audioGate) { return insertLocked(streamId, pcm, frames); }
+        } finally { ttGate.readLock().unlock(); }
     }
 
     private boolean insertLocked(int streamId, byte[] pcm, int frames) {

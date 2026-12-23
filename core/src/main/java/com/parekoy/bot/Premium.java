@@ -306,14 +306,20 @@ public final class Premium {
         try {
             if (need && !audioOn) {
                 // the virtual device: TeamTalk decodes for us, and nothing plays on its own
-                if (!tt.initSoundOutputDevice(SoundDeviceConstants.TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL))
+                // 2.7: opening or closing this device is serialized with insertAudioBlock, so the
+                // audio queue can never be fed while the device underneath it is being rebuilt
+                boolean opened;
+                synchronized (bot.audioGate) {
+                    opened = tt.initSoundOutputDevice(SoundDeviceConstants.TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL);
+                }
+                if (!opened)
                     bot.pfRef().log("Channel audio: could not open TeamTalk's virtual sound output (may already be open)");
                 audioOn = true;
                 bot.pfRef().log("Channel audio on");
             } else if (!need && audioOn) {
                 for (int uid : hearing) tt.enableAudioBlockEvent(uid, StreamType.STREAMTYPE_VOICE, false);
                 hearing.clear();
-                tt.closeSoundOutputDevice();
+                synchronized (bot.audioGate) { tt.closeSoundOutputDevice(); }
                 audioOn = false;
                 listenMix.clear();
                 dropBridgeOut();
@@ -355,7 +361,7 @@ public final class Premium {
         TeamTalkBase tt = bot.ttRef();
         try {
             for (int uid : hearing) tt.enableAudioBlockEvent(uid, StreamType.STREAMTYPE_VOICE, false);
-            tt.closeSoundOutputDevice();
+            synchronized (bot.audioGate) { tt.closeSoundOutputDevice(); }
         } catch (Throwable ignored) { }
         hearing.clear();
         audioOn = false;
@@ -433,7 +439,7 @@ public final class Premium {
             case ClientEvent.CLIENTEVENT_CMD_MYSELF_KICKED:
             case ClientEvent.CLIENTEVENT_CMD_MYSELF_LOGGEDOUT:
                 if (audioOn) {
-                    try { bot.ttRef().closeSoundOutputDevice(); } catch (Throwable ignored) { }
+                    try { synchronized (bot.audioGate) { bot.ttRef().closeSoundOutputDevice(); } } catch (Throwable ignored) { }
                     audioOn = false;
                 }
                 hearing.clear();
