@@ -55,18 +55,29 @@ android {
                 throw new GradleException("Parekoy's signing key is missing: " + ks
                         + ". Put debug.keystore back in the signing folder (from the source zip or your backup).")
             }
-            def info = [storePassword: 'android', keyAlias: 'androiddebugkey', keyPassword: 'android']
+            // 2.8: the passwords come only from signing/keystore-passwords.txt, which is not in
+            // the repository. There are deliberately no fallback values: a fallback that is also
+            // the real password publishes it. A missing file, or a file without all three lines,
+            // fails the build instead of signing with a guess.
             def pw = rootProject.file('signing/keystore-passwords.txt')
-            if (pw.isFile()) {
-                pw.eachLine('UTF-8') { line ->
-                    def m = line =~ /^\s*(Keystore password|Key alias|Key password)\s*:\s*(\S.*?)\s*$/
-                    if (m.find()) {
-                        def k = m.group(1)
-                        def v = m.group(2)
-                        if (k == 'Keystore password') info.storePassword = v
-                        else if (k == 'Key alias') info.keyAlias = v
-                        else info.keyPassword = v
-                    }
+            if (!pw.isFile()) {
+                throw new GradleException("Parekoy's signing passwords are missing: " + pw
+                        + ". That file is not kept in the repository; restore it from your backup.")
+            }
+            def info = [storePassword: null, keyAlias: null, keyPassword: null]
+            pw.eachLine('UTF-8') { line ->
+                def m = line =~ /^\s*(Keystore password|Key alias|Key password)\s*:\s*(\S.*?)\s*$/
+                if (m.find()) {
+                    def k = m.group(1)
+                    def v = m.group(2)
+                    if (k == 'Keystore password') info.storePassword = v
+                    else if (k == 'Key alias') info.keyAlias = v
+                    else info.keyPassword = v
+                }
+            }
+            ['storePassword', 'keyAlias', 'keyPassword'].each { k ->
+                if (!info[k]) {
+                    throw new GradleException("Parekoy's signing passwords file has no \"" + k + "\" line: " + pw)
                 }
             }
             storeFile ks
