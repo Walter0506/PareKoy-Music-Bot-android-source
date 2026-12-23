@@ -6,6 +6,33 @@ playback from YouTube, Aparat, Ahangify, Bilibili and radio streams through
 yt-dlp, downloads to MP3, playlists, an equalizer, and backup/restore of its
 settings. ffmpeg decodes the audio and TeamTalk carries it to the server.
 
+## Features
+
+The app also has two operator screens: Premium Feature and Merge Server (Bridge).
+
+**Premium Feature** holds three tools:
+
+- **Listen Mode** plays the bot's channel through the phone's speaker, so you can
+  hear the room the bot is in. Each person is mixed separately, the volume follows
+  the stream volume, and listening continues after you leave the screen.
+- **Mic Talk-Through** sends the phone's microphone into the bot's channel, with
+  its own gain control, so you can speak to the channel from the phone.
+- **Full Server View** shows the server's channels and users as people come and go,
+  with follow, move, kick, jail, voice, private message, file upload and broadcast
+  message, a message box with its history, and "Announce user activity", which
+  reads arrivals and departures out loud through the screen reader.
+
+**Merge Server (Bridge)** joins two running servers into one two-way voice
+conversation. Pick Server A and Server B, then Start Bridge. Bridge volume sets
+the level of the audio crossing the bridge. Mute Bridge silences both directions;
+Mute Server A and Mute Server B silence one direction each, so the people on
+Server A are no longer heard on Server B, or the reverse, while the other side
+keeps playing. Both servers must be connected before you start, and a server can
+be in one bridge at a time.
+
+Both features are enabled by values supplied at release time, so a plain clone of
+this repository does not have them.
+
 ## Before you build
 
 - **JDK 17.** The build is tested with Temurin 17.0.21. Newer JDKs are not tested.
