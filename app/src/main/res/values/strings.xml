@@ -169,6 +169,10 @@
     <string name="update_ytdlp">Update yt-dlp</string>
     <string name="about_title">About Parekoy Music Bot</string>
     <string name="version_line">Version %1$s</string>
+    <!-- 2.9: the source code link on the About screen, next to the version -->
+    <string name="about_source">Source code on GitHub</string>
+    <string name="about_source_desc">Source code. Opens the Parekoy Music Bot for Android source code on GitHub in your browser.</string>
+    <string name="about_source_no_browser">No browser on this phone to open the link.</string>
     <string name="close">Close</string>
     <string name="ok">OK</string>
     <string name="copy_log">Copy log</string>

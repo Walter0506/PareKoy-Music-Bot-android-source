@@ -953,6 +953,19 @@ public class MainActivity extends Activity implements BotManager.Listener {
         TextView version = Ui.text(this, getString(R.string.version_line, ParekoyBot.VERSION));
         version.setId(R.id.about_version);
         box.addView(version);
+        // 2.9: where the source code is, next to the version. One focus stop, underlined, 48 dp,
+        // and a spoken label that says what it opens: a bare URL reads as gibberish in TalkBack.
+        TextView source = Ui.text(this, getString(R.string.about_source));
+        source.setTextColor(Ui.LINK);
+        source.setPaintFlags(source.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+        source.setFocusable(true);
+        source.setClickable(true);
+        source.setMinHeight(Ui.dp(this, 48));
+        source.setGravity(Gravity.CENTER_VERTICAL);
+        source.setContentDescription(getString(R.string.about_source_desc));
+        source.setLayoutParams(Ui.wide(this, 4));
+        source.setOnClickListener(v -> openSource());
+        box.addView(source);
         TextView credits = Ui.text(this, getString(R.string.credits));
         credits.setTypeface(Typeface.DEFAULT_BOLD);
         credits.setLayoutParams(Ui.wide(this, 16));
@@ -977,6 +990,17 @@ public class MainActivity extends Activity implements BotManager.Listener {
 
     /** For the tests. */
     Extras.TapCounter aboutTaps;
+
+    /** 2.9: the source code link on the About screen. */
+    static final String SOURCE_URL = "https://github.com/Walter0506/PareKoy-Music-Bot-android-source";
+
+    private void openSource() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL)));
+        } catch (Exception e) {
+            Ui.toast(this, getString(R.string.about_source_no_browser), Toast.LENGTH_LONG).show();
+        }
+    }
 
     // ---------------------------------------------------------------- 0.21 extras (hidden until unlocked)
 

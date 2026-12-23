@@ -25,6 +25,9 @@ final class Ui {
     /** Server status colours, always with words and a symbol beside them, never colour alone.
      *  Each is at least 7:1 on white. */
     static final int GREEN = 0xFF1B5E20, AMBER = 0xFF7A4100, RED = 0xFFB71C1C, GREY = 0xFF424242;
+    /** 2.9: the one link on the About screen (about 6.5:1 on white), underlined as well, so it
+     *  never relies on colour alone. */
+    static final int LINK = 0xFF0B57D0;
 
     /** 1.5: a visible label for a field (16 sp, bold). */
     static TextView label(Context c, String text) {
