@@ -80,7 +80,9 @@ if it is missing or incomplete. There are no fallback values.
 # 1. Point the build at your Android SDK (local.properties is gitignored)
 echo "sdk.dir=/path/to/android-sdk" > local.properties
 
-# 2. Build
+# 2. Substitute the two feature hashes (see below)
+
+# 3. Build
 ./gradlew assembleRelease
 ```
 
@@ -95,17 +97,26 @@ the source tree, so it fails while the placeholders below are still in place.
 
 ### The placeholders in `Extras.java`
 
-`app/src/main/java/com/parekoy/android/Extras.java` ships with two placeholder
-strings where the release build substitutes real values:
+`app/src/main/java/com/parekoy/android/Extras.java` ships with:
 
 ```java
 private static final String H_A = "REPLACED-AT-RESTORE-TIME";
 private static final String H_B = "REPLACED-AT-RESTORE-TIME";
 ```
 
-The real values are not in the repository and are not published. A plain clone
-builds and runs, but those two features cannot be unlocked. The hard-coded-strings
-unit test fails while the placeholders are in place.
+These are `sha256("pk21:" + password)` for the two feature passwords: Premium
+Feature (Listen Mode, microphone, full server view) and Merge Server (bridge).
+The real values are not in the repository, so a plain clone builds an app where
+those two features can never be unlocked — the app compiles and runs, but no
+password matches the placeholder.
+
+To build one that unlocks them, replace both strings with your own hashes
+before building, and do not commit them:
+
+```bash
+printf 'pk21:%s' 'your premium password' | sha256sum
+printf 'pk21:%s' 'your merge password'   | sha256sum
+```
 
 ## Layout
 
