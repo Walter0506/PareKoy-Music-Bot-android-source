@@ -25,15 +25,24 @@ public final class AppUpdate {
     /** The newest release in GITHUB_REPO. Errors (no internet, GitHub's limit of 60 checks an hour,
      *  no release yet, no APK in it) are thrown as one short reason; the app logs it and says nothing. */
     public static Info fetchLatest() throws Exception {
-        return fetchLatest(GITHUB_REPO);
+        return fetchLatest(GITHUB_REPO, null);
+    }
+
+    /** 2.8: abis is Build.SUPPORTED_ABIS, or null when the caller cannot know (the tests). */
+    public static Info fetchLatest(String[] abis) throws Exception {
+        return fetchLatest(GITHUB_REPO, abis);
     }
 
     static Info fetchLatest(String repo) throws Exception {
+        return fetchLatest(repo, null);
+    }
+
+    static Info fetchLatest(String repo, String[] abis) throws Exception {
         String r = repo == null ? "" : repo.trim().replaceFirst("^https?://(www\\.)?github\\.com/", "")
                 .replaceFirst("(?i)\\.git$", "").replaceAll("/+$", "").replaceFirst("/releases.*$", "");
         if (!r.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) throw new Exception("no update repository is set");
         int k = r.indexOf('/');
-        return fromGitHub(r.substring(0, k), r.substring(k + 1));
+        return fromGitHub(r.substring(0, k), r.substring(k + 1), abis);
     }
 
     public static final class Info {
@@ -51,7 +60,7 @@ public final class AppUpdate {
         String a = address.trim();
         java.util.regex.Matcher gh = java.util.regex.Pattern
                 .compile("^https?://(?:www\\.)?github\\.com/([^/]+)/([^/#?]+?)(?:\\.git)?/?(?:releases.*)?$").matcher(a);
-        if (gh.matches()) return fromGitHub(gh.group(1), gh.group(2));
+        if (gh.matches()) return fromGitHub(gh.group(1), gh.group(2), null);
         String low = a.toLowerCase(java.util.Locale.ROOT);
         if (low.endsWith(".apk") || low.contains("gofile.io/"))
             throw new Exception("an APK or Gofile link can't say which version it is; host a version.json next to the APK");
@@ -83,7 +92,7 @@ public final class AppUpdate {
         return i;
     }
 
-    private static Info fromGitHub(String owner, String repo) throws Exception {
+    private static Info fromGitHub(String owner, String repo, String[] abis) throws Exception {
         String api = "https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest";
         String body;
         try {
@@ -104,19 +113,50 @@ public final class AppUpdate {
         if (i.version.isEmpty()) throw new Exception("the latest GitHub release has no version in its tag or name");
         i.changelog = str(m.get("body")).trim();
         Object assets = m.get("assets");
-        if (assets instanceof List) for (Object x : (List<?>) assets) {
-            if (!(x instanceof Map)) continue;
-            Map<?, ?> as = (Map<?, ?>) x;
-            if (str(as.get("name")).toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) {
-                i.apkUrl = str(as.get("browser_download_url"));
-                i.size = as.get("size") instanceof Number ? ((Number) as.get("size")).longValue() : 0;
-                String dg = str(as.get("digest"));
-                if (dg.startsWith("sha256:")) i.sha256 = dg.substring(7).toLowerCase(java.util.Locale.ROOT);
-                break;
-            }
-        }
+        Map<?, ?> chosen = pickApk(assets, abis);
+        if (chosen == null) throw new Exception("the latest GitHub release has no .apk file for this phone");
+        i.apkUrl = str(chosen.get("browser_download_url"));
+        i.size = chosen.get("size") instanceof Number ? ((Number) chosen.get("size")).longValue() : 0;
+        String dg = str(chosen.get("digest"));
+        if (dg.startsWith("sha256:")) i.sha256 = dg.substring(7).toLowerCase(java.util.Locale.ROOT);
         if (i.apkUrl.isEmpty()) throw new Exception("the latest GitHub release has no .apk file");
         return i;
+    }
+
+    /** 2.8: which .apk to download when a release carries one per ABI plus a universal one.
+     *  The convention is Parekoy-&lt;version&gt;-arm64-v8a.apk, Parekoy-&lt;version&gt;-armeabi-v7a.apk and
+     *  Parekoy-&lt;version&gt;-universal.apk. An older release with one APK that has no ABI in its
+     *  name counts as universal, so the first split-aware release still updates a 2.7 phone.
+     *  Order: this phone's ABI, then universal, then a name with no ABI in it. The other ABI's
+     *  APK is never picked - no update is better than an APK the phone cannot run. */
+    static Map<?, ?> pickApk(Object assets, String[] abis) {
+        if (!(assets instanceof List)) return null;
+        java.util.List<Map<?, ?>> apks = new java.util.ArrayList<>();
+        for (Object x : (List<?>) assets) {
+            if (!(x instanceof Map)) continue;
+            Map<?, ?> as = (Map<?, ?>) x;
+            if (str(as.get("name")).toLowerCase(java.util.Locale.ROOT).endsWith(".apk")) apks.add(as);
+        }
+        if (apks.isEmpty()) return null;
+        String want = abiFor(abis);
+        Map<?, ?> universal = null, nameless = null;
+        for (Map<?, ?> as : apks) {
+            String n = str(as.get("name")).toLowerCase(java.util.Locale.ROOT);
+            if (!want.isEmpty() && n.contains(want)) return as;
+            if (n.contains("universal")) { if (universal == null) universal = as; continue; }
+            if (!n.contains("arm64-v8a") && !n.contains("armeabi-v7a") && nameless == null) nameless = as;
+        }
+        if (universal != null) return universal;
+        return nameless;
+    }
+
+    /** The ABI to look for, in Build.SUPPORTED_ABIS order: a 64-bit phone takes arm64. */
+    static String abiFor(String[] abis) {
+        if (abis != null) for (String a : abis) {
+            if ("arm64-v8a".equals(a)) return "arm64-v8a";
+            if ("armeabi-v7a".equals(a) || "armeabi".equals(a)) return "armeabi-v7a";
+        }
+        return "";
     }
 
     /** 1.9.1: the repository has no release yet (no update). */

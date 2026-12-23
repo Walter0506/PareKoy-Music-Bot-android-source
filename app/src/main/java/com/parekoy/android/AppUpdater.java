@@ -63,7 +63,8 @@ final class AppUpdater {
         final Context app = a.getApplicationContext();
         new Thread(() -> {
             try {
-                AppUpdate.Info i = AppUpdate.fetchLatest();   // 1.9.1: GitHub releases only
+                // 2.8: a release may carry one APK per ABI plus a universal one; pick this phone's
+                AppUpdate.Info i = AppUpdate.fetchLatest(Build.SUPPORTED_ABIS);
                 PackageInfo me = app.getPackageManager().getPackageInfo(app.getPackageName(), 0);
                 int myCode = Build.VERSION.SDK_INT >= 28 ? (int) me.getLongVersionCode() : me.versionCode;
                 boolean newer = AppUpdate.newer(i, me.versionName, myCode);

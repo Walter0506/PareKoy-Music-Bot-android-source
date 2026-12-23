@@ -10,14 +10,29 @@ android {
         applicationId 'com.parekoy.android'
         minSdk 24
         targetSdk 35
-        versionCode 245
-        versionName '2.7'
+        versionCode 246
+        versionName '2.8'
         // 1.9.1: English is the only built-in language (others are files in the language folder),
         // so the libraries' own translations are left out too
         resourceConfigurations += ['en']
         ndk {
             // 0.24: one APK for 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) ARM phones.
             abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    // 2.8: one APK per ABI as well as the universal one, so a phone downloads about 60 to 69 MB
+    // instead of 115 MB. The per-ABI APKs keep the same versionCode and versionName as the
+    // universal one - no versionCode override - because the update check compares versionCode
+    // and a phone must be able to move between variants. The updater picks the asset that fits
+    // the phone (AppUpdater/AppUpdate.pickApk), and a release with only the universal APK still
+    // updates every phone.
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a'
+            universalApk true
         }
     }
 
