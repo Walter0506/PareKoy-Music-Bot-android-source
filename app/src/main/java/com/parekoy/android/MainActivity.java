@@ -83,6 +83,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
         super.onCreate(savedInstanceState);
         shownLang = Lang.code(this);
         manager = BotManager.get(this);
+        manager.addYtDlpPrompt(ytDlpPromptListener);   // 2.11: the update prompt, if one is out
         setTitle(R.string.app_name);
 
         LinearLayout screen = new LinearLayout(this);
@@ -937,6 +938,42 @@ public class MainActivity extends Activity implements BotManager.Listener {
                 new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(exitProcess, 400);
             });
         }, "parekoy-exit").start();
+    }
+
+    // ---------------------------------------------------------------- 2.11: yt-dlp update prompt
+
+    /** For the tests. */
+    AlertDialog ytDlpPrompt;
+    private boolean ytDlpPromptShown;
+
+    private final BotManager.YtDlpPrompt ytDlpPromptListener = this::ytDlpUpdateAvailable;
+
+    @Override
+    protected void onDestroy() {
+        manager.removeYtDlpPrompt(ytDlpPromptListener);
+        super.onDestroy();
+    }
+
+    /**
+     * 2.11: opening the app asks GitHub which yt-dlp the user's channel has, and when it is newer
+     * than the one on the phone this asks whether to update. Update now runs the updater that is
+     * already on the Update yt-dlp screen; Later closes it and the next start asks again.
+     */
+    void ytDlpUpdateAvailable(String installed, String newest, YtDlpUpdater.Channel channel) {
+        if (isFinishing() || ytDlpPromptShown) return;
+        if (ytDlpPrompt != null && ytDlpPrompt.isShowing()) return;
+        // One dialog at a time: a crash report or the memory note has the screen.
+        if (crashDialog != null && crashDialog.isShowing()) return;
+        if (ramDialog != null && ramDialog.isShowing()) return;
+        ytDlpPromptShown = true;
+        String ch = getString(channel == YtDlpUpdater.Channel.NIGHTLY ? R.string.ytdlp_nightly : R.string.ytdlp_stable);
+        ytDlpPrompt = new Ui.Dialog(this)
+                .setTitle(R.string.ytdlp_new_title)
+                .setMessage(getString(R.string.ytdlp_new_message, installed, newest, ch))
+                .setPositiveButton(R.string.ytdlp_update_now, (d, w) -> showUpdate())
+                .setNegativeButton(R.string.ytdlp_later, null)
+                .show();
+        focusMessage(ytDlpPrompt);
     }
 
     // ---------------------------------------------------------------- About
