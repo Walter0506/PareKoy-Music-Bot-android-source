@@ -56,6 +56,7 @@ public final class StreamSites {
         if (host.endsWith("hearthis.at")) return "HearThis.at";
         if (host.endsWith("jamendo.com")) return "Jamendo";
         if (host.endsWith("vimeo.com")) return "Vimeo";
+        if (host.equals("drive.google.com") || host.equals("docs.google.com")) return "Google Drive";
         return "Link";
     }
 
@@ -77,6 +78,10 @@ public final class StreamSites {
         if (host.endsWith("archive.org")) return path.startsWith("/details/") || path.startsWith("/embed/");
         if (host.endsWith("jamendo.com")) return path.contains("/album/");
         if (host.endsWith("vimeo.com")) return path.contains("/album/") || path.contains("/showcase/");
+        // 2.14: a public Google Drive folder is a list of files, so it queues like an album. A
+        // single Drive file (/file/d/<id>) is one track and plays on its own.
+        if (host.equals("drive.google.com") || host.equals("docs.google.com"))
+            return path.contains("/drive/folders/");
         return false;
     }
 

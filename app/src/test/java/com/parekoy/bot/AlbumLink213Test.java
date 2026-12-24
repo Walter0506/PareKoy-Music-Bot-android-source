@@ -61,11 +61,21 @@ public class AlbumLink213Test {
     }
 
     @Test
+    public void googleDriveFoldersQueueAndSingleFilesDoNot() {
+        assertTrue(StreamSites.isAlbumLink("https://drive.google.com/drive/folders/1dQ4sx0-__Nvg65rxTSgQrl7VyW_FZ9QI"));
+        assertTrue(StreamSites.isAlbumLink("https://docs.google.com/drive/folders/abc123"));
+        assertFalse("a single Drive file is one track",
+                StreamSites.isAlbumLink("https://drive.google.com/file/d/0ByeS4oOUV-49Zzh4R1J6R09zazQ/view"));
+        assertFalse(StreamSites.isAlbumLink("https://drive.google.com/uc?export=download&id=0ByeS4oOUV-49Zzh4R1J6R09zazQ"));
+    }
+
+    @Test
     public void theFourNewSitesAreNamedForTheLogAndTheTrack() {
         assertEquals("Internet Archive", StreamSites.siteNameFor("https://archive.org/details/x"));
         assertEquals("HearThis.at", StreamSites.siteNameFor("https://hearthis.at/moofi/dr-kreep"));
         assertEquals("Jamendo", StreamSites.siteNameFor("https://www.jamendo.com/album/1/x"));
         assertEquals("Vimeo", StreamSites.siteNameFor("https://vimeo.com/119195465"));
+        assertEquals("Google Drive", StreamSites.siteNameFor("https://drive.google.com/file/d/abc123"));
     }
 
     @Test

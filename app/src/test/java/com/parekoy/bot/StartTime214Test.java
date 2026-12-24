@@ -42,6 +42,9 @@ public class StartTime214Test {
         at(0, "https://vimeo.com/119195465?t=90");
         at(0, "https://soundcloud.com/artist/track?t=90");
         at(0, "https://archive.org/details/x?t=90");
+        // a Drive link never carries a start point, file or folder
+        at(0, "https://drive.google.com/file/d/0ByeS4oOUV-49Zzh4R1J6R09zazQ/view?t=90");
+        at(0, "https://drive.google.com/drive/folders/1dQ4sx0-__Nvg65rxTSgQrl7VyW_FZ9QI?t=90");
     }
 
     @Test
