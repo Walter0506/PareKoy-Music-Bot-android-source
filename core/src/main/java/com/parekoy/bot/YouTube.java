@@ -175,9 +175,14 @@ public final class YouTube {
         public final int duration;
         /** 0.9: the uploader's channel, which stands in for the artist when matching songs by name. */
         public final String channel;
-        MixEntry(String id, String title, int duration) { this(id, title, duration, ""); }
-        MixEntry(String id, String title, int duration, String channel) {
-            this.id = id; this.title = title; this.duration = duration; this.channel = channel == null ? "" : channel;
+        /** 2.12: the page yt-dlp gave for the entry (SoundCloud's permalink), when it gave one. */
+        public final String url;
+        MixEntry(String id, String title, int duration) { this(id, title, duration, "", null); }
+        MixEntry(String id, String title, int duration, String channel) { this(id, title, duration, channel, null); }
+        MixEntry(String id, String title, int duration, String channel, String url) {
+            this.id = id; this.title = title; this.duration = duration;
+            this.channel = channel == null ? "" : channel;
+            this.url = url == null || "NA".equals(url) || url.trim().isEmpty() ? null : url.trim();
         }
     }
 
@@ -261,7 +266,13 @@ public final class YouTube {
         return listRaw(pf, url, n);
     }
 
-    private static List<MixEntry> listRaw(Platform pf, String url, int n) throws Exception {
+    /** 2.12: any yt-dlp target as a list of results: a search key such as scsearch10:words, or a
+     *  search page link such as Dailymotion's. The same call the mix and the playlists use. */
+    public static List<MixEntry> searchTarget(Platform pf, String target, int n) throws Exception {
+        return listRaw(pf, target, n);
+    }
+
+    static List<MixEntry> listRaw(Platform pf, String url, int n) throws Exception {
         String raw = null;
         YtWorker w = YtWorker.get(pf);
         if (w != null) {
@@ -278,7 +289,8 @@ public final class YouTube {
         if (raw == null) {
             Platform.Result r = pf.runYtDlp(new ArrayList<>(Arrays.asList(
                     "--flat-playlist", "--yes-playlist", "--playlist-end", String.valueOf(n), "--no-warnings", "--quiet",
-                    "--encoding", "utf-8", "--print", "%(id)s\t%(title)s\t%(duration)s\t%(channel,uploader)s", url)));
+                    "--encoding", "utf-8", "--print",
+                    "%(id)s\t%(title)s\t%(duration)s\t%(channel,uploader)s\t%(webpage_url,url)s", url)));
             if (r.out.trim().isEmpty()) throw new Exception(shortError(r.err).isEmpty() ? "nothing found" : shortError(r.err));
             raw = r.out;
         }
@@ -289,7 +301,8 @@ public final class YouTube {
             int d = 0;
             try { d = (int) Double.parseDouble(f.length > 2 ? f[2] : "0"); } catch (Exception ignored) { }
             String ch = f.length > 3 && !"NA".equals(f[3]) ? f[3] : "";
-            out.add(new MixEntry(f[0].trim(), f[1], d, ch));
+            String page = f.length > 4 ? f[4] : null;
+            out.add(new MixEntry(f[0].trim(), f[1], d, ch, page));
         }
         return out;
     }

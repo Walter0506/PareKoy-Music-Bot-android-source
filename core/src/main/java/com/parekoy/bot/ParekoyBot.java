@@ -299,6 +299,11 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     // il: the Bilibili.tv results being played (n moves along them), like Python's search_results
     private List<Bilibili.Result> biliList;
     private int biliIndex;
+    // 2.12: the SoundCloud and Dailymotion results being played (nn and bb move along them)
+    private List<YouTube.MixEntry> scList;
+    private int scIndex;
+    private List<YouTube.MixEntry> dmList;
+    private int dmIndex;
     private List<Aparat.Result> apList;      // 1.3: ap's results, for nn and bb
     private List<Filo.Result> flList;        // 1.9: fl's results, for nn and bb
     private int flIndex;
@@ -2095,6 +2100,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if ("ap".equals(lastSearch) && apList != null && !apList.isEmpty()) { apStep(-1, nick, reply); return; }
                 if ("fl".equals(lastSearch) && flList != null && !flList.isEmpty()) { flStep(-1, nick, reply); return; }
                 if ("ah".equals(lastSearch) && ahList != null && !ahList.isEmpty()) { ahStep(-1, nick, reply); return; }
+                if ("sc".equals(lastSearch) && scList != null && !scList.isEmpty()) { streamStep(StreamSites.Site.SOUNDCLOUD, -1, nick, reply); return; }
+                if ("dm".equals(lastSearch) && dmList != null && !dmList.isEmpty()) { streamStep(StreamSites.Site.DAILYMOTION, -1, nick, reply); return; }
                 if ("adult".equals(lastSearch) && adultList != null && !adultList.isEmpty()) { adultStep(-1, nick, reply); return; }
                 searchStep(-1, nick, reply);
                 return;
@@ -2106,6 +2113,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if ("ap".equals(lastSearch) && apList != null && !apList.isEmpty()) { apStep(1, nick, reply); return; }
                 if ("fl".equals(lastSearch) && flList != null && !flList.isEmpty()) { flStep(1, nick, reply); return; }
                 if ("ah".equals(lastSearch) && ahList != null && !ahList.isEmpty()) { ahStep(1, nick, reply); return; }
+                if ("sc".equals(lastSearch) && scList != null && !scList.isEmpty()) { streamStep(StreamSites.Site.SOUNDCLOUD, 1, nick, reply); return; }
+                if ("dm".equals(lastSearch) && dmList != null && !dmList.isEmpty()) { streamStep(StreamSites.Site.DAILYMOTION, 1, nick, reply); return; }
                 if ("adult".equals(lastSearch) && adultList != null && !adultList.isEmpty()) { adultStep(1, nick, reply); return; }
                 searchStep(1, nick, reply);
                 return;
@@ -2156,6 +2165,12 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             case "il": case "bili":
                 if (arg.isEmpty()) { reply.say("Usage: bili <url or search>"); return; }
                 cmdBili(arg, nick, reply);
+                return;
+            case "sc": case "soundcloud":
+                cmdStreamSite(StreamSites.Site.SOUNDCLOUD, arg, nick, reply);
+                return;
+            case "dm": case "dailymotion":
+                cmdStreamSite(StreamSites.Site.DAILYMOTION, arg, nick, reply);
                 return;
             case "ah": case "ahangify":
                 // 1.4: Ahangify with the account saved on the phone
@@ -2847,7 +2862,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private static final java.util.Set<String> KNOWN_CMDS = new java.util.HashSet<>(java.util.Arrays.asList(
             "p", "play", "q", "queue", "n", "next", "s", "stop", "un", "autoplay", "v", "volume", "rf", "radio",
             "cm", "cn", "bm", "setmotd", "cl",
-            "dl", "download", "fw", "follow", "h", "help", "ch", "changes", "gs", "dj", "il", "bili", "xn", "xnxx", "ph", "pornhub", "ap", "aparat", "apm", "aparatmusic", "ah", "ahangify", "pl", "playlist", "ad", "add", "pln",
+            "dl", "download", "fw", "follow", "h", "help", "ch", "changes", "gs", "dj", "il", "bili", "xn", "xnxx", "ph", "pornhub", "ap", "aparat", "apm", "aparatmusic", "ah", "ahangify", "sc", "soundcloud", "dm", "dailymotion", "pl", "playlist", "ad", "add", "pln",
             "del", "glp", "dlp", "gl", "getlink", "cr", "credits", "about", "st", "cs", "status", "np",
             "lock", "unlock", "rs", "soft_restart", "u", "url",
             "pq", "play_queue", "qd", "queue_delete", "m", "mode", "sh", "shuffle", "xf", "crossfade", "b", "prev",
@@ -4340,6 +4355,70 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         adultIndex = (((adultIndex + step) % n) + n) % n;
         reply.say(step > 0 ? "\u23ED Next result." : "\u23EE Previous result.");
         playAdultVideo(nick, reply);
+    }
+
+    // ------------------------------------------------------------------ sc, dm (2.12: SoundCloud, Dailymotion)
+
+    /** sc <words> and dm <words>: search SoundCloud or Dailymotion and play the first result;
+     *  nn and bb move through the rest, like il and ap. A link from the same site plays at once. */
+    private void cmdStreamSite(StreamSites.Site site, String arg, String nick, Replier reply) {
+        String link = StreamSites.link(site, arg);
+        if (link != null) {
+            if (site == StreamSites.Site.SOUNDCLOUD) scList = null; else dmList = null;
+            Track req = Track.request(link, nick);
+            req.source = site.label;
+            if (linkViaU) saveInterrupted();
+            pmPlayNow(req);
+            playItem(req, reply, true);
+            return;
+        }
+        if (isLink(arg)) { reply.say("That isn't a " + site.label + " link. Use u <link> for other sites."); return; }
+        if (arg.trim().isEmpty()) { reply.say("Usage: " + site.key + " <words>"); return; }
+        pf.log(site.label + " search: " + arg);
+        reply.say("\uD83D\uDD0E Searching " + site.label + "...");
+        lookups.submit(() -> {
+            List<YouTube.MixEntry> res = null;
+            String err = null;
+            try {
+                res = YouTube.searchTarget(pf, StreamSites.searchTarget(site, arg), 10);
+            } catch (Throwable e) {
+                err = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            final List<YouTube.MixEntry> r = res;
+            final String e2 = err;
+            post(() -> {
+                if (e2 != null) { pf.log(site.label + " search failed: " + e2); reply.say(site.label + " Error: " + e2); return; }
+                if (r == null || r.isEmpty()) { reply.say("No results found on " + site.label); return; }
+                pf.log(site.label + ": " + r.size() + " results");
+                if (site == StreamSites.Site.SOUNDCLOUD) { scList = r; scIndex = 0; } else { dmList = r; dmIndex = 0; }
+                playStreamSite(site, nick, reply);
+            });
+        });
+    }
+
+    private void playStreamSite(StreamSites.Site site, String nick, Replier reply) {
+        boolean sc = site == StreamSites.Site.SOUNDCLOUD;
+        List<YouTube.MixEntry> list = sc ? scList : dmList;
+        YouTube.MixEntry e = list.get(sc ? scIndex : dmIndex);
+        // SoundCloud's id is a number, not a page: the entry's own URL is what plays it.
+        String url = e.url != null ? e.url
+                : sc ? e.id : "https://www.dailymotion.com/video/" + e.id;
+        Track req = Track.request(url, nick);
+        req.title = e.title;
+        req.source = site.label;
+        req.announce = "Now Playing: " + e.title;
+        lastSearch = site.key;
+        pmPlayNow(req);
+        playItem(req, reply, false);
+    }
+
+    private void streamStep(StreamSites.Site site, int step, String nick, Replier reply) {
+        boolean sc = site == StreamSites.Site.SOUNDCLOUD;
+        int n = (sc ? scList : dmList).size();
+        if (sc) scIndex = (((scIndex + step) % n) + n) % n;
+        else dmIndex = (((dmIndex + step) % n) + n) % n;
+        reply.say(step > 0 ? "\u23ED Next song." : "\u23EE Previous song.");
+        playStreamSite(site, nick, reply);
     }
 
     // ------------------------------------------------------------------ il (Bilibili.tv)
@@ -5862,6 +5941,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 + "ap <search or Aparat link> - search and play Aparat videos, like YouTube (Persian or English words); nn and bb go through the results (aparat works too)\n"
                 + "apm <search or Aparat Music link> - search and play songs from Aparat Music; nn and bb go through the results (aparatmusic works too)\n"
                 + "fl <search or Filo link> - search and play Filo videos (ifilo.net; Persian or English words); nn and bb go through the results (filo works too)\n"
+                + "sc <search or SoundCloud link> - search and play SoundCloud tracks; nn and bb go through the results (soundcloud works too)\n"
+                + "dm <search or Dailymotion link> - search and play Dailymotion videos; nn and bb go through the results (dailymotion works too)\n"
                 + "ah <search or Ahangify link> - play full songs from Ahangify (needs an Ahangify account on the phone: More options, Ahangify account); nn and bb go through the results (ahangify works too)\n"
                 + "pl - list playlists; pl <number> plays one\n"
                 + "ad - add the song that's playing to a playlist\n"
