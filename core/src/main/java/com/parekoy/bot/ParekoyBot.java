@@ -52,9 +52,22 @@ import java.util.concurrent.Executors;
 public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
 
     public static final String VERSION = "1.9.29";
+    /** 2.15: what the app tells the user and other people it is. The Android app sets this to its
+     *  own version at startup (the one the launcher and the update check use), so the About screen,
+     *  the log and the TeamTalk client name can never drift from the installed app. The desktop
+     *  test keeps the core's own version. */
+    private static volatile String appVersion = VERSION;
+
+    public static void setAppVersion(String v) {
+        if (v != null && v.trim().length() > 0) appVersion = v.trim();
+    }
+
+    /** The version to show a person: the app's, or the core's on the desktop. */
+    public static String version() { return appVersion; }
+
     /** 1.0: what other TeamTalk users see as this bot's client (Python: BOT_CLIENT_NAME =
      *  "Parekoy Music Bot V3.3", sent in doLogin). TeamTalk's own Version field is the SDK's. */
-    public static final String CLIENT_NAME = "Parekoy Version " + VERSION;
+    public static String clientName() { return "Parekoy Version " + appVersion; }
 
     /**
      * yt-dlp was updated while bots run: restart the shared yt-dlp worker so every bot uses
@@ -425,7 +438,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 catch (Throwable ignored) { }
                 return cfg.nickname == null || cfg.nickname.trim().isEmpty() ? "Bot" : cfg.nickname;
             }
-            public String clientName() { return CLIENT_NAME; }
+            public String clientName() { return ParekoyBot.clientName(); }
             public java.io.File parekoyDir() { return parekoyDir; }
             public java.io.File sharedDir() { return cfg.sharedDir == null || cfg.sharedDir.isEmpty() ? null : new java.io.File(cfg.sharedDir); }
             public boolean storageAccess() { return cfg.storageAccess; }
@@ -473,7 +486,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     @Override public void run() {
-        pf.log("Parekoy Android " + VERSION + " starting: " + cfg.describe() + (autoplay ? ", autoplay on" : ""));
+        pf.log("Parekoy Android " + version() + " starting: " + cfg.describe() + (autoplay ? ", autoplay on" : ""));
         pf.log(autoFollow ? "Auto follow: ON (the Channel box is empty)"
                 : "Auto follow: OFF (the Channel box has \"" + cfg.channel.trim() + "\"; empty it to turn auto follow on)");
         cleanLeftoverUploads(pf);
@@ -701,7 +714,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 handshakeDeadline = System.nanoTime() + HANDSHAKE_TIMEOUT_NS;
                 pf.log("Connected, logging in as " + (cfg.username.isEmpty() ? "(no username)" : cfg.username));
                 pf.onState("Logging in...");
-                loginCmd = tt.doLoginEx(bmp(cfg.nickname), cfg.username, cfg.password, CLIENT_NAME);
+                loginCmd = tt.doLoginEx(bmp(cfg.nickname), cfg.username, cfg.password, clientName());
                 if (loginCmd <= 0) {
                     lastError = "login request could not be sent";
                     connectionDown("login failed");
