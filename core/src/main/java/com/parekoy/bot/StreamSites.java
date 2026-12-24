@@ -42,32 +42,65 @@ public final class StreamSites {
         return null;
     }
 
-    /** 2.13: the music sites whose links play when they are pasted on their own, with no command
-     *  in front of them. Bandcamp, Mixcloud and Audiomack have no search in yt-dlp, so a link is
-     *  the only way in; SoundCloud and Dailymotion are here too, so every music link behaves the
-     *  same way, and so is Twitch, which cannot be searched either but plays a channel, video or
-     *  clip link. A host matches itself and any subdomain (artist.bandcamp.com, clips.twitch.tv). */
-    private static final String[] BARE_HOSTS = {
-            "soundcloud.com", "snd.sc", "dailymotion.com", "dai.ly",
-            "bandcamp.com", "mixcloud.com", "audiomack.com", "twitch.tv"};
+    /** 2.13: the site a link belongs to, for the log and the track's source: "Bandcamp". */
+    public static String siteNameFor(String url) {
+        String host = hostOf(url);
+        if (host == null) return "Link";
+        if (host.endsWith("bandcamp.com")) return "Bandcamp";
+        if (host.endsWith("mixcloud.com")) return "Mixcloud";
+        if (host.endsWith("audiomack.com")) return "Audiomack";
+        if (host.endsWith("soundcloud.com") || host.endsWith("snd.sc")) return "SoundCloud";
+        if (host.endsWith("dailymotion.com") || host.endsWith("dai.ly")) return "Dailymotion";
+        if (host.endsWith("twitch.tv")) return "Twitch";
+        if (host.endsWith("archive.org")) return "Internet Archive";
+        if (host.endsWith("hearthis.at")) return "HearThis.at";
+        if (host.endsWith("jamendo.com")) return "Jamendo";
+        if (host.endsWith("vimeo.com")) return "Vimeo";
+        return "Link";
+    }
 
-    /** True when the whole message is a link from one of those sites. */
-    public static boolean isBareMusicLink(String text) {
-        String s = text == null ? "" : text.trim();
-        if (s.isEmpty() || s.indexOf(' ') >= 0 || s.indexOf('\n') >= 0) return false;
-        String host;
-        try {
-            java.net.URI u = new java.net.URI(s);
-            host = u.getHost();
-        } catch (Exception e) {
-            return false;
-        }
+    /**
+     * 2.13: true when a link is a whole album or playlist rather than one track, so it queues every
+     * track in order instead of playing the first and dropping the rest:
+     * Bandcamp /album/, Audiomack /album/ or /playlist/, Mixcloud /playlists/. A single track link
+     * (Bandcamp /track/, Audiomack /song/, a Mixcloud show) stays a single song.
+     */
+    public static boolean isAlbumLink(String url) {
+        String host = hostOf(url);
         if (host == null) return false;
-        host = host.toLowerCase(java.util.Locale.ROOT);
-        if (host.startsWith("www.")) host = host.substring(4);
-        if (host.startsWith("m.")) host = host.substring(2);
-        for (String h : BARE_HOSTS) if (host.equals(h) || host.endsWith("." + h)) return true;
+        String path = pathOf(url);
+        if (host.endsWith("bandcamp.com")) return path.contains("/album/");
+        if (host.endsWith("audiomack.com")) return path.contains("/album/") || path.contains("/playlist/");
+        if (host.endsWith("mixcloud.com")) return path.contains("/playlists/");
+        // 2.14: an Internet Archive item page is the whole recording (a concert, an album, a
+        // session), so it queues every file it holds; Jamendo albums and Vimeo showcases do too.
+        if (host.endsWith("archive.org")) return path.startsWith("/details/") || path.startsWith("/embed/");
+        if (host.endsWith("jamendo.com")) return path.contains("/album/");
+        if (host.endsWith("vimeo.com")) return path.contains("/album/") || path.contains("/showcase/");
         return false;
+    }
+
+    private static String hostOf(String url) {
+        try {
+            java.net.URI u = new java.net.URI(url == null ? "" : url.trim());
+            String host = u.getHost();
+            if (host == null) return null;
+            host = host.toLowerCase(java.util.Locale.ROOT);
+            if (host.startsWith("www.")) host = host.substring(4);
+            if (host.startsWith("m.")) host = host.substring(2);
+            return host;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static String pathOf(String url) {
+        try {
+            String p = new java.net.URI(url.trim()).getPath();
+            return p == null ? "" : p.toLowerCase(java.util.Locale.ROOT);
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     /** What yt-dlp is asked for: SoundCloud's own search key, or Dailymotion's search page. */

@@ -2002,12 +2002,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             arg = cmd.substring(1);
             cmd = cmd.substring(0, 1);
         }
-        // 2.13: a music link pasted on its own, with no command in front of it, plays at once:
-        // Bandcamp, Mixcloud and Audiomack have no search, so the link is the way in.
-        if (arg.isEmpty() && StreamSites.isBareMusicLink(text)) {
-            playAnyLink(uid, nick, text.trim(), reply, false);
-            return;
-        }
         // 0.18, Python: a bare 2 to 10 is a multi-song request (3 = Triple)
         boolean multiNum = cmd.matches("\\d{1,2}") && arg.isEmpty() && Integer.parseInt(cmd) >= 2 && Integer.parseInt(cmd) <= 10;
         if (cmd.matches("tm\\d{1,2}") && arg.isEmpty()) { arg = cmd.substring(2); cmd = "tm"; } // Python: tm1 = tm 1
@@ -4879,6 +4873,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (YouTube.isChannelUrl(val)) { loadChannelLink(val, nick, reply); return; }
         if (YouTube.isPlaylistUrl(val)) { fetchPlaylistLink(uid, val, reply); return; }
         if (Bilibili.link(val) != null) { cmdBili(val, nick, reply); return; }
+        // 2.13: an album or playlist link queues every track in order; a single track link below
+        // plays just that track.
+        if (StreamSites.isAlbumLink(val)) { queueStreamAlbum(nick, val, reply); return; }
         biliList = null;
         Track req = Track.request(val, nick);
         if (!YouTube.isYouTubeHost(val)) { req.link = true; req.source = "Link"; }
@@ -5048,13 +5045,46 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         });
     }
 
+    /** 2.13: a Bandcamp album, an Audiomack album or playlist, or a Mixcloud playlist: every track
+     *  is queued in order and the first one plays, the same way a YouTube playlist does. */
+    private void queueStreamAlbum(String nick, String url, Replier reply) {
+        final String site = StreamSites.siteNameFor(url);
+        reply.say("\u23F3 Fetching the tracks of this " + site + " album...");
+        pf.log(site + " album: " + url);
+        listFetcher.submit(() -> {
+            YouTube.LinkList l = null;
+            String err = null;
+            try { l = YouTube.playlist(pf, url); } catch (Throwable e) {
+                err = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            final YouTube.LinkList fl = l;
+            final String fe = err;
+            post(() -> {
+                if (fl == null || fl.items.isEmpty()) {
+                    pf.log(site + " album fetch failed: " + (fe != null ? fe : "no entries"));
+                    reply.say("\u274C Could not fetch this " + site + " album. Check the link and try again.");
+                    return;
+                }
+                String title = fl.title.isEmpty() ? site + " album" : fl.title;
+                pf.log(site + " album '" + title + "': " + fl.items.size() + " tracks");
+                queueLinkList(fl.items, nick, reply, site,
+                        "\uD83D\uDCCB \"" + title + "\" \u2014 " + fl.items.size() + " tracks", site);
+            });
+        });
+    }
+
     /** Python play_playlist / play_channel: the queue is replaced by the list and the first one plays. */
     private void queueLinkList(List<String[]> items, String nick, Replier reply, String source, String said) {
+        queueLinkList(items, nick, reply, source, said, "YouTube");
+    }
+
+    private void queueLinkList(List<String[]> items, String nick, Replier reply, String source, String said,
+                               String trackSource) {
         List<Track> tracks = new ArrayList<>();
         for (String[] e : items) {
             Track r = Track.request(e[0], nick);
             r.title = e[1];
-            r.source = "YouTube";
+            r.source = trackSource;
             tracks.add(r);
         }
         if (tracks.isEmpty()) return;
