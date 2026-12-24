@@ -161,36 +161,49 @@ public class MainButtons215Test {
 
     @Test
     public void linesThatSeparateThingsCanBeSeen() {
-        // 3:1 is the WCAG minimum for a line or a border.
-        assertTrue("divider and card border on white", Ui.contrast(Ui.LINE, 0xFFFFFFFF) >= 3.0);
-        assertTrue("field border on white", Ui.contrast(Ui.BORDER, 0xFFFFFFFF) >= 3.0);
-        // Text keeps its comfortable ratios too.
-        assertTrue(Ui.contrast(Ui.TEXT, 0xFFFFFFFF) >= 7.0);
-        assertTrue(Ui.contrast(Ui.HELP, 0xFFFFFFFF) >= 7.0);
-        assertTrue(Ui.contrast(Ui.GREEN, 0xFFFFFFFF) >= 4.5);
-        assertTrue(Ui.contrast(Ui.AMBER, 0xFFFFFFFF) >= 4.5);
-        assertTrue(Ui.contrast(Ui.RED, 0xFFFFFFFF) >= 4.5);
-        // The accent: white writing on it, and it on white.
-        assertTrue(Ui.contrast(0xFFFFFFFF, Ui.ACCENT) >= 4.5);
-        assertTrue(Ui.contrast(Ui.ACCENT, 0xFFFFFFFF) >= 4.5);
+        // 2.16: measured against the app's own surfaces, not against white.
+        // 3:1 is the WCAG minimum for a line or a border; 7:1 is what this app holds text to.
+        assertTrue("divider and card edge on a card", Ui.contrast(Ui.LINE, Ui.CARD) >= 3.0);
+        assertTrue("field border on a card", Ui.contrast(Ui.BORDER, Ui.CARD) >= 3.0);
+        assertTrue("body text on a card", Ui.contrast(Ui.TEXT, Ui.CARD) >= 7.0);
+        assertTrue("body text on the page", Ui.contrast(Ui.TEXT, Ui.PAGE) >= 7.0);
+        assertTrue("secondary text on a card", Ui.contrast(Ui.HELP, Ui.CARD) >= 7.0);
+        assertTrue("secondary text on the page", Ui.contrast(Ui.HELP, Ui.PAGE) >= 7.0);
+        assertTrue("hint text on a card", Ui.contrast(Ui.HINT, Ui.CARD) >= 4.5);
+        assertTrue("header title", Ui.contrast(Ui.TEXT, Ui.HEADER) >= 7.0);
+        // Status pills: the words on their own tint.
+        assertTrue("Running pill", Ui.contrast(Ui.GREEN, Ui.PILL_GREEN) >= 4.5);
+        assertTrue("warning pill", Ui.contrast(Ui.AMBER, Ui.PILL_AMBER) >= 4.5);
+        assertTrue("error pill", Ui.contrast(Ui.RED, Ui.PILL_RED) >= 4.5);
+        assertTrue("stopped pill", Ui.contrast(Ui.GREY, Ui.PILL_GREY) >= 4.5);
+        // The accent: as an outline and as a label, and whichever writing it carries.
+        assertTrue("accent on a card", Ui.contrast(Ui.ACCENT, Ui.CARD) >= 4.5);
+        assertTrue("accent on the page", Ui.contrast(Ui.ACCENT, Ui.PAGE) >= 4.5);
+        assertTrue("writing on a filled button", Math.max(Ui.contrast(0xFF0D1117, Ui.ACCENT),
+                Ui.contrast(0xFFFFFFFF, Ui.ACCENT)) >= 4.5);
     }
 
     @Test
     public void aFieldIsNeverWhiteOnADarkScreen() {
-        // A dark theme, as a phone in dark mode would hand us.
+        // A dark theme, as the app now ships.
         Context dark = new ContextThemeWrapper(ctx, android.R.style.Theme_Material);
         EditText e = new EditText(dark);
         Ui.styleField(e);
         int bg = Ui.surface(dark);
-        System.out.println("2.15 dark surface=" + Integer.toHexString(bg)
+        System.out.println("2.16 dark surface=" + Integer.toHexString(bg)
                 + " field text=" + Integer.toHexString(e.getCurrentTextColor())
                 + " contrast=" + Ui.contrast(bg, e.getCurrentTextColor()));
-        assertTrue("field writing stands out on a dark screen", Ui.contrast(bg, e.getCurrentTextColor()) >= 4.5);
+        assertTrue("field writing stands out on a dark screen", Ui.contrast(bg, e.getCurrentTextColor()) >= 7.0);
 
-        // The light theme the app ships keeps dark writing on white.
-        EditText w = new EditText(ctx);
+        // A light theme handed in from outside must still give dark writing on a light box, so a
+        // field can never end up dark on dark whichever way the phone is set.
+        Context light = new ContextThemeWrapper(ctx, android.R.style.Theme_Material_Light);
+        EditText w = new EditText(light);
         Ui.styleField(w);
-        int wbg = Ui.surface(ctx);
-        assertTrue(Ui.contrast(wbg, w.getCurrentTextColor()) >= 7.0);
+        int wbg = Ui.surface(light);
+        System.out.println("2.16 light surface=" + Integer.toHexString(wbg)
+                + " field text=" + Integer.toHexString(w.getCurrentTextColor())
+                + " contrast=" + Ui.contrast(wbg, w.getCurrentTextColor()));
+        assertTrue("field writing stands out on a light screen", Ui.contrast(wbg, w.getCurrentTextColor()) >= 7.0);
     }
 }

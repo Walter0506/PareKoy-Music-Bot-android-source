@@ -18,28 +18,28 @@ final class Ui {
 
     /** 1.5 colours on the light (white) screens. Contrast against white: text about 18:1, helper
      *  lines about 10:1, hints about 7:1, field borders about 7:1. */
-    static final int TEXT = 0xFF101828;
-    static final int HELP = 0xFF475467;
-    static final int HINT = 0xFF5A6472;
-    static final int BORDER = 0xFF808A99;
+    static final int TEXT = 0xFFF0F3F7;
+    static final int HELP = 0xFFBEC7D2;
+    static final int HINT = 0xFFA9B3C0;
+    static final int BORDER = 0xFF6E7887;
     /** Server status colours, always with words and a symbol beside them, never colour alone.
      *  2.15 Slate: each is at least 4.5:1 on white, and at least 7:1 on its own pill. */
-    static final int GREEN = 0xFF0F5132, AMBER = 0xFF7A4100, RED = 0xFF8C1D18, GREY = 0xFF344054;
+    static final int GREEN = 0xFF7EE0A0, AMBER = 0xFFF5C77A, RED = 0xFFFFB4AB, GREY = 0xFFC9D1DB;
     /** 2.9: the one link on the About screen (about 6.5:1 on white), underlined as well, so it
      *  never relies on colour alone. */
-    static final int LINK = 0xFF1447C4;
+    static final int LINK = 0xFF7BA7FF;
     /** 2.15: lines that have to be seen. Borders and dividers were 1.2:1 to 1.4:1 greys on white,
      *  which is invisible; this is 5.0:1 on white (3:1 is the minimum for a line). */
-    static final int LINE = 0xFF808A99;
+    static final int LINE = 0xFF6E7887;
     /** 2.15: the colour of anything you can act on: a filled button, or the outline and text of a
      *  plain one. White on it is 8.0:1, and it on white is 8.0:1. */
-    static final int ACCENT = 0xFF1447C4;
+    static final int ACCENT = 0xFF7BA7FF;
     /** 2.15 Slate: the page behind the cards, and the cards themselves. */
-    static final int PAGE = 0xFFF5F6F8, CARD = 0xFFFFFFFF, HEADER = 0xFF0F1D36;
+    static final int PAGE = 0xFF0D1117, CARD = 0xFF161B22, HEADER = 0xFF080B10;
     /** 2.15 Slate: the tint behind a status pill, one per state. The words on them are GREEN,
      *  AMBER, RED and GREY above. */
-    static final int PILL_GREEN = 0xFFE6F4EA, PILL_AMBER = 0xFFFDF3E3,
-            PILL_RED = 0xFFFDECEA, PILL_GREY = 0xFFF2F4F7;
+    static final int PILL_GREEN = 0xFF12301C, PILL_AMBER = 0xFF33240C,
+            PILL_RED = 0xFF3B1A18, PILL_GREY = 0xFF222A33;
 
     /** 1.5: a visible label for a field (16 sp, bold). */
     static TextView label(Context c, String text) {
@@ -71,9 +71,9 @@ final class Ui {
         // 2.15: the box is painted the colour the screen actually is, and the writing inside it is
         // whichever of dark or light stands out on that colour. A box forced white on a screen that
         // turned dark left the text at about 1:1 - unreadable.
-        int bgColor = surface(c);
+        int bgColor = surface(c);   // 2.16: the screen's own colour; the edge is what marks the box
         e.setTextColor(inkOn(bgColor));
-        e.setHintTextColor(light(bgColor) ? HINT : 0xFFC9C9C9);
+        e.setHintTextColor(HINT);
         e.setMinHeight(dp(c, 56));
         e.setMinimumHeight(dp(c, 56));
         GradientDrawable bg = new GradientDrawable();
@@ -171,7 +171,7 @@ final class Ui {
                 // 2.15: same rule as styleField - dark on light, light on dark
                 int s = surface(c);
                 ((TextView) v).setTextColor(inkOn(s));
-                ((TextView) v).setHintTextColor(light(s) ? HINT : 0xFFC9C9C9);
+                ((TextView) v).setHintTextColor(HINT);
             }
         } else if (v instanceof android.widget.CompoundButton || v instanceof Button) {
             v.setMinimumHeight(dp(c, 48));
@@ -265,7 +265,7 @@ final class Ui {
         b.setMinimumHeight(dp(c, 56));
         b.setPadding(dp(c, 14), 0, dp(c, 14), 0);
         int s = surface(c);
-        int ink = light(s) ? ACCENT : 0xFFF5F5F5;
+        int ink = contrast(ACCENT, s) >= 3 ? ACCENT : inkOn(s);
         GradientDrawable fill = new GradientDrawable();
         fill.setColor(s);
         fill.setCornerRadius(dp(c, 12));
@@ -284,7 +284,10 @@ final class Ui {
         fill.setColor(ACCENT);
         fill.setCornerRadius(dp(c, 12));
         b.setBackground(pressable(fill));
-        b.setTextColor(0xFFFFFFFF);
+        // 2.16: whichever writing stands out more on the accent - near-black on a light accent,
+        // white on a dark one. Decided by measured contrast, not by a brightness guess.
+        b.setTextColor(contrast(0xFF0D1117, ACCENT) >= contrast(0xFFFFFFFF, ACCENT)
+                ? 0xFF0D1117 : 0xFFFFFFFF);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setMinHeight(dp(c, 56));
         b.setMinimumHeight(dp(c, 56));
@@ -326,8 +329,12 @@ final class Ui {
     /** 2.15: is this colour a light one? (used to pick dark or light writing) */
     static boolean light(int color) { return luminance(color) > 0.4; }
 
-    /** 2.15: the writing that stands out on this colour: near-black on light, near-white on dark. */
-    static int inkOn(int color) { return light(color) ? TEXT : 0xFFF5F5F5; }
+    /** 2.16: the writing that stands out on this colour: near-black on a light one, near-white on a
+     *  dark one. These two are fixed colours on purpose - they must not follow the app's palette,
+     *  or a dark app handing a light screen would put light writing on a white box. */
+    static final int DARK_INK = 0xFF101828, LIGHT_INK = 0xFFF0F3F7;
+
+    static int inkOn(int color) { return light(color) ? DARK_INK : LIGHT_INK; }
 
     /** Relative luminance, the WCAG way. */
     static double luminance(int color) {

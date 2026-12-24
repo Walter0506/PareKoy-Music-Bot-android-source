@@ -94,53 +94,17 @@ public class RenderShotsTest {
             double c = Ui.contrast(fg, bg);
             n++;
             if (c < min) { min = c; worst = t.toString(); }
+            if (c < 3) System.out.println("LOW " + screen + " " + String.format(java.util.Locale.ENGLISH, "%.2f", c)
+                    + ":1 fg=" + Integer.toHexString(fg) + " bg=" + Integer.toHexString(bg)
+                    + " class=" + v.getClass().getSimpleName() + " \"" + t + "\"");
         }
         System.out.println("CONTRAST " + screen + " min=" + String.format(java.util.Locale.ENGLISH, "%.2f", min)
                 + ":1 on " + n + " pieces of text, lowest: \"" + worst + "\"");
     }
 
-    static int backgroundOf(View v) {
-        // The action bar paints its own navy through the theme, not through a View background,
-        // so walk the tree by hand for anything sitting in it.
-        android.view.ViewParent p = v.getParent();
-        View x = v;
-        android.view.ViewParent q = v.getParent();
-        while (q instanceof View) {
-            String n = q.getClass().getName();
-            if (n.contains("ActionBarView") || n.endsWith("ActionBarContainer")) return Ui.HEADER;
-            q = ((View) q).getParent();
-        }
-        while (true) {
-            android.graphics.drawable.Drawable d = x.getBackground();
-            Integer c = colorOf(d);
-            if (c != null) return c;
-            if (!(p instanceof View)) break;
-            x = (View) p;
-            p = x.getParent();
-        }
-        return 0xFFFFFFFF;
-    }
+    static int backgroundOf(View v) { return Contrast.backgroundOf(v); }
 
-    static Integer colorOf(android.graphics.drawable.Drawable d) {
-        if (d instanceof android.graphics.drawable.ColorDrawable)
-            return ((android.graphics.drawable.ColorDrawable) d).getColor();
-        if (d instanceof android.graphics.drawable.GradientDrawable) {
-            android.content.res.ColorStateList c = ((android.graphics.drawable.GradientDrawable) d).getColor();
-            if (c != null) return c.getDefaultColor();
-        }
-        if (d instanceof android.graphics.drawable.RippleDrawable) {
-            android.graphics.drawable.RippleDrawable r = (android.graphics.drawable.RippleDrawable) d;
-            if (r.getNumberOfLayers() > 0) return colorOf(r.getDrawable(0));
-        }
-        if (d instanceof android.graphics.drawable.LayerDrawable) {
-            android.graphics.drawable.LayerDrawable l = (android.graphics.drawable.LayerDrawable) d;
-            for (int i = l.getNumberOfLayers() - 1; i >= 0; i--) {
-                Integer c = colorOf(l.getDrawable(i));
-                if (c != null) return c;
-            }
-        }
-        return null;
-    }
+    static Integer colorOf(android.graphics.drawable.Drawable d) { return Contrast.colorOf(d); }
 
     static void save(Bitmap b, String name) throws Exception {
         File out = new File("/tmp/shots/" + name + ".png");
@@ -222,7 +186,7 @@ public class RenderShotsTest {
     @Test
     public void mainScreen() {
         MainActivity a = openMain();
-        shot("main", a);
+        shot("g-main", a);
     }
 
     @Test
@@ -230,7 +194,7 @@ public class RenderShotsTest {
         MainActivity a = openMain();
         pretendRunning(a, gokbu, "Running in /Music/ on gokbu.example.net \u2014 Ezra Band - Walang Iba");
         ShadowLooper.idleMainLooper();
-        shot("main-running", a);
+        shot("g-main-running", a);
     }
 
     @Test
@@ -239,7 +203,7 @@ public class RenderShotsTest {
         Bitmap base = render(a.getWindow().getDecorView());
         a.showMoreOptions();
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-more-options", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-more-options", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
@@ -250,7 +214,7 @@ public class RenderShotsTest {
         ShadowLooper.idleMainLooper();
         Shadows.shadowOf((AlertDialog) ShadowAlertDialog.getLatestDialog()).clickOnItem(0);
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-import-export", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-import-export", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
@@ -261,7 +225,7 @@ public class RenderShotsTest {
         ShadowLooper.idleMainLooper();
         Shadows.shadowOf((AlertDialog) ShadowAlertDialog.getLatestDialog()).clickOnItem(9);
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-language", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-language", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
@@ -270,7 +234,7 @@ public class RenderShotsTest {
         Bitmap base = render(a.getWindow().getDecorView());
         call(a, "showAbout");
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-about", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-about", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
@@ -279,7 +243,7 @@ public class RenderShotsTest {
         Bitmap base = render(a.getWindow().getDecorView());
         call(a, "showUpdate");
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-update", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-update", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
@@ -296,7 +260,7 @@ public class RenderShotsTest {
         if (row == null) { failed.add("dialog-server-menu: row not found"); return; }
         row.performLongClick();
         ShadowLooper.idleMainLooper();
-        shotDialog("dialog-server-menu", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
+        shotDialog("g-dialog-server-menu", base, (AlertDialog) ShadowAlertDialog.getLatestDialog());
     }
 
     static void call(Object o, String method) {
@@ -321,60 +285,60 @@ public class RenderShotsTest {
     public void newServerForm() {
         Intent i = new Intent(ctx, ServerEditActivity.class);
         ServerEditActivity a = Robolectric.buildActivity(ServerEditActivity.class, i).setup().get();
-        shot("form-new-server", a);
+        shot("g-form-new-server", a);
     }
 
     @Test
     public void editServerForm() {
         Intent i = new Intent(ctx, ServerEditActivity.class).putExtra(ServerEditActivity.EXTRA_ID, gokbu.id);
         ServerEditActivity a = Robolectric.buildActivity(ServerEditActivity.class, i).setup().get();
-        shot("form-edit-server", a);
+        shot("g-form-edit-server", a);
     }
 
     @Test
     public void equalizer() {
-        shot("screen-equalizer", Robolectric.buildActivity(EqualizerActivity.class).setup().get());
+        shot("g-screen-equalizer", Robolectric.buildActivity(EqualizerActivity.class).setup().get());
     }
 
     @Test
     public void log() {
         Intent i = new Intent(ctx, LogActivity.class).putExtra(LogActivity.EXTRA_SERVER, "Gokbu");
-        shot("screen-log", Robolectric.buildActivity(LogActivity.class, i).setup().get());
+        shot("g-screen-log", Robolectric.buildActivity(LogActivity.class, i).setup().get());
     }
 
     @Test
     public void merge() {
-        shot("screen-merge", Robolectric.buildActivity(MergeActivity.class).setup().get());
+        shot("g-screen-merge", Robolectric.buildActivity(MergeActivity.class).setup().get());
     }
 
     @Test
     public void proxy() {
-        shot("screen-proxy", Robolectric.buildActivity(ProxyActivity.class).setup().get());
+        shot("g-screen-proxy", Robolectric.buildActivity(ProxyActivity.class).setup().get());
     }
 
     @Test
     public void gemini() {
-        shot("screen-gemini", Robolectric.buildActivity(GeminiKeyActivity.class).setup().get());
+        shot("g-screen-gemini", Robolectric.buildActivity(GeminiKeyActivity.class).setup().get());
     }
 
     @Test
     public void ahangify() {
-        shot("screen-ahangify", Robolectric.buildActivity(AhangifyActivity.class).setup().get());
+        shot("g-screen-ahangify", Robolectric.buildActivity(AhangifyActivity.class).setup().get());
     }
 
     @Test
     public void backup() {
-        shot("screen-backup", Robolectric.buildActivity(BackupActivity.class).setup().get());
+        shot("g-screen-backup", Robolectric.buildActivity(BackupActivity.class).setup().get());
     }
 
     @Test
     public void listen() {
-        shot("screen-listen", Robolectric.buildActivity(ListenActivity.class).setup().get());
+        shot("g-screen-listen", Robolectric.buildActivity(ListenActivity.class).setup().get());
     }
 
     @Test
     public void serverView() {
-        shot("screen-server-view", Robolectric.buildActivity(ServerViewActivity.class).setup().get());
+        shot("g-screen-server-view", Robolectric.buildActivity(ServerViewActivity.class).setup().get());
     }
 
     @Test

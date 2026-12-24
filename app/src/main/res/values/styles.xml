@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 2.15 Slate. The app is light everywhere: pale page, white cards, navy header, one deep
-         blue for anything you press. Declared here so dialogs, spinners, check boxes and the
-         action bar take the same colours as the screens built in code. -->
-    <style name="ParekoyTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+    <!-- 2.16 Graphite. The app is dark everywhere: near-black page, slate cards, a darker header
+         and one light blue for anything you press. Declared here so dialogs, spinners, check boxes
+         and the action bar take the same colours as the screens built in code. -->
+    <style name="ParekoyTheme" parent="@android:style/Theme.Material">
         <item name="android:windowBackground">@color/pk_page</item>
         <item name="android:colorBackground">@color/pk_page</item>
         <item name="android:colorPrimary">@color/pk_header</item>
@@ -27,7 +27,8 @@
         <item name="android:textSize">20sp</item>
     </style>
 
-    <style name="ParekoyDialogTheme" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+    <style name="ParekoyDialogTheme" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@color/pk_card</item>
         <item name="android:colorAccent">@color/pk_accent</item>
         <item name="android:textColorPrimary">@color/pk_ink</item>
     </style>
