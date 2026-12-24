@@ -4879,6 +4879,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         biliList = null;
         Track req = Track.request(val, nick);
         if (!YouTube.isYouTubeHost(val)) { req.link = true; req.source = "Link"; }
+        req.startAt = YouTube.startSeconds(val);   // 2.14: the share menu's t=, if the link has one
         if (viaU) saveInterrupted();   // Python url_play -> engine.play(now=True)
         pmPlayNow(req);
         singleResult(val, null);
@@ -5068,18 +5069,25 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 String title = fl.title.isEmpty() ? site + " album" : fl.title;
                 pf.log(site + " album '" + title + "': " + fl.items.size() + " tracks");
                 queueLinkList(fl.items, nick, reply, site,
-                        "\uD83D\uDCCB \"" + title + "\" \u2014 " + fl.items.size() + " tracks", site);
+                        "\uD83D\uDCCB \"" + title + "\" \u2014 " + fl.items.size() + " tracks", site,
+                        YouTube.startSeconds(url));
             });
         });
     }
 
     /** Python play_playlist / play_channel: the queue is replaced by the list and the first one plays. */
     private void queueLinkList(List<String[]> items, String nick, Replier reply, String source, String said) {
-        queueLinkList(items, nick, reply, source, said, "YouTube");
+        queueLinkList(items, nick, reply, source, said, "YouTube", 0);
     }
 
     private void queueLinkList(List<String[]> items, String nick, Replier reply, String source, String said,
                                String trackSource) {
+        queueLinkList(items, nick, reply, source, said, trackSource, 0);
+    }
+
+    /** 2.14: firstStart is where the first track begins, for an album link with a timestamp. */
+    private void queueLinkList(List<String[]> items, String nick, Replier reply, String source, String said,
+                               String trackSource, double firstStart) {
         List<Track> tracks = new ArrayList<>();
         for (String[] e : items) {
             Track r = Track.request(e[0], nick);
@@ -5088,6 +5096,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             tracks.add(r);
         }
         if (tracks.isEmpty()) return;
+        if (firstStart > 0) tracks.get(0).startAt = firstStart;   // 2.14: the link's t= on track one
         pmClear();
         biliList = null;
         reply.say(said);

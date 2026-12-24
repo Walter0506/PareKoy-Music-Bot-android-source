@@ -307,6 +307,60 @@ public final class YouTube {
         return out;
     }
 
+    /**
+     * 2.14: where a YouTube link asks to start, in seconds, from the share menu's t= or start=
+     * (t=90, t=90s, t=1m30s, t=1h2m3s). 0 for a link with no timestamp, a site that has no such
+     * parameter, and a value that makes no sense, so playback starts at the beginning instead of
+     * failing.
+     */
+    public static double startSeconds(String url) {
+        if (url == null) return 0;
+        String u = url.trim();
+        if (!isYouTubeHost(u)) return 0;
+        String value = null;
+        int q = u.indexOf('?');
+        if (q >= 0) {
+            String qs = u.substring(q + 1);
+            int h = qs.indexOf('#');
+            if (h >= 0) qs = qs.substring(0, h);
+            for (String kv : qs.split("&")) {
+                int e = kv.indexOf('=');
+                if (e <= 0) continue;
+                String k = kv.substring(0, e);
+                if (k.equals("t") || k.equals("start")) { value = kv.substring(e + 1); break; }
+            }
+        }
+        if (value == null) return 0;
+        double secs = clock(value);
+        // A share menu never produces a start past twelve hours; anything bigger is nonsense.
+        if (secs <= 0 || secs > 12 * 3600) return 0;
+        return secs;
+    }
+
+    /** "90", "90s", "1m30s", "1h2m3s", "1h" -> seconds. 0 for anything else. */
+    static double clock(String v) {
+        String s = v == null ? "" : v.trim().toLowerCase(java.util.Locale.ROOT);
+        if (s.isEmpty()) return 0;
+        try {
+            if (s.matches("\\d{1,6}")) return Long.parseLong(s);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("^(?:(\\d{1,3})h)?(?:(\\d{1,3})m)?(?:(\\d{1,4})s)?$").matcher(s);
+        if (!m.matches()) {
+            // "1m30" as well as "1m30s": a bare number after a unit is the seconds.
+            m = java.util.regex.Pattern.compile("^(?:(\\d{1,3})h)?(?:(\\d{1,3})m)(\\d{1,4})$").matcher(s);
+            if (!m.matches()) return 0;
+        }
+        if (m.group(1) == null && m.group(2) == null && m.group(3) == null) return 0;
+        double total = 0;
+        if (m.group(1) != null) total += 3600.0 * Long.parseLong(m.group(1));
+        if (m.group(2) != null) total += 60.0 * Long.parseLong(m.group(2));
+        if (m.group(3) != null) total += Long.parseLong(m.group(3));
+        return total;
+    }
+
     // ---------------------------------------------------------------- playlist and channel links (u, p)
 
     /** The 11-character video id of a YouTube link, or null. */
