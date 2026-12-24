@@ -42,6 +42,34 @@ public final class StreamSites {
         return null;
     }
 
+    /** 2.13: the music sites whose links play when they are pasted on their own, with no command
+     *  in front of them. Bandcamp, Mixcloud and Audiomack have no search in yt-dlp, so a link is
+     *  the only way in; SoundCloud and Dailymotion are here too, so every music link behaves the
+     *  same way, and so is Twitch, which cannot be searched either but plays a channel, video or
+     *  clip link. A host matches itself and any subdomain (artist.bandcamp.com, clips.twitch.tv). */
+    private static final String[] BARE_HOSTS = {
+            "soundcloud.com", "snd.sc", "dailymotion.com", "dai.ly",
+            "bandcamp.com", "mixcloud.com", "audiomack.com", "twitch.tv"};
+
+    /** True when the whole message is a link from one of those sites. */
+    public static boolean isBareMusicLink(String text) {
+        String s = text == null ? "" : text.trim();
+        if (s.isEmpty() || s.indexOf(' ') >= 0 || s.indexOf('\n') >= 0) return false;
+        String host;
+        try {
+            java.net.URI u = new java.net.URI(s);
+            host = u.getHost();
+        } catch (Exception e) {
+            return false;
+        }
+        if (host == null) return false;
+        host = host.toLowerCase(java.util.Locale.ROOT);
+        if (host.startsWith("www.")) host = host.substring(4);
+        if (host.startsWith("m.")) host = host.substring(2);
+        for (String h : BARE_HOSTS) if (host.equals(h) || host.endsWith("." + h)) return true;
+        return false;
+    }
+
     /** What yt-dlp is asked for: SoundCloud's own search key, or Dailymotion's search page. */
     public static String searchTarget(Site site, String query) {
         String q = query == null ? "" : query.trim();

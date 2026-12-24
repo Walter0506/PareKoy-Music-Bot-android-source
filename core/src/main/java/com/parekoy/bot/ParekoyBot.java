@@ -2002,6 +2002,12 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             arg = cmd.substring(1);
             cmd = cmd.substring(0, 1);
         }
+        // 2.13: a music link pasted on its own, with no command in front of it, plays at once:
+        // Bandcamp, Mixcloud and Audiomack have no search, so the link is the way in.
+        if (arg.isEmpty() && StreamSites.isBareMusicLink(text)) {
+            playAnyLink(uid, nick, text.trim(), reply, false);
+            return;
+        }
         // 0.18, Python: a bare 2 to 10 is a multi-song request (3 = Triple)
         boolean multiNum = cmd.matches("\\d{1,2}") && arg.isEmpty() && Integer.parseInt(cmd) >= 2 && Integer.parseInt(cmd) <= 10;
         if (cmd.matches("tm\\d{1,2}") && arg.isEmpty()) { arg = cmd.substring(2); cmd = "tm"; } // Python: tm1 = tm 1
