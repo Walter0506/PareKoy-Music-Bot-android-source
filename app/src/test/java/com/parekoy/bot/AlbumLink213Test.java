@@ -76,6 +76,16 @@ public class AlbumLink213Test {
         assertEquals("Jamendo", StreamSites.siteNameFor("https://www.jamendo.com/album/1/x"));
         assertEquals("Vimeo", StreamSites.siteNameFor("https://vimeo.com/119195465"));
         assertEquals("Google Drive", StreamSites.siteNameFor("https://drive.google.com/file/d/abc123"));
+        assertEquals("TikTok", StreamSites.siteNameFor("https://www.tiktok.com/@user/live"));
+        assertEquals("TikTok", StreamSites.siteNameFor("https://vm.tiktok.com/abc123"));
+    }
+
+    @Test
+    public void tiktokIsNeverAnAlbum() {
+        // A live stream and a video are each one thing: no queueing rule for TikTok.
+        assertFalse(StreamSites.isAlbumLink("https://www.tiktok.com/@user/live"));
+        assertFalse(StreamSites.isAlbumLink("https://www.tiktok.com/@user/video/7210809319192726273"));
+        assertFalse(StreamSites.isAlbumLink("https://vm.tiktok.com/abc123"));
     }
 
     @Test

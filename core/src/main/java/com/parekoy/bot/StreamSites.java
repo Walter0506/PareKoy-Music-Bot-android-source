@@ -57,6 +57,7 @@ public final class StreamSites {
         if (host.endsWith("jamendo.com")) return "Jamendo";
         if (host.endsWith("vimeo.com")) return "Vimeo";
         if (host.equals("drive.google.com") || host.equals("docs.google.com")) return "Google Drive";
+        if (host.endsWith("tiktok.com")) return "TikTok";
         return "Link";
     }
 
