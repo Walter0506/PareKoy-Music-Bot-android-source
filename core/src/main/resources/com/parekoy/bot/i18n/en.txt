@@ -508,6 +508,20 @@ nobody is in a channel
 no channel
 the join wasn't sent
 Parekoy Android {0}
+New in 2.17: ban <name> and unban <name> (admins) ban a person from the whole server and lift it again; 8d plays the music in 8D, going round your head (8d off stops it); tv is the IPTV player - put your .m3u playlists in the ITB folder inside Parekoy, type tv to see them numbered, tv <number> to open one, and tv <number> again to play that channel
+New in 2.16.1: the in-app update no longer accepts an empty download. It retries, then uses GitHub's own address for the file, and says plainly if the download still fails
+New in 2.16: the whole app is dark now, every screen and every dialog
+New in 2.15: a new look with bigger buttons and readable text; New Server and More options are buttons at the top of the main screen; About shows the version you actually have
+New in 2.14: album and playlist links queue the whole album; only u plays a pasted link; a YouTube share link starts where it says; TikTok links are named
+New in 2.12: sc searches SoundCloud and dm searches Dailymotion
+New in 2.11: the app offers to update yt-dlp when a newer one is out
+New in 2.10: one APK per phone type, named so the universal one comes first
+New in 2.9: a link to the source code in About, and one APK per phone type
+New in 2.8: TeamTalk 5.23.1, with audio frame bounds
+New in 2.6: four Android 7 crashes fixed
+New in 2.5: cleaner equalizer bands and a mute for each side of a bridge
+New in 2.1: the app asks GitHub for the newest release, not the "latest" pointer
+New in 2.0: the DJ stops repeating songs
 New in 1.9.3: on phones with little memory (Android Go, or 3 GB or less, such as the realme C30s) Parekoy uses much less memory per playing bot, so Android no longer closes it with many bots running. Other phones keep the same sound as before
 New in 1.9.3: on a phone with 4 GB or less, the app says when it opens how many bots the phone can run at the same time, and starting more than that gives a short note
 New in 1.9.3: the crash on Android 15 after an update from inside the app is fixed, and the log line about the phone closing Parekoy now always says how many bots were running
@@ -547,6 +561,12 @@ ytm - YouTube Music: searches and autoplay play official Topic songs only (saved
 yt - back to regular YouTube searches
 un - autoplay on or off: when the queue runs out, keeps playing YouTube's suggestions for the song, by different artists
 rf <station> - play an FM radio station, e.g. rf wish 107.5
+tv - the IPTV player: shows the playlists in the ITB folder inside Parekoy, numbered
+tv <number> - opens that playlist and shows its channels, numbered
+tv <number> again - plays that channel; the playlist stays chosen, so the next tv <number> plays another
+8d - 8D audio: the sound goes round your head; 8d off turns it off
+ban <name> - bans that person from the whole server (admins only)
+unban <name> - lifts the ban again (admins only)
 dl - upload the song that's playing to this channel's files as an MP3
 fw - I follow you to whatever channel you go to; fw <name> follows someone else; fw off stops
 Auto follow: when the server's Channel box is empty, I go to the channel with the most people (fw comes first)

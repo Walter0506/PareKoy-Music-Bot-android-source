@@ -891,6 +891,8 @@ public class Player {
         private float limGain = 1f;
         // 0.12: Python's equalizer chain, one per song like each mpv player has its own; before the volume
         private final Equalizer.Processor eq = new Equalizer.Processor(SAMPLE_RATE);
+        // 2.17: 8D - the sound going round the listener's head (8d in the channel)
+        private final EightD eightD = new EightD();
         private float[] eqL = new float[0], eqR = new float[0];
         private Equalizer.Settings eqLogged;
         // 0.9 crossfade
@@ -1709,7 +1711,10 @@ public class Player {
 
         /** 0.12 equalizer, per song, before the volume (Python's mpv chain: EQ, then volume). */
         private void applyEq(byte[] b, int frames) {
-            if (!eq.active()) return;
+            // 2.17: the equalizer, then 8D if it is on - either one alone still goes through here
+            boolean eqOn = eq.active();
+            boolean spin = EightD.isOn();
+            if (!eqOn && !spin) return;
             Equalizer.Settings now = Equalizer.live();
             if (now != eqLogged) {
                 eqLogged = now;
@@ -1718,7 +1723,8 @@ public class Player {
             if (eqL.length < frames) { eqL = new float[frames]; eqR = new float[frames]; }
             Dsp.split(b, frames, eqL, eqR);
             eq.setMono(sink.monoChannel());
-            eq.process(eqL, eqR, frames);   // 1.6: float in, float out: nothing clips here
+            if (eqOn) eq.process(eqL, eqR, frames);   // 1.6: float in, float out: nothing clips here
+            if (spin) eightD.process(eqL, eqR, frames, SAMPLE_RATE);
             Dsp.join(eqL, eqR, frames, b);
         }
 

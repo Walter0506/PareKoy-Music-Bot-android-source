@@ -175,6 +175,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
         }
         // First run: make the Parekoy folder, and ask once for the access a shared folder needs
         Storage.playlistDir(this);
+        Storage.itbDir(this);            // 2.17: Parekoy/ITB, where IPTV playlists go
         boolean storageAsked = false;   // 1.9.3: then the memory note waits for the next start
         if (!Storage.hasAccess(this) && !getPreferences(MODE_PRIVATE).getBoolean("asked_storage", false)) {
             storageAsked = true;

@@ -39,6 +39,18 @@ final class Storage {
         return new File(base, "Parekoy");
     }
 
+    /** 2.17: the Parekoy folder itself, the one the user sees (playlist, ITB and the rest live here). */
+    static File parekoyFolder(Context c) {
+        return hasAccess(c) ? sharedRoot() : appRoot(c);
+    }
+
+    /** 2.17: Parekoy/ITB, where IPTV playlists go. Made if it isn't there. */
+    static File itbDir(Context c) {
+        File d = new File(parekoyFolder(c), "ITB");
+        if (!d.isDirectory()) d.mkdirs();
+        return d;
+    }
+
     /** The playlist folder to use now, made if it isn't there. */
     static File playlistDir(Context c) {
         if (hasAccess(c)) {

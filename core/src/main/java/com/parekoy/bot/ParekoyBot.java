@@ -1,6 +1,8 @@
 package com.parekoy.bot;
 
 import dk.bearware.AudioBlock;
+import dk.bearware.BanType;
+import dk.bearware.BannedUser;
 import dk.bearware.Channel;
 import dk.bearware.Codec;
 import dk.bearware.ClientError;
@@ -2175,6 +2177,18 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             case "ch": case "changes":
                 reply.say(changelogText());
                 return;
+            case "ban":                                        // 2.17
+                banCmd(arg, reply);
+                return;
+            case "unban":
+                unbanCmd(arg, reply);
+                return;
+            case "8d":
+                eightDCmd(arg, reply);
+                return;
+            case "tv":
+                tvCmd(arg, uid, reply);
+                return;
             case "il": case "bili":
                 if (arg.isEmpty()) { reply.say("Usage: bili <url or search>"); return; }
                 cmdBili(arg, nick, reply);
@@ -2837,7 +2851,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             "br", "bring", "rb", "rootmove", "rv",      // 0.16, Python admin_cmds has bring and rv
             "k", "orasinterval", "tm", "tmm", "gltt",          // 0.19, Python time_announce_interval / time_voice_select
             "qq", "quit", "qt", "exit", "global_qt",            // 0.24, Python admin_cmds has quit
-            "cm", "cn", "bm", "setmotd", "cl"));                // 1.9.1
+            "cm", "cn", "bm", "setmotd", "cl",                 // 1.9.1
+            "ban", "unban"));                                   // 2.17
     /** 1.9.1, cm: commands whose replies stay private even with cm on: help (long), personal
      *  things (pm, your playlists, AI chats) and admin answers (ADMIN_CMDS). */
     static final java.util.Set<String> PRIVATE_REPLIES = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -2884,7 +2899,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             "ss", "stop_all", "ytm", "yt",
             "ded", "dedicate", "j", "+", "-", "t", "ct", "oras", "c", "k", "orasinterval", "tm",
             "pm", "lc", "lock_channel", "ulc", "unlock_channel", "tl", "transfer_lock", "gltt", "filter",
-            "qq", "quit", "qt", "exit", "global_qt"));
+            "qq", "quit", "qt", "exit", "global_qt",
+            "ban", "unban", "8d", "tv"));                        // 2.17
 
     /**
      * 0.15: Python's Server Browser menu (Manual Jail, Release, Edit Jail Time) as admin commands,
@@ -3447,6 +3463,193 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             }
         } catch (Throwable ignored) { }
         return 0;
+    }
+
+    // ---------------------------------------------------------------- 2.17: ban and unban
+
+    /** 2.17: the bans this bot made, so unban can lift one even after the person has gone:
+     *  lower-case nickname or username -> {ip, username, nickname}. */
+    private final java.util.Map<String, String[]> bansMade = new java.util.LinkedHashMap<>();
+
+    /** 2.17: ban <name> - the named person is banned from the whole server (IP and username). */
+    private void banCmd(String name, Replier reply) {
+        name = name == null ? "" : name.trim();
+        if (name.isEmpty()) { reply.say("Usage: ban <name>"); return; }
+        int uid = findUserByName(name);
+        User u = new User();
+        if (uid <= 0 || !tt.getUser(uid, u)) {
+            reply.say("No one called \"" + name + "\" is on the server.");
+            return;
+        }
+        String nick = u.szNickname == null ? "" : u.szNickname.trim();
+        String user = u.szUsername == null ? "" : u.szUsername.trim();
+        String ip = u.szIPAddress == null ? "" : u.szIPAddress.trim();
+        if (nick.isEmpty()) nick = user;
+        int r;
+        try {
+            r = tt.doBanUser(uid, BanType.BANTYPE_IPADDR | BanType.BANTYPE_USERNAME);
+        } catch (Throwable e) {
+            pf.log("ban failed: " + e);
+            r = -1;
+        }
+        if (r <= 0) {
+            reply.say("The server didn't let me ban " + nick + ". The bot has to be an admin for that.");
+            return;
+        }
+        String[] rec = {ip, user, nick};
+        bansMade.put(nick.toLowerCase(java.util.Locale.ROOT), rec);
+        if (!user.isEmpty()) bansMade.put(user.toLowerCase(java.util.Locale.ROOT), rec);
+        pf.log("Banned " + nick + " (" + ip + ") from the whole server");
+        reply.say("\u26D4 " + nick + " is banned from the server.");
+    }
+
+    /** 2.17: unban <name> - lifts the ban again. Works for a ban this bot made even after the
+     *  person has left; for anyone else it uses the address they are connected from now. */
+    private void unbanCmd(String name, Replier reply) {
+        name = name == null ? "" : name.trim();
+        if (name.isEmpty()) { reply.say("Usage: unban <name>"); return; }
+        String key = name.toLowerCase(java.util.Locale.ROOT);
+        String[] rec = bansMade.get(key);
+        String ip = rec == null ? "" : rec[0];
+        String user = rec == null ? "" : rec[1];
+        String nick = rec == null ? name : rec[2];
+        if (ip.isEmpty()) {
+            int uid = findUserByName(name);
+            User u = new User();
+            if (uid > 0 && tt.getUser(uid, u) && u.szIPAddress != null) {
+                ip = u.szIPAddress.trim();
+                user = u.szUsername == null ? "" : u.szUsername.trim();
+                if (u.szNickname != null && !u.szNickname.trim().isEmpty()) nick = u.szNickname.trim();
+            }
+        }
+        if (ip.isEmpty()) {
+            reply.say("I have no ban for \"" + name + "\". Someone who was banned by the server's own "
+                    + "admin has to be unbanned there.");
+            return;
+        }
+        int r;
+        try {
+            BannedUser b = new BannedUser();
+            b.szIPAddress = ip;
+            b.szUsername = user;
+            b.uBanTypes = BanType.BANTYPE_IPADDR | BanType.BANTYPE_USERNAME;
+            r = tt.doUnBanUserEx(b);
+        } catch (Throwable e) {
+            pf.log("unban failed: " + e);
+            r = -1;
+        }
+        if (r <= 0) {
+            reply.say("The server didn't let me lift the ban on " + nick + ".");
+            return;
+        }
+        bansMade.remove(key);
+        if (!user.isEmpty()) bansMade.remove(user.toLowerCase(java.util.Locale.ROOT));
+        pf.log("Lifted the ban on " + nick + " (" + ip + ")");
+        reply.say("\u2705 " + nick + " can join again.");
+    }
+
+    // ---------------------------------------------------------------- 2.17: 8D audio
+
+    private void eightDCmd(String arg, Replier reply) {
+        String a = arg == null ? "" : arg.trim().toLowerCase(java.util.Locale.ROOT);
+        boolean on;
+        if (a.equals("off") || a.equals("stop") || a.equals("0")) { EightD.set(false); on = false; }
+        else if (a.equals("on") || a.equals("1") || a.isEmpty()) { on = EightD.toggle(); }
+        else { reply.say("Usage: 8d (on or off), 8d on, 8d off"); return; }
+        reply.say(on ? "\uD83C\uDF00 8D audio ON - the sound goes round your head."
+                     : "8D audio OFF.");
+    }
+
+    // ---------------------------------------------------------------- 2.17: the IPTV player
+
+    /** 2.17: the playlist each person has open, so the next number they type is a channel. */
+    private final java.util.Map<Integer, Iptv.Playlist> tvOpen = new java.util.HashMap<>();
+
+    private void tvCmd(String arg, int uid, Replier reply) {
+        String a = arg == null ? "" : arg.trim();
+        java.util.List<Iptv.Playlist> lists = Iptv.playlists(pf);
+        if (lists.isEmpty()) {
+            reply.say("There are no playlists in the ITB folder yet. Put your .m3u files in "
+                    + "Parekoy/ITB on the phone, then type tv again.");
+            return;
+        }
+        if (a.isEmpty()) {
+            tvOpen.remove(uid);
+            StringBuilder b = new StringBuilder("\uD83D\uDCFA " + lists.size()
+                    + (lists.size() == 1 ? " playlist" : " playlists") + " in ITB:");
+            for (int i = 0; i < lists.size(); i++)
+                b.append("\n").append(i + 1).append(". ").append(lists.get(i).name);
+            b.append("\nType tv <number> to open one.");
+            reply.say(b.toString());
+            return;
+        }
+        String low = a.toLowerCase(java.util.Locale.ROOT);
+        if (low.equals("close") || low.equals("off")) {
+            tvOpen.remove(uid);
+            reply.say("Closed the channel list.");
+            return;
+        }
+        String[] parts = a.split("\\s+");
+        int n;
+        try { n = Integer.parseInt(parts[0]); } catch (NumberFormatException e) {
+            reply.say("Usage: tv, then tv <number>.");
+            return;
+        }
+        Iptv.Playlist open = tvOpen.get(uid);
+        // 2.17: "tv 1" twice does both steps - the first opens playlist 1, the second plays channel 1
+        if (open != null) {
+            if (parts.length > 1) {   // "tv 1 2": playlist 1, channel 2
+                if (n < 1 || n > lists.size()) { reply.say("There is no playlist " + n + "."); return; }
+                tvOpen.put(uid, lists.get(n - 1));
+                int ch;
+                try { ch = Integer.parseInt(parts[1]); } catch (NumberFormatException e) { ch = 0; }
+                if (ch >= 1 && ch <= lists.get(n - 1).channels.size()) { tvPlay(uid, ch, reply); return; }
+                reply.say("There is no channel " + ch + " in " + lists.get(n - 1).name + ".");
+                return;
+            }
+            if (n >= 1 && n <= open.channels.size()) { tvPlay(uid, n, reply); return; }
+            // a number that is not a channel of the open list: if it names a playlist, open that one
+            if (n >= 1 && n <= lists.size()) {
+                tvOpen.put(uid, lists.get(n - 1));
+                listChannels(lists.get(n - 1), reply);
+                return;
+            }
+            reply.say("There is no channel " + n + " in " + open.name
+                    + " (" + open.channels.size() + " channels). Type tv to see the playlists again.");
+            return;
+        }
+        if (n < 1 || n > lists.size()) {
+            reply.say("There is no playlist " + n + ". Type tv to see them.");
+            return;
+        }
+        Iptv.Playlist pl = lists.get(n - 1);
+        tvOpen.put(uid, pl);
+        if (parts.length > 1) {
+            int ch;
+            try { ch = Integer.parseInt(parts[1]); } catch (NumberFormatException e) { ch = 0; }
+            if (ch >= 1 && ch <= pl.channels.size()) { tvPlay(uid, ch, reply); return; }
+        }
+        listChannels(pl, reply);
+    }
+
+    private void listChannels(Iptv.Playlist pl, Replier reply) {
+        StringBuilder b = new StringBuilder("\uD83D\uDCFA " + pl.name + " - " + pl.channels.size()
+                + (pl.channels.size() == 1 ? " channel:" : " channels:"));
+        for (int i = 0; i < pl.channels.size(); i++) {
+            b.append("\n").append(i + 1).append(". ").append(pl.channels.get(i).name);
+            if (b.length() > 1400) { b.append("\n..."); break; }
+        }
+        b.append("\nType tv <number> to play one.");
+        reply.say(b.toString());
+    }
+
+    private void tvPlay(int uid, int n, Replier reply) {
+        Iptv.Playlist pl = tvOpen.get(uid);
+        if (pl == null) return;
+        Iptv.Channel ch = pl.channels.get(n - 1);
+        pf.log("IPTV: " + pl.name + " - " + ch.name + " (" + ch.url + ")");
+        reply.say("\uD83D\uDCFA " + ch.name + " - opening...");
+        playAnyLink(uid, pl.name, ch.url, reply, false);
     }
 
     /** Python is_admin: the user's username or nickname is in the Bot admins list. */

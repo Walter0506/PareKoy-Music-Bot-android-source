@@ -99,6 +99,8 @@ public interface Platform {
     default java.io.File workDir() { return new java.io.File(System.getProperty("java.io.tmpdir")); }
     /** App-private durable storage, distinct from a cache that the OS may evict. */
     default java.io.File persistentDir() { return workDir(); }
+    /** 2.17: the Parekoy folder itself (playlist, language and now ITB live inside it). */
+    default java.io.File parekoyDir() { return persistentDir(); }
 
     /** 0.26: where the cookies.txt imported in More options is kept (it may not exist), or null. */
     default java.io.File cookiesFile() { return null; }

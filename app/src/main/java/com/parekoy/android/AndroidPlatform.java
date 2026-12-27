@@ -367,4 +367,6 @@ public class AndroidPlatform implements Platform {
 
     @Override public File workDir() { return cacheDir; }
     @Override public File persistentDir() { return app.getFilesDir(); }
+    /** 2.17: the Parekoy folder the user can see and copy files into (ITB lives here). */
+    @Override public File parekoyDir() { return Storage.parekoyFolder(app); }
 }
