@@ -2032,6 +2032,16 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 else sendChannel(s);
             };
         }
+        // 2.18.6: bingo always reaches the game. A half-finished multi-song request would otherwise
+        // take the word "bingo" as a song name, which is exactly what happened on the PC bot.
+        if (cmd.equals("bingo")) multiState.remove(uid);
+        // 2.18.6: a bingo question takes the next message as its answer before ANY other open
+        // question can, and only for the person whose bingo question it is. On the PC bot a leftover
+        // multi-song request ate the bare number that belonged to the bingo setup.
+        boolean otherQuestion = wpState.containsKey(uid) || lyricsState.containsKey(uid) || bringState.containsKey(uid)
+                || dlpState.containsKey(uid) || plState.containsKey(uid) || linkState.containsKey(uid)
+                || rsState.containsKey(uid) || multiState.containsKey(uid) || dedState.containsKey(uid);
+        if (bingo.answer(uid, text, otherQuestion, reply::say)) return;
         // Python: an open dlp or playlist question takes the user's next message as its answer.
         // 0.13: Python checks its Wattpad question (wattpad_state) before the other questions.
         if (wpState.containsKey(uid)) { wattpadAnswer(uid, text, reply); return; }
@@ -2041,9 +2051,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (plState.containsKey(uid)) { playlistAnswer(uid, text, reply); return; }
         if (linkState.containsKey(uid)) { linkAnswer(uid, nick, text, reply); return; }
         if (rsState.containsKey(uid)) { rsAnswer(uid, text, reply); return; }
-        // 2.18: a bingo question takes the next message as its answer (and a bare number while
-        // the Unlucky Number window is open), before a bare 2-10 can become a song request
-        if (bingo.answer(uid, text, reply::say)) return;
         // 2.18: a player in a running bingo game may not use other commands by private message
         if (bingo.blocksCommand(uid, priv) && !cmd.equals("bingo")) { reply.say(Bingo.L_CMD_BLOCKED); return; }
         // 0.18: Python checks the 2-10 song request (shared one first) and then the ded questions

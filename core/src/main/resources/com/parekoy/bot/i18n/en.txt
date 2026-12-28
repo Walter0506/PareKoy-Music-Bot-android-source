@@ -508,6 +508,7 @@ nobody is in a channel
 no channel
 the join wasn't sent
 Parekoy Android {0}
+New in 2.18.6: a half-finished song request can no longer swallow a bingo answer - typing bingo always starts the game, and the language answer always counts
 New in 2.18.5: a number typed while the introduction is playing no longer starts songs - reply skip to skip it; the language answer, 1 English or 2 Tagalog, is always taken as the language
 New in 2.18.4: the host has a name, Toto, and the Tagalog set is in - choose 2 for Tagalog and the numbers are called "Sa letrang B, one!"
 New in 2.18.3: bingo asks which language to call the numbers in, English or Tagalog, and the host now speaks in a male voice

@@ -926,6 +926,26 @@ public final class Bingo {
 
     // ---------------------------------------------------------------- answers
     /**
+     * 2.18.6: the same, but told that another question may be open for this person (a half-finished
+     * song request, a playlist, a restart menu). A bingo question still wins for the person who owns
+     * it; anybody else's message goes to the question they were actually asked. The PC bot had a
+     * leftover multi-song request eat the bare number that belonged to the bingo setup.
+     */
+    public boolean answer(int uid, String text, boolean otherQuestionOpen, Say reply) {
+        if (otherQuestionOpen && !ownsQuestion(uid)) return false;
+        return answer(uid, text, reply);
+    }
+
+    /** Is this person in the middle of a bingo question of their own? */
+    public boolean ownsQuestion(int uid) {
+        if (entries.containsKey(uid)) return true;
+        if (pending != null && pending.uid == uid) return true;
+        if (setup == null) return false;
+        if (setup.owner == uid) return true;
+        return setup.step.equals("COLLECT") && game != null && game.player(uid) != null;
+    }
+
+    /**
      * Someone's next message while a bingo question is open. Returns true when it was the answer,
      * false when it is an ordinary command and should be handled as one.
      */

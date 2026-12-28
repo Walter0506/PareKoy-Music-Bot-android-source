@@ -372,6 +372,32 @@ public class BingoTest {
     }
 
     @Test
+    public void aPendingSongRequestDoesNotTakeTheLanguageAnswer() {
+        Fake f = new Fake().users(2, 3);
+        f.tagalog = true;
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        // the person still has a half-finished multi-song request open the whole way through
+        assertTrue("the mode answer was taken by the song request", b.answer(2, "1", true, say()));
+        assertFalse("the menu came back: " + f.lastPm(), f.lastPm().contains("Which game"));
+        assertTrue("the language answer was taken by the song request", b.answer(2, "2", true, say()));
+        f.advance(10);
+        assertTrue("not Tagalog: " + f.clips, f.clips.contains("intro_tl"));
+        assertTrue(f.pmHas("How do you want to start the bingo?"));
+    }
+
+    @Test
+    public void someoneElsesOpenQuestionKeepsItsOwnAnswer() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        b.answer(2, "1", false, say());
+        // player 3 has a song request open and no bingo question: the number stays theirs
+        assertFalse(b.answer(3, "2", true, say()));
+        assertFalse(b.answer(3, "2", false, say()));   // and with nothing open they are not asked anything either
+    }
+
+    @Test
     public void theModeMenuClosesItself() {
         Fake f = new Fake().users(2, 3);
         Bingo b = new Bingo(f, new Random(1));
