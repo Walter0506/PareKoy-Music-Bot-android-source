@@ -191,11 +191,20 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private int autoFails;
     private String lastPlayedId = "";
     private String lastPlayedTitle = "";
-    /** 0.9, Python autoplay_history: every video played or picked while this server runs, never trimmed. */
+    /** 2.18.8: how many of the recent songs autoplay remembers. Older ones age out, so a long
+     *  session cannot fill the memory and, more importantly, cannot exhaust every lookup pool. */
+    static final int AUTO_HISTORY = 60;
+
+    /** 2.18.8: keeps a set of remembered songs at its newest `max` entries. */
+    static void trim(java.util.LinkedHashSet<String> set, int max) {
+        while (set.size() > max) set.remove(set.iterator().next());
+    }
+
+    /** 0.9, Python autoplay_history: the videos played or picked recently (2.18.8: bounded). */
     private final java.util.LinkedHashSet<String> played = new java.util.LinkedHashSet<>();
     /** 0.9: the same songs by name (the DJ master list's way of matching), so another upload of a
      *  song that already played (its lyric video, audio or live version) doesn't come back either. */
-    private final java.util.Set<String> playedKeys = new java.util.HashSet<>();
+    private final java.util.LinkedHashSet<String> playedKeys = new java.util.LinkedHashSet<>();
     private String mixSeed = "";
     private List<YouTube.MixEntry> mixCache = new ArrayList<>();
     /** 0.15: the artists of the last songs that played (newest last), so autoplay moves on to other artists. */
@@ -1885,6 +1894,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (t == null) return;
         if (t.id != null && !t.id.isEmpty()) played.add(t.id);
         playedKeys.addAll(SongKey.keys(t.title, t.uploader));
+        trim(played, AUTO_HISTORY);
+        trim(playedKeys, AUTO_HISTORY * 3);
         rememberArtist(SongKey.artist(t.title, t.uploader));
     }
 
@@ -7200,6 +7211,11 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 // 0.17, Python ytm autoplay: a Topic song from YouTube Music's radio for this song,
                 // never a song that played; the last artists are skipped too (0.15 rule)
                 YouTube.MixEntry pick = YouTube.ytmAuto(pf, seed, seedTitle, avoid, recent);
+                if (pick == null && !seedTitle.isEmpty()) {
+                    // 2.18.8: every song it offered has played. Repeat one rather than stop.
+                    pick = chooseRepeat(YouTube.searchList(pf, seedTitle), seed, rng);
+                    if (pick != null) pf.log("Autoplay: everything new had played; repeating a song instead");
+                }
                 if (pick == null) throw new Exception("no new YouTube Music song found for autoplay");
                 pf.log("Autoplay chose from YouTube Music: " + pick.title + " [artist: " + pick.channel + "]");
                 found = YouTube.resolve(pf, "https://www.youtube.com/watch?v=" + pick.id, true);
@@ -7240,6 +7256,14 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                     pick = chooseVaried(sl, avoid, avoidKeys, recent, rng, sameSong);
                     if (pick == null) pick = choose(sl, avoid, avoidKeys, rng, sameSong);
                     how = "a search";
+                    if (pick == null) {                       // 2.18.8: every song there played too
+                        pick = chooseRepeat(sl, seed, rng);
+                        how = "a search, playing one again";
+                    }
+                }
+                if (pick == null) {                            // 2.18.8: the Mix, playing one again
+                    pick = chooseRepeat(list, seed, rng);
+                    how = "the Mix, playing one again";
                 }
                 if (!sameSong.isEmpty())
                     pf.log("Autoplay skipped " + sameSong.size() + " other upload(s) of songs that already played: " + String.join(" | ", sameSong));
@@ -7256,6 +7280,34 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             final List<YouTube.MixEntry> l2 = list;
             post(() -> onAutoPicked(seed, l2, f, e2));
         });
+    }
+
+    /**
+     * 2.18.8: the pick from one pool, and a repeat of a song in it when everything there has played
+     * already. Autoplay must never come back empty while it is on: on the PC bot the played list grew
+     * for the whole session until every lookup returned nothing, the queue stayed empty and playback
+     * stopped with autoplay still showing on. The PC 3.86 fix, ported.
+     */
+    static YouTube.MixEntry pickOrRepeat(List<YouTube.MixEntry> list, java.util.Set<String> avoid,
+                                         java.util.Set<String> avoidKeys, List<String> recent,
+                                         java.util.Random rng, String seed) {
+        YouTube.MixEntry pick = chooseVaried(list, avoid, avoidKeys, recent, rng, null);
+        if (pick == null) pick = choose(list, avoid, avoidKeys, rng, null);
+        if (pick == null) pick = chooseRepeat(list, seed, rng);
+        return pick;
+    }
+
+    /** A song from this pool to play again, when every one of them has already played. */
+    static YouTube.MixEntry chooseRepeat(List<YouTube.MixEntry> list, String seed, java.util.Random rng) {
+        if (list == null || list.isEmpty()) return null;
+        List<YouTube.MixEntry> all = new ArrayList<>();
+        for (YouTube.MixEntry e : list) {
+            if (e == null || e.id == null || e.id.isEmpty()) continue;
+            if (seed != null && e.id.equals(seed)) continue;
+            all.add(e);
+        }
+        if (all.isEmpty()) return null;
+        return all.get(rng.nextInt(all.size()));
     }
 
     /** 0.15: how many songs of each Mix autoplay looks at (Python and 0.14: 25, then the first half). */
@@ -7368,6 +7420,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         // Python: autoplay_history.add(rec_id) as soon as it's picked.
         if (found.id != null) played.add(found.id);
         playedKeys.addAll(SongKey.keys(found.title, found.uploader));
+        trim(played, AUTO_HISTORY);
+        trim(playedKeys, AUTO_HISTORY * 3);
         found.auto = true;
         found.seed = seed;
         found.requestedBy = "Autoplay";

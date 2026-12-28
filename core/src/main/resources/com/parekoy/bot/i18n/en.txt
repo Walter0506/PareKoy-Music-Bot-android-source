@@ -508,6 +508,7 @@ nobody is in a channel
 no channel
 the join wasn't sent
 Parekoy Android {0}
+New in 2.18.8: autoplay no longer runs out of songs in a long session - it remembers only the recent ones, and when everything new has played it repeats one instead of stopping
 New in 2.18.7: a command typed while the bot is waiting for an answer now runs as a command - yes, no, cancel and a number still belong to the question; and every bingo message now names the game you actually chose, Original Bingo, Unlucky Number or Lucky 7
 New in 2.18.6: a half-finished song request can no longer swallow a bingo answer - typing bingo always starts the game, and the language answer always counts
 New in 2.18.5: a number typed while the introduction is playing no longer starts songs - reply skip to skip it; the language answer, 1 English or 2 Tagalog, is always taken as the language
