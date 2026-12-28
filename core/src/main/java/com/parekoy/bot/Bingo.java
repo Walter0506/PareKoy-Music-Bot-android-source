@@ -62,7 +62,7 @@ public final class Bingo {
     public interface Say { void say(String s); }
 
     // ---------------------------------------------------------------- the lines (from bingo_lines.txt)
-    static final String L_START_PROMPT = "\uD83C\uDFB1 BINGO! Your host will introduce the game first. "
+    static final String L_START_PROMPT = "\uD83C\uDFB1 BINGO! Toto, your host, will introduce the game first. "
             + "Reply 'skip' to skip the introduction, or 0 to cancel.";
     static final String L_INTRO_SKIPPED = "Okay, skipping the introduction.";
     static final String L_NO_AUDIO = "\u26A0\uFE0F No bingo audio files were found, so numbers will be announced as text in the channel.";
