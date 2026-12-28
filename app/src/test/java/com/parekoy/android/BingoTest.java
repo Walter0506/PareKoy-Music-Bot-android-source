@@ -248,6 +248,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());                 // Unlucky Number
+        f.advance(10);                           // Jenny's introduction, then the window opens
         assertTrue(f.chanHas("your five numbers"));
         // the first number is the B number and puts the player in
         b.answer(3, "3", say());
@@ -278,9 +279,31 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());
+        f.advance(10);
         fiveNumbers(b, 3, 12, 22, 33, 44, 66);
         b.answer(2, "go", say());
         assertTrue(f.lastChan(), f.lastChan().contains("Not enough players"));
+    }
+
+    @Test
+    public void eachModePlaysItsOwnIntro() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        b.answer(2, "2", say());                 // Unlucky Number
+        f.advance(10);
+        assertTrue(f.clips.toString(), f.clips.contains("bingo_unlucky_intro"));
+        assertTrue(f.clips.toString(), f.clips.contains("bingo_unlucky_host"));
+        assertTrue(f.chanHas("Unlucky Number! Send me your five numbers"));
+
+        Fake g = new Fake().users(2, 3);
+        Bingo c = new Bingo(g, new Random(1));
+        c.command(2, "", true, say());
+        c.answer(2, "3", say());                 // Lucky 7
+        g.advance(10);
+        assertTrue(g.clips.toString(), g.clips.contains("bingo_lucky7_intro"));
+        assertTrue(g.clips.toString(), g.clips.contains("bingo_lucky7_host"));
+        assertTrue(g.lastPm(), g.lastPm().contains("How do you want to start the bingo?"));
     }
 
     @Test

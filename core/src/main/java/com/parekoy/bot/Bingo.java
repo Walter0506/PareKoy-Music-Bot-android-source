@@ -96,6 +96,14 @@ public final class Bingo {
     static final String L_LUCKY7 = "\uD83C\uDFB1 Lucky 7: seven numbers of your own, any from 1 to 75, no letter ranges. "
             + "The first player with all seven called wins.";
 
+    static final String L_UNLUCKY_INTRO = "\uD83C\uDFB1 Welcome to Unlucky Number!";
+    static final String L_UNLUCKY_HOST = "\uD83C\uDFB1 Here is how it works. Every player picks five numbers, one for each "
+            + "letter. When a number is called and it is one of yours, you are out. The last player left wins.";
+    static final String L_LUCKY7_INTRO = "\uD83C\uDFB1 Welcome to Lucky Seven!";
+    static final String L_LUCKY7_HOST = "\uD83C\uDFB1 Here is how it works. Every player picks seven numbers, any seven "
+            + "from one to seventy five, and there are no letters. The first player to have all seven of their numbers "
+            + "called wins.";
+
     static final String L_MODE_MENU = "\uD83C\uDFB1 BINGO! Which game do you want to play?\n"
             + "1. Original Bingo (five numbers, one for each letter)\n"
             + "2. Unlucky Number (one number each, and it puts you out)\n"
@@ -288,8 +296,6 @@ public final class Bingo {
                 Integer n = number(low);
                 if (n == null || n < 1 || n > 3) { sayOwner(L_MODE_MENU); return true; }
                 setup.mode = n == 1 ? "original" : (n == 2 ? "unlucky" : "lucky7");
-                if (n == 2) { startCollect(); return true; }
-                if (n == 3) sayOwner(L_LUCKY7);
                 startIntro();
                 return true;
             }
@@ -341,26 +347,45 @@ public final class Bingo {
 
     private void skipIntro() {
         if (setup == null) return;
-        setup.step = "ASK_SCOPE";
         host.music(false, false);
+        if ("unlucky".equals(setup.mode)) { sayOwner(L_INTRO_SKIPPED); startCollect(); return; }
+        setup.step = "ASK_SCOPE";
         sayOwner(L_INTRO_SKIPPED + "\n" + L_SCOPE);
+    }
+
+    /** What comes after Jenny has introduced the game: the setup, or the Unlucky Number window. */
+    private void afterIntro() {
+        if (setup == null) return;
+        if ("unlucky".equals(setup.mode)) { startCollect(); return; }
+        setup.step = "ASK_SCOPE";
+        sayOwner(L_SCOPE);
     }
 
     /** Jenny introduces the game, then the scope question. */
     private void startIntro() {
         if (setup == null) return;
         setup.step = "INTRO";
-        long g = setup.gen;
+        final long g = setup.gen;
         sayOwner(L_START_PROMPT);
         host.music(true, false);
-        playClip("intro", () -> {
+        String welcome, welcomeText, hostClip, hostText;
+        if ("unlucky".equals(setup.mode)) {
+            welcome = "bingo_unlucky_intro"; welcomeText = L_UNLUCKY_INTRO;
+            hostClip = "bingo_unlucky_host"; hostText = L_UNLUCKY_HOST;
+        } else if ("lucky7".equals(setup.mode)) {
+            welcome = "bingo_lucky7_intro"; welcomeText = L_LUCKY7_INTRO;
+            hostClip = "bingo_lucky7_host"; hostText = L_LUCKY7_HOST;
+        } else {
+            welcome = "intro"; welcomeText = null;
+            hostClip = "host"; hostText = null;
+        }
+        playClip(welcome, () -> {
             if (setup == null || setup.gen != g || !setup.step.equals("INTRO")) return;
-            playClip("host", () -> {
+            playClip(hostClip, () -> {
                 if (setup == null || setup.gen != g || !setup.step.equals("INTRO")) return;
-                setup.step = "ASK_SCOPE";
-                sayOwner(L_SCOPE);
-            });
-        });
+                afterIntro();
+            }, hostText == null ? null : () -> sayOwner(hostText));
+        }, welcomeText == null ? null : () -> sayOwner(welcomeText));
     }
 
     private void cancelSetup(String why, Say reply) {
