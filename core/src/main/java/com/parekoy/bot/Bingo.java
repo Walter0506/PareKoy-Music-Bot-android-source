@@ -232,6 +232,7 @@ public final class Bingo {
         if (a.equals("stop") || a.equals("cancel") || a.equals("end")) { stopCmd(uid, reply); return true; }
         if (a.equals("help") || a.equals("?")) { reply.say(helpText()); return true; }
         if (game != null) {
+            if (game.unlucky) return true;            // Unlucky Number has no bingo to call
             if (game.player(uid) != null && !game.player(uid).out) { claim(uid); return true; }
             warnNonPlayer(uid);
             return true;
@@ -497,7 +498,7 @@ public final class Bingo {
                 p.nums = e.nums.clone();
                 entries.remove(uid);
                 host.pm(uid, "\u2705 Your numbers are saved:\n" + numbersText(p.nums, game.letters) + "\nPlease wait for the other players.");
-                checkReady(null);
+                if (game.unlucky) unluckySaved(); else checkReady(null);
             } else if (isNo(low)) {
                 e.step = 0;
                 java.util.Arrays.fill(e.nums, 0);
@@ -606,7 +607,10 @@ public final class Bingo {
         for (P p : new ArrayList<>(g.players.values())) {
             if (p.out) continue;
             if (g.unlucky) {
-                if (p.pick != null && p.pick == n) {
+                if (p.nums == null) continue;
+                boolean mine = false;
+                for (int v : p.nums) if (v == n) { mine = true; break; }
+                if (mine) {
                     p.out = true;
                     say("\uD83C\uDFB1 " + p.name + " is out! Their number was " + label + ".");
                     host.pm(p.uid, "\uD83C\uDFB1 Your number was " + label + ". You are out of the game. Thanks for playing!");
@@ -754,14 +758,16 @@ public final class Bingo {
     }
 
     // ---------------------------------------------------------------- Unlucky Number
-    static final String L_COLLECT = "\uD83C\uDFB1 Unlucky Number! Send me one number from 1 to 75, here or in a private "
-            + "message, in the next 60 seconds. When your number is called, you're out. The last player left wins.\n"
+    static final String L_COLLECT = "\uD83C\uDFB1 Unlucky Number! Send me your five numbers, one for each letter: "
+            + "B 1-15, I 16-30, N 31-45, G 46-60, O 61-75. Type your first number here or in a private message in the "
+            + "next 60 seconds. When any one of your five numbers is called, you're out. The last player left wins.\n"
             + "The person who started the game can type 'go' to begin early. Type 0 to cancel.";
 
     private void startCollect() {
         if (setup == null) return;
         setup.step = "COLLECT";
-        setup.picks.clear();
+        game = new Game(setup.owner, true, ++gen, 5, true);   // five numbers, letter ranges apply
+        entries.clear();
         collectDeadline = System.currentTimeMillis() + COLLECT_MS;
         collectQuiet = 0;
         long g = setup.gen;
@@ -770,25 +776,37 @@ public final class Bingo {
         host.after(COLLECT_QUIET_MS, this::quietCheck);
     }
 
+    /** How many players have finished their five numbers. */
+    private int readyPlayers() {
+        int n = 0;
+        if (game == null) return 0;
+        for (int uid : game.players.keySet()) if (!entries.containsKey(uid)) n++;
+        return n;
+    }
+
     private void quietCheck() {
         if (setup == null || !setup.step.equals("COLLECT")) return;
-        if (setup.picks.size() >= 2 && collectQuiet > 0 && System.currentTimeMillis() >= collectQuiet) { startUnlucky(); return; }
+        if (readyPlayers() >= 2 && collectQuiet > 0 && System.currentTimeMillis() >= collectQuiet) { startUnlucky(); return; }
         host.after(2000, this::quietCheck);
+    }
+
+    /** One player finished their five numbers: the round may start 15 seconds later. */
+    private void unluckySaved() {
+        collectQuiet = System.currentTimeMillis() + COLLECT_QUIET_MS;
+        if (readyPlayers() >= 2) host.after(COLLECT_QUIET_MS + 200, this::quietCheck);
     }
 
     private void startUnlucky() {
         if (setup == null) return;
-        if (setup.picks.size() < 2) {
-            cancelSetup("Not enough players entered a number, so there is no Unlucky Number game. Bingo cancelled.", null);
+        Game g = game;
+        if (g == null || readyPlayers() < 2) {
+            cancelGame();
+            cancelSetup("Not enough players finished their five numbers, so there is no Unlucky Number game. Bingo cancelled.", null);
             return;
         }
-        Game g = new Game(setup.owner, true, ++gen);
-        for (Map.Entry<Integer, Integer> e : setup.picks.entrySet()) {
-            P p = new P(e.getKey(), nickOf(e.getKey()));
-            p.pick = e.getValue();
-            g.players.put(e.getKey(), p);
-        }
-        game = g;
+        List<Integer> unfinished = new ArrayList<>();
+        for (int uid : g.players.keySet()) if (entries.containsKey(uid)) unfinished.add(uid);
+        for (int uid : unfinished) { g.players.remove(uid); entries.remove(uid); }
         setup = null;
         StringBuilder names = new StringBuilder();
         for (P p : g.players.values()) { if (names.length() > 0) names.append(", "); names.append(p.name); }
@@ -796,7 +814,7 @@ public final class Bingo {
         g.active = true;
         g.delay = 20;
         say("\uD83C\uDFB1 Unlucky Number starts! Players: " + names + ". A number will be called every 20 seconds. "
-                + "When your number is called, you're out. Last player left wins.");
+                + "When any one of your numbers is called, you're out. Last player left wins.");
         playClip("start", () -> host.after(1500, () -> callNext(g)));
     }
 
@@ -879,14 +897,23 @@ public final class Bingo {
         // Unlucky Number: the window is open to everyone in the channel
         if (setup != null && setup.step.equals("COLLECT")) {
             if (low.equals("go") && (uid == setup.owner || host.admin(uid))) { startUnlucky(); return true; }
-            if (isCancel(low) && uid == setup.owner) { cancelSetup(L_CANCELLED, reply); return true; }
-            Integer n = number(low);
-            if (n != null && n >= 1 && n <= 75) {
-                setup.picks.put(uid, n);
-                collectQuiet = System.currentTimeMillis() + COLLECT_QUIET_MS;
-                host.pm(uid, "\uD83C\uDFB1 Your number is " + n + ". If it is called, you're out. Good luck!");
-                if (setup.picks.size() >= 2 && collectQuiet > 0) host.after(COLLECT_QUIET_MS + 200, this::quietCheck);
-                return true;
+            if (isCancel(low) && uid == setup.owner) { cancelGame(); cancelSetup(L_CANCELLED, reply); return true; }
+            Game g = game;
+            if (g != null) {
+                if (entries.containsKey(uid)) return entryAnswer(uid, text, reply);
+                if (g.player(uid) == null) {
+                    Integer n = number(low);
+                    if (n != null && n >= RANGES[0][0] && n <= RANGES[0][1]) {   // their B number puts them in
+                        g.players.put(uid, new P(uid, nickOf(uid)));
+                        Entry e = new Entry(g.count);
+                        e.nums[0] = n;
+                        e.step = 1;
+                        entries.put(uid, e);
+                        host.pm(uid, "\uD83C\uDFB1 You're in Unlucky Number. When any one of your five numbers is called, you're out.");
+                        prompt(uid, 1, "");
+                        return true;
+                    }
+                }
             }
             return false;   // any other message is still an ordinary command
         }

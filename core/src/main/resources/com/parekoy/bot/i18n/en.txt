@@ -508,6 +508,7 @@ nobody is in a channel
 no channel
 the join wasn't sent
 Parekoy Android {0}
+New in 2.18.1: Unlucky Number now asks for five numbers, one for each letter, the same way Original Bingo does - you are out when any one of your five is called
 New in 2.18: bingo is here - type bingo and choose 1 Original Bingo (five numbers, one for each letter, the game from the PC bot), 2 Unlucky Number (everyone picks one number and is put out when it is called) or 3 Lucky 7 (seven numbers of your own, any from 1 to 75, all seven called wins). Jenny calls the numbers out loud, you are told privately when one of yours comes up, and bingo stop ends the game
 New in 2.17: ban <name> and unban <name> (admins) ban a person from the whole server and lift it again; 8d plays the music in 8D, going round your head (8d off stops it); tv is the IPTV player - put your .m3u playlists in the ITB folder inside Parekoy, type tv to see them numbered, tv <number> to open one, and tv <number> again to play that channel
 New in 2.16.1: the in-app update no longer accepts an empty download. It retries, then uses GitHub's own address for the file, and says plainly if the download still fails

@@ -236,25 +236,40 @@ public class BingoTest {
         assertTrue(f.chanHas("The bingo game was stopped"));
     }
 
+    /** Enters the five numbers of a player and confirms them. */
+    static void fiveNumbers(Bingo b, int uid, int... five) {
+        for (int v : five) assertTrue("" + uid + "/" + v, b.answer(uid, "" + v, say()));
+        assertTrue(b.answer(uid, "y", say()));
+    }
+
     @Test
-    public void unluckyNumberNamesThePlayerAndPutsThemOut() {
+    public void unluckyNumberUsesFiveNumbersAndPutsYouOutOnAnyOfThem() {
         Fake f = new Fake().users(2, 3, 4);
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());                 // Unlucky Number
-        assertTrue(f.chanHas("Unlucky Number!"));
-        b.answer(3, "5", say());
-        b.answer(4, "9", say());
-        assertTrue(f.pmHas("Your number is 5"));
+        assertTrue(f.chanHas("your five numbers"));
+        // the first number is the B number and puts the player in
+        b.answer(3, "3", say());
+        assertTrue(f.pmHas("You're in Unlucky Number"));
+        assertTrue(f.lastPm(), f.lastPm().contains("What is your I number? (16-30)"));
+        b.answer(3, "20", say());
+        b.answer(3, "33", say());
+        b.answer(3, "47", say());
+        b.answer(3, "70", say());
+        assertTrue(f.lastPm(), f.lastPm().contains("Your Bingo combination"));
+        b.answer(3, "y", say());
+        b.answer(4, "5", say());
+        b.answer(4, "25", say());
+        b.answer(4, "40", say());
+        b.answer(4, "55", say());
+        b.answer(4, "75", say());
+        b.answer(4, "y", say());
         b.answer(2, "go", say());                // the starter begins it
         assertTrue(f.chanHas("Unlucky Number starts! Players: nick3, nick4"));
-        f.advance(2000);
-        // call numbers until one of the two picks comes up
         f.advance(20 * 1000L * 200);
-        boolean named = f.chanHas("is out! Their number was");
-        assertTrue(f.chan.toString(), named);
-        assertTrue("the nickname, not an id: " + f.chan, f.chanHas("nick"));
-        assertFalse(f.chanHas("is out! Their number was B-5.") && f.chanHas("is out! Their number was B-9."));
+        assertTrue(f.chan.toString(), f.chanHas("is out! Their number was"));
+        assertTrue("the nickname, not an id: " + f.chan, f.chanHas("nick3 is out!") || f.chanHas("nick4 is out!"));
     }
 
     @Test
@@ -263,7 +278,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());
-        b.answer(3, "12", say());
+        fiveNumbers(b, 3, 12, 22, 33, 44, 66);
         b.answer(2, "go", say());
         assertTrue(f.lastChan(), f.lastChan().contains("Not enough players"));
     }
