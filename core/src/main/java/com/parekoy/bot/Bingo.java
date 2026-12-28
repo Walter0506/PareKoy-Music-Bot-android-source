@@ -932,6 +932,12 @@ public final class Bingo {
     public boolean answer(int uid, String text, Say reply) {
         if (text == null) return false;
         String low = text.trim().toLowerCase(Locale.ROOT);
+        // 2.18.5: while the introduction is playing a bare number is not an answer and must never
+        // fall through to the bare 2-10 song request (that would queue songs mid-setup)
+        if (setup != null && setup.owner == uid && setup.step.equals("INTRO") && number(low) != null) {
+            sayOwner("The introduction is playing. Reply 'skip' to skip it, or 0 to cancel.");
+            return true;
+        }
         // Unlucky Number: the window is open to everyone in the channel
         if (setup != null && setup.step.equals("COLLECT")) {
             if (low.equals("go") && (uid == setup.owner || host.admin(uid))) { startUnlucky(); return true; }

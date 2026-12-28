@@ -345,6 +345,33 @@ public class BingoTest {
     }
 
     @Test
+    public void aBareTwoAtTheLanguageStepIsTagalogAndNothingElse() {
+        Fake f = new Fake().users(2, 3);
+        f.tagalog = true;
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        assertTrue(b.answer(2, "1", say()));                       // Original Bingo
+        assertFalse("the menu came back: " + f.lastPm(), f.lastPm().contains("Which game"));
+        assertTrue("the language answer was not taken", b.answer(2, "2", say()));
+        f.advance(10);                                             // the Tagalog introduction plays
+        assertTrue("not Tagalog: " + f.clips, f.clips.contains("intro_tl"));
+        assertTrue("no scope question: " + f.lastPm(), f.pmHas("How do you want to start the bingo?"));
+        assertTrue(b.answer(2, "1", say()));                       // and the setup carries on
+        assertTrue(f.lastPm(), f.lastPm().contains("How many players"));
+    }
+
+    @Test
+    public void aNumberDuringTheIntroductionIsNotASongRequest() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        b.answer(2, "1", say());
+        b.answer(2, "1", say());                                   // English, the introduction starts
+        assertTrue("a bare 2 fell through to the song request", b.answer(2, "2", say()));
+        assertTrue(f.lastPm(), f.lastPm().contains("introduction is playing"));
+    }
+
+    @Test
     public void theModeMenuClosesItself() {
         Fake f = new Fake().users(2, 3);
         Bingo b = new Bingo(f, new Random(1));
