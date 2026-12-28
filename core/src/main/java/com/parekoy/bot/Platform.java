@@ -95,6 +95,10 @@ public interface Platform {
     default int djSharedCueCount(String kind) { return 0; }
     default short[] djSharedCue(String kind, int index) { return null; }
 
+    /** 2.18: one of the bingo clips (a number call, the host's voice, the cage shake, the music),
+     *  decoded to 48 kHz stereo PCM. Null when this device has no such clip. */
+    default short[] bingoClip(String name) { return null; }
+
     /** A folder the bot may write to (dl makes its MP3 here before uploading it). */
     default java.io.File workDir() { return new java.io.File(System.getProperty("java.io.tmpdir")); }
     /** App-private durable storage, distinct from a cache that the OS may evict. */

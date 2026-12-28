@@ -362,6 +362,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     // small timers run on the bot thread
     private final List<Object[]> timers = new ArrayList<>();
     /** Guess the Song session; every selected video/song is reserved before playback. */
+    // 2.18: the bingo game, ported from the PC bot
+    public final Bingo bingo;
+
     private final GuessSongGame guessSong = new GuessSongGame();
     private long guessSessionGeneration;
     private long guessEndingToken;
@@ -400,6 +403,36 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     public ParekoyBot(BotConfig cfg, Platform pf) {
+        bingo = new Bingo(new Bingo.Host() {
+            @Override public void pm(int uid, String text) { sendPrivate(uid, text); }
+            @Override public void channel(String text) { sendChannel(text); }
+            @Override public void broadcast(String text) { broadcastRaw(text); }
+            @Override public String nick(int uid) { return nickOf(uid); }
+            @Override public boolean online(int uid) { try { User u = new User(); return tt.getUser(uid, u); } catch (Throwable e) { return false; } }
+            @Override public boolean inChannel(int uid) { try { User u = new User(); return tt.getUser(uid, u) && u.nChannelID == tt.getMyChannelID(); } catch (Throwable e) { return false; } }
+            @Override public int[] serverUsers() {
+                try {
+                    IntPtr n = new IntPtr();
+                    if (!tt.getServerUsers(null, n) || n.value <= 0) return new int[0];
+                    User[] users = new User[n.value];
+                    for (int k = 0; k < users.length; k++) users[k] = new User();
+                    if (!tt.getServerUsers(users, n)) return new int[0];
+                    int[] out = new int[Math.min(n.value, users.length)];
+                    for (int k = 0; k < out.length; k++) out[k] = users[k] == null ? 0 : users[k].nUserID;
+                    return out;
+                } catch (Throwable e) { return new int[0]; }
+            }
+            @Override public int myUid() { try { return tt.getMyUserID(); } catch (Throwable e) { return 0; } }
+            @Override public boolean admin(int uid) { return isAdmin(uid); }
+            @Override public void kick(int uid) { try { tt.doKickUser(uid, 0); } catch (Throwable e) { pf.log("Bingo: kick error for " + uid + ": " + e); } }
+            @Override public void say(short[] pcm) { player.say(pcm); }
+            @Override public boolean voiceBusy() { return player.voiceBusyNow(); }
+            @Override public void log(String line) { pf.log(line); }
+            @Override public short[] clip(String name) { try { return pf.bingoClip(name); } catch (Throwable e) { return null; } }
+            @Override public void after(long ms, Runnable r) { ParekoyBot.this.after(ms, r); }
+            @Override public void bg(Runnable r) { searches.submit(r); }
+            @Override public void music(boolean on, boolean duck) { bingoMusic(on); }
+        });
         this.cfg = cfg;
         this.pf = pf;
         this.volume = Math.max(0, Math.min(250, cfg.volume));
@@ -791,6 +824,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 if (m.nClientEvent == ClientEvent.CLIENTEVENT_CMD_USER_JOINED && m.user != null) {
                     Integer pc = userChan.put(m.user.nUserID, m.user.nChannelID);
                     jail.onUserJoined(m.user);
+                    bingo.checkBanOnLogin(m.user.nUserID);   // 2.18: kicked for false bingo, still blocked
                     deliverPendingPms(m.user);                    // 0.19, Python tries again on join
                     // 1.4 MOTD, Python's main place: someone really came into the bot's channel
                     if (m.user.nChannelID > 0 && m.user.nChannelID == tt.getMyChannelID()) maybeSendMotd(m.user);
@@ -2007,6 +2041,11 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (plState.containsKey(uid)) { playlistAnswer(uid, text, reply); return; }
         if (linkState.containsKey(uid)) { linkAnswer(uid, nick, text, reply); return; }
         if (rsState.containsKey(uid)) { rsAnswer(uid, text, reply); return; }
+        // 2.18: a bingo question takes the next message as its answer (and a bare number while
+        // the Unlucky Number window is open), before a bare 2-10 can become a song request
+        if (bingo.answer(uid, text, reply::say)) return;
+        // 2.18: a player in a running bingo game may not use other commands by private message
+        if (bingo.blocksCommand(uid, priv) && !cmd.equals("bingo")) { reply.say(Bingo.L_CMD_BLOCKED); return; }
         // 0.18: Python checks the 2-10 song request (shared one first) and then the ded questions
         if (shared != null && sharedAnswer(uid, text, reply)) return;
         if (multiState.containsKey(uid)) { multiAnswer(uid, text, reply); return; }
@@ -2182,6 +2221,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 return;
             case "unban":
                 unbanCmd(arg, reply);
+                return;
+            case "bingo":                                       // 2.18
+                bingo.command(uid, arg, priv, reply::say);
                 return;
             case "8d":
                 eightDCmd(arg, reply);
@@ -2882,7 +2924,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private boolean hasOpenQuestion(int uid) {
         return wpState.containsKey(uid) || lyricsState.containsKey(uid) || bringState.containsKey(uid)
                 || dlpState.containsKey(uid) || plState.containsKey(uid) || linkState.containsKey(uid)
-                || rsState.containsKey(uid);
+                || rsState.containsKey(uid) || bingo.openQuestion(uid);
     }
 
     private static final java.util.Set<String> LOCK_FREE = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -2895,7 +2937,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             "lock", "unlock", "rs", "soft_restart", "u", "url",
             "pq", "play_queue", "qd", "queue_delete", "m", "mode", "sh", "shuffle", "xf", "crossfade", "b", "prev",
             "wp", "wattpad", "ly", "lyrics", "ai", "gm", "gemini", "jail", "unjail", "jailtime", "jailed",
-            "x", "pause", "br", "bring", "rb", "rootmove", "rv",
+            "x", "pause", "br", "bring", "rb", "rootmove", "rv", "bingo",
             "ss", "stop_all", "ytm", "yt",
             "ded", "dedicate", "j", "+", "-", "t", "ct", "oras", "c", "k", "orasinterval", "tm",
             "pm", "lc", "lock_channel", "ulc", "unlock_channel", "tl", "transfer_lock", "gltt", "filter",
@@ -3558,6 +3600,72 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         else { reply.say("Usage: 8d (on or off), 8d on, 8d off"); return; }
         reply.say(on ? "\uD83C\uDF00 8D audio ON - the sound goes round your head."
                      : "8D audio OFF.");
+    }
+
+    // ---------------------------------------------------------------- 2.18: bingo
+
+    /** A server-wide line from a game. No confirmation goes back to anyone; a server that does
+     *  not allow the bot to broadcast gets it in the channel instead. */
+    private void broadcastRaw(String text) {
+        try {
+            if (!canBroadcast()) { sendChannel("\uD83D\uDCE2 " + text); return; }
+            boolean sent = false;
+            for (String part : split(text, 480)) {
+                TextMessage msg = new TextMessage();
+                msg.nMsgType = TextMsgType.MSGTYPE_BROADCAST;
+                msg.nToUserID = 0;
+                msg.nChannelID = 0;
+                msg.szMessage = bmp(part);
+                msg.bMore = false;
+                if (tt.doTextMessage(msg) > 0) sent = true;
+            }
+            if (!sent) sendChannel("\uD83D\uDCE2 " + text);
+        } catch (Throwable e) {
+            pf.log("Bingo broadcast failed: " + e);
+            try { sendChannel("\uD83D\uDCE2 " + text); } catch (Throwable ignored) { }
+        }
+    }
+
+    /** The bingo background music: a looping track mixed under the game, faded out when it ends. */
+    private volatile boolean bingoMusicOn;
+    private Thread bingoMusicThread;
+    private LiveMix bingoMusicMix;
+
+    private void bingoMusic(final boolean on) {
+        bingoMusicOn = on;
+        LiveMix mix = bingoMusicMix;
+        if (mix != null) mix.setOn(on);
+        if (!on) return;
+        Thread t = bingoMusicThread;
+        if (t != null && t.isAlive()) return;
+        t = new Thread(() -> {
+            short[] pcm = null;
+            try { pcm = pf.bingoClip("music"); } catch (Throwable ignored) { }
+            if (pcm == null || pcm.length < 9600) { bingoMusicOn = false; return; }
+            LiveMix m = new LiveMix("bingo-music");
+            m.setGain(0.5f);
+            m.setOn(true);
+            bingoMusicMix = m;
+            player.addLive(m);
+            int pos = 0;
+            try {
+                while (bingoMusicOn) {
+                    int n = Math.min(9600, pcm.length - pos);   // 100 ms of 48 kHz stereo
+                    m.write(pcm, n, 2);
+                    pos += n;
+                    if (pos >= pcm.length) pos = 0;
+                    Thread.sleep(100);
+                }
+            } catch (InterruptedException ignored) {
+            } finally {
+                m.setOn(false);
+                player.removeLive(m);
+                if (bingoMusicMix == m) bingoMusicMix = null;
+            }
+        }, "bingo-music");
+        t.setDaemon(true);
+        bingoMusicThread = t;
+        t.start();
     }
 
     // ---------------------------------------------------------------- 2.17: the IPTV player

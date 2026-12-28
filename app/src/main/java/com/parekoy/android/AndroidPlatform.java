@@ -85,6 +85,48 @@ public class AndroidPlatform implements Platform {
     @Override public short[] djTopicCue(String djName, int topicIndex, int partIndex) {
         try { return decodeDjAsset(djCatalog().topicPartAsset(djName, topicIndex, partIndex)); } catch (Exception e) { return null; }
     }
+    // 2.18: the bingo clips. Plain assets under assets/bingo, decoded with the same ffmpeg the DJ
+    // cues use. The number calls are decoded when they are called (there are 75 of them, too many
+    // to hold in memory); the named clips are kept once decoded because every game uses them.
+    private final java.util.Map<String, short[]> bingoCache = new java.util.HashMap<>();
+
+    @Override public short[] bingoClip(String name) {
+        if (name == null || !name.matches("[a-z0-9_]{1,24}")) return null;
+        synchronized (bingoCache) { short[] hit = bingoCache.get(name); if (hit != null) return hit; }
+        for (String ext : new String[]{".ogg", ".mp3", ".wav"}) {
+            String asset = "bingo/" + name + ext;
+            try (InputStream in = app.getAssets().open(asset)) {
+                short[] pcm = decodeBingoAsset(asset);
+                if (pcm != null && pcm.length > 0) {
+                    if (!name.startsWith("n")) synchronized (bingoCache) { if (bingoCache.size() > 12) bingoCache.clear(); bingoCache.put(name, pcm); }
+                    return pcm;
+                }
+                return null;
+            } catch (java.io.FileNotFoundException e) {
+                // no clip in this extension: try the next one
+            } catch (Exception e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private short[] decodeBingoAsset(String assetPath) throws Exception {
+        String suffix = assetPath.substring(assetPath.lastIndexOf('.'));
+        File tmp = File.createTempFile("bingo-clip-", suffix, app.getCacheDir());
+        try {
+            try (InputStream in = app.getAssets().open(assetPath); java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+                byte[] b = new byte[8192]; int n;
+                while ((n = in.read(b)) > 0) out.write(b, 0, n);
+            }
+            Process p = startFfmpeg(java.util.Arrays.asList("-hide_banner", "-loglevel", "error", "-nostdin",
+                    "-i", tmp.getAbsolutePath(), "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"));
+            return DjDecode.read(p, 15000, 48000 * 4 * 60);
+        } finally {
+            tmp.delete();
+        }
+    }
+
     private short[] decodeDjAsset(String relative) throws Exception {
         if (relative == null) return null;
         String path = relative.startsWith("dj/") ? relative : "dj/" + relative;
