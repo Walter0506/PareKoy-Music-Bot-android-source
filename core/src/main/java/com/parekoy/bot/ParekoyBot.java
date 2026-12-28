@@ -2042,6 +2042,10 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 || dlpState.containsKey(uid) || plState.containsKey(uid) || linkState.containsKey(uid)
                 || rsState.containsKey(uid) || multiState.containsKey(uid) || dedState.containsKey(uid);
         if (bingo.answer(uid, text, otherQuestion, reply::say)) return;
+        // 2.18.7: a waiting question keeps only its own answers (yes, no, cancel, a bare number).
+        // Any other message that names a command runs as that command, and the question stays open.
+        boolean commandWins = otherQuestion && Prompts.commandWins(text, KNOWN_CMDS);
+        if (!commandWins) {
         // Python: an open dlp or playlist question takes the user's next message as its answer.
         // 0.13: Python checks its Wattpad question (wattpad_state) before the other questions.
         if (wpState.containsKey(uid)) { wattpadAnswer(uid, text, reply); return; }
@@ -2058,6 +2062,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (multiState.containsKey(uid)) { multiAnswer(uid, text, reply); return; }
         if (dedState.containsKey(uid)) { dedAnswer(uid, text, reply); return; }
         if (joinRequests.containsKey(uid) && lockAnswer(uid, text, reply)) return; // 0.19 lc: owner's Y/N
+        }   // 2.18.7: end of the waiting questions
         // 0.18, Python: +30 and -30 are + and - with 30 (+ or - alone: 15)
         if (cmd.length() > 1 && (cmd.charAt(0) == '+' || cmd.charAt(0) == '-') && arg.isEmpty()) {
             arg = cmd.substring(1);

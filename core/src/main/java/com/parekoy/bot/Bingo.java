@@ -79,7 +79,6 @@ public final class Bingo {
     static final String L_DELAY_INVALID = "Reply 1 for 15 seconds, 2 for 20 seconds, 3 for 30 seconds.";
     static final String L_CONFIRM_HELP = "Y to confirm your combination, type no to enter your numbers again.";
     static final String L_LEFT_SELF = "You left the bingo game.";
-    static final String L_DEAL_ACK = "Okay, I'm now asking every player to enter their own Bingo numbers by private message. I'll tell you when everyone has confirmed.";
     static final String L_ALL_CONFIRMED = "Okay, all players have confirmed their Bingo numbers. Shall we start? yes or no.";
     static final String L_STOPPED_FEW = "\uD83C\uDFB1 The bingo game was stopped because there are not enough players left.";
     static final String L_ENDED_FEW = "\uD83C\uDFB1 The bingo game ended because there are not enough players left.";
@@ -201,6 +200,19 @@ public final class Bingo {
     // ---------------------------------------------------------------- small helpers
     public static String letter(int n) { return LETTERS[(n - 1) / 15]; }
     public static String label(int n) { return letter(n) + "-" + n; }
+
+    /** 2.18.8: the name of the game, from the game itself - never a default. */
+    static String modeName(boolean unlucky, boolean letters) {
+        return unlucky ? "Unlucky Number" : (letters ? "Original Bingo" : "Lucky 7");
+    }
+
+    /** How the numbers are picked, in the game's own words. */
+    static String numbersRule(int count, boolean letters) {
+        if (letters && count == 5) return "one for each letter";
+        return count + " numbers, any from 1 to " + 75;
+    }
+
+    private String gameName(Game g) { return g == null ? "Bingo" : modeName(g.unlucky, g.letters); }
 
     static String numbersText(int[] nums) { return numbersText(nums, true); }
 
@@ -495,10 +507,12 @@ public final class Bingo {
         for (int uid : setup.chosen) game.players.put(uid, new P(uid, nickOf(uid)));
         entries.clear();
         for (int uid : game.players.keySet()) entries.put(uid, new Entry(game.count));
-        sayOwner(L_DEAL_ACK);
+        sayOwner("Okay, I'm now asking every player to enter their own " + gameName(game)
+                + " numbers by private message. I'll tell you when everyone has confirmed.");
         for (int uid : new ArrayList<>(game.players.keySet())) {
-            host.pm(uid, "\uD83C\uDFB1 " + starterName + " started a BINGO game! You choose your own numbers: one for each letter. "
-                    + "Please reply to me here by private message. Type 'cancel' to leave the game.");
+            host.pm(uid, "\uD83C\uDFB1 " + starterName + " started a game of " + gameName(game)
+                    + "! You choose your own numbers: " + numbersRule(game.count, game.letters)
+                    + ". Please reply to me here by private message. Type 'cancel' to leave the game.");
             prompt(uid, 0, "");
         }
     }
@@ -564,7 +578,7 @@ public final class Bingo {
         e.nums[e.step] = n;
         e.step++;
         if (e.step == game.count) {
-            host.pm(uid, "Your Bingo combination:\n" + numbersText(e.nums, letters)
+            host.pm(uid, (game.unlucky ? "Your numbers:" : "Your " + gameName(game) + " numbers:") + "\n" + numbersText(e.nums, letters)
                     + "\nIs this correct? Y to confirm, type no to enter your numbers again.");
         } else {
             prompt(uid, e.step, "");
@@ -599,7 +613,7 @@ public final class Bingo {
         StringBuilder names = new StringBuilder();
         for (P p : g.players.values()) { if (names.length() > 0) names.append(", "); names.append(p.name); }
         String howMany = g.letters ? "all five of your B-I-N-G-O numbers" : "all " + g.count + " of your numbers";
-        say("\uD83C\uDFB1 BINGO starts! Players: " + names + ". A number will be called every " + delay
+        say("\uD83C\uDFB1 " + gameName(g) + " starts! Players: " + names + ". A number will be called every " + delay
                 + " seconds. Say 'bingo' when " + howMany + " have been called.");
         playClip("start", () -> host.after(1500, () -> callNext(g)));
     }

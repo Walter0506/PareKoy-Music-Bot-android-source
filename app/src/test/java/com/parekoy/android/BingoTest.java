@@ -122,7 +122,7 @@ public class BingoTest {
         // any number from 1 to 75, in any letter order
         int[] seven = {70, 3, 44, 15, 61, 22, 9};
         for (int v : seven) assertTrue("" + v, b.answer(3, "" + v, say()));
-        assertTrue(f.lastPm(), f.lastPm().contains("Your Bingo combination"));
+        assertTrue(f.lastPm(), f.lastPm().contains("numbers:"));
         assertTrue(f.lastPm(), f.lastPm().contains("7. 9"));
         b.answer(3, "y", say());
         for (int i = 0; i < 7; i++) b.answer(2, "" + (2 + i), say());
@@ -188,7 +188,7 @@ public class BingoTest {
         b.answer(2, "yes", say());
         assertTrue(f.lastPm(), f.lastPm().contains("How many seconds between each number"));
         b.answer(2, "1", say());
-        assertTrue(f.chanHas("BINGO starts! Players: nick2, nick3"));
+        assertTrue(f.chanHas("Original Bingo starts! Players: nick2, nick3"));
         assertTrue(f.chanHas("every 15 seconds"));
     }
 
@@ -267,7 +267,7 @@ public class BingoTest {
         b.answer(3, "33", say());
         b.answer(3, "47", say());
         b.answer(3, "70", say());
-        assertTrue(f.lastPm(), f.lastPm().contains("Your Bingo combination"));
+        assertTrue(f.lastPm(), f.lastPm().contains("numbers:"));
         b.answer(3, "y", say());
         b.answer(4, "5", say());
         b.answer(4, "25", say());
@@ -395,6 +395,67 @@ public class BingoTest {
         // player 3 has a song request open and no bingo question: the number stays theirs
         assertFalse(b.answer(3, "2", true, say()));
         assertFalse(b.answer(3, "2", false, say()));   // and with nothing open they are not asked anything either
+    }
+
+    /** Every message after the mode was chosen, joined, so a test can look at what was posted. */
+    static String postedAfter(Fake f, int pmFrom, int chanFrom) {
+        StringBuilder b = new StringBuilder();
+        for (int i = pmFrom; i < f.pm.size(); i++) b.append(f.pm.get(i)).append('\n');
+        for (int i = chanFrom; i < f.chan.size(); i++) b.append(f.chan.get(i)).append('\n');
+        return b.toString();
+    }
+
+    @Test
+    public void thePostedTextNamesTheGameHeChose() {
+        // Original Bingo
+        Fake f1 = new Fake().users(2, 3);
+        Bingo b1 = new Bingo(f1, new Random(1));
+        b1.command(2, "", true, say());
+        int pm = f1.pm.size(), ch = f1.chan.size();
+        b1.answer(2, "1", say());
+        b1.answer(2, "1", say());
+        b1.answer(2, "skip", say());
+        b1.answer(2, "2", say());
+        b1.answer(2, "2", say());
+        b1.answer(2, "yes", say());
+        b1.answer(2, "yes", say());
+        fiveNumbers(b1, 2, 3, 20, 33, 47, 70);
+        fiveNumbers(b1, 3, 5, 25, 40, 55, 75);
+        String one = postedAfter(f1, pm, ch);
+        assertTrue("Original Bingo is not named: " + one, one.contains("Original Bingo"));
+
+        // Lucky 7
+        Fake f3 = new Fake().users(2, 3);
+        Bingo b3 = new Bingo(f3, new Random(1));
+        b3.command(2, "", true, say());
+        int pm3 = f3.pm.size(), ch3 = f3.chan.size();
+        b3.answer(2, "3", say());
+        b3.answer(2, "1", say());
+        b3.answer(2, "skip", say());
+        b3.answer(2, "2", say());
+        b3.answer(2, "2", say());
+        b3.answer(2, "yes", say());
+        b3.answer(2, "yes", say());
+        fiveNumbers(b3, 2, 1, 16, 31, 46, 61, 70, 8);
+        fiveNumbers(b3, 3, 2, 17, 32, 47, 62, 71, 9);
+        String three = postedAfter(f3, pm3, ch3);
+        assertTrue("Lucky 7 is not named: " + three, three.contains("Lucky 7"));
+        assertFalse("Lucky 7 was described as Original Bingo: " + three, three.contains("one for each letter"));
+        assertFalse(three.contains("Original Bingo"));
+
+        // Unlucky Number
+        Fake f2 = new Fake().users(2, 3);
+        Bingo b2 = new Bingo(f2, new Random(1));
+        b2.command(2, "", true, say());
+        int pm2 = f2.pm.size(), ch2 = f2.chan.size();
+        b2.answer(2, "2", say());
+        b2.answer(2, "1", say());
+        f2.advance(10);
+        fiveNumbers(b2, 3, 3, 20, 33, 47, 70);
+        fiveNumbers(b2, 4, 5, 25, 40, 55, 75);
+        String two = postedAfter(f2, pm2, ch2);
+        assertTrue("Unlucky Number is not named: " + two, two.contains("Unlucky Number"));
+        assertFalse(two.contains("Original Bingo"));
     }
 
     @Test
