@@ -50,7 +50,12 @@ public class BingoTest {
         @Override public void say(short[] pcm) { }
         @Override public boolean voiceBusy() { return false; }
         @Override public void log(String line) { log.add(line); }
-        @Override public short[] clip(String name) { clips.add(name); return new short[]{1, 2}; }
+        boolean tagalog;
+        @Override public short[] clip(String name) {
+            clips.add(name);
+            if (name.endsWith("_tl") && !tagalog) return null;
+            return new short[]{1, 2};
+        }
         @Override public void after(long ms, Runnable r) { q.add(new Object[]{Long.valueOf(now + ms), seq++, r}); }
         @Override public void bg(Runnable r) { r.run(); }
         @Override public void music(boolean on, boolean duck) { }
@@ -107,6 +112,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "3", say());
+        b.answer(2, "1", say());
         assertTrue(f.pmHas("seven numbers"));
         b.answer(2, "skip", say());
         b.answer(2, "2", say());
@@ -130,6 +136,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "3", say());
+        b.answer(2, "1", say());
         b.answer(2, "skip", say());
         b.answer(2, "2", say());
         b.answer(2, "2", say());
@@ -156,7 +163,8 @@ public class BingoTest {
     /** Runs the setup up to the point where both players are typing their numbers. */
     static void startOriginal(Fake f, Bingo b, int owner, int... players) {
         b.command(owner, "", true, say());
-        b.answer(owner, "1", say());
+        b.answer(owner, "1", say());        // Original Bingo
+        b.answer(owner, "1", say());        // English
         b.answer(owner, "skip", say());
         b.answer(owner, "2", say());        // whole server
         b.answer(owner, "" + (players.length + 1), say());
@@ -248,7 +256,8 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());                 // Unlucky Number
-        f.advance(10);                           // Jenny's introduction, then the window opens
+        b.answer(2, "1", say());                 // English
+        f.advance(10);                           // the host's introduction, then the window opens
         assertTrue(f.chanHas("your five numbers"));
         // the first number is the B number and puts the player in
         b.answer(3, "3", say());
@@ -279,6 +288,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());
+        b.answer(2, "1", say());
         f.advance(10);
         fiveNumbers(b, 3, 12, 22, 33, 44, 66);
         b.answer(2, "go", say());
@@ -291,6 +301,7 @@ public class BingoTest {
         Bingo b = new Bingo(f, new Random(1));
         b.command(2, "", true, say());
         b.answer(2, "2", say());                 // Unlucky Number
+        b.answer(2, "1", say());                 // English
         f.advance(10);
         assertTrue(f.clips.toString(), f.clips.contains("bingo_unlucky_intro"));
         assertTrue(f.clips.toString(), f.clips.contains("bingo_unlucky_host"));
@@ -300,10 +311,37 @@ public class BingoTest {
         Bingo c = new Bingo(g, new Random(1));
         c.command(2, "", true, say());
         c.answer(2, "3", say());                 // Lucky 7
+        c.answer(2, "1", say());                 // English
         g.advance(10);
         assertTrue(g.clips.toString(), g.clips.contains("bingo_lucky7_intro"));
         assertTrue(g.clips.toString(), g.clips.contains("bingo_lucky7_host"));
         assertTrue(g.lastPm(), g.lastPm().contains("How do you want to start the bingo?"));
+    }
+
+    @Test
+    public void tagalogAsksForTheTagalogClipFirstAndFallsBackToEnglish() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        b.answer(2, "1", say());                 // Original Bingo
+        b.answer(2, "2", say());                 // Tagalog
+        f.advance(10);
+        assertTrue(f.clips.toString(), f.clips.contains("intro_tl"));
+        assertTrue(f.clips.toString(), f.clips.contains("intro"));
+        assertTrue(f.clips.toString(), f.clips.contains("host_tl"));
+    }
+
+    @Test
+    public void tagalogUsesTheTagalogClipWhenItIsThere() {
+        Fake f = new Fake().users(2, 3);
+        f.tagalog = true;
+        Bingo b = new Bingo(f, new Random(1));
+        b.command(2, "", true, say());
+        b.answer(2, "1", say());
+        b.answer(2, "2", say());
+        f.advance(10);
+        assertTrue(f.clips.toString(), f.clips.contains("intro_tl"));
+        assertFalse(f.clips.toString(), f.clips.contains("intro"));
     }
 
     @Test

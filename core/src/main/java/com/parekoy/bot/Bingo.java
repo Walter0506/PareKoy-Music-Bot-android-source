@@ -62,7 +62,7 @@ public final class Bingo {
     public interface Say { void say(String s); }
 
     // ---------------------------------------------------------------- the lines (from bingo_lines.txt)
-    static final String L_START_PROMPT = "\uD83C\uDFB1 BINGO! Jenny, your host, will introduce the game first. "
+    static final String L_START_PROMPT = "\uD83C\uDFB1 BINGO! Your host will introduce the game first. "
             + "Reply 'skip' to skip the introduction, or 0 to cancel.";
     static final String L_INTRO_SKIPPED = "Okay, skipping the introduction.";
     static final String L_NO_AUDIO = "\u26A0\uFE0F No bingo audio files were found, so numbers will be announced as text in the channel.";
@@ -190,6 +190,10 @@ public final class Bingo {
     private long gen;
     /** The last Unlucky Number collection: when it closes, and when it starts on its own. */
     private long collectDeadline, collectQuiet;
+    /** "en" or "tl": which set of voice clips the game speaks with. */
+    private String lang = "en";
+
+    static final String L_LANG = "\uD83C\uDFB1 Which language for the numbers?\n1. English\n2. Tagalog\n(Reply 0 to cancel.)";
 
     public Bingo(Host host) { this(host, new Random()); }
     public Bingo(Host host, Random random) { this.host = host; this.random = random; }
@@ -275,6 +279,7 @@ public final class Bingo {
         if (setup == null) return;
         switch (setup.step) {
             case "MODE": sayOwner(L_MODE_MENU); break;
+            case "LANG": sayOwner(L_LANG); break;
             case "ASK_SCOPE": sayOwner(L_SCOPE); break;
             case "ASK_COUNT": sayOwner(setup.scope.equals("channel") ? L_CHANNEL_COUNT : L_SERVER_COUNT); break;
             case "ASK_DELAY": sayOwner(L_ASK_DELAY); break;
@@ -296,6 +301,14 @@ public final class Bingo {
                 Integer n = number(low);
                 if (n == null || n < 1 || n > 3) { sayOwner(L_MODE_MENU); return true; }
                 setup.mode = n == 1 ? "original" : (n == 2 ? "unlucky" : "lucky7");
+                setup.step = "LANG";
+                sayOwner(L_LANG);
+                return true;
+            }
+            case "LANG": {
+                Integer n = number(low);
+                if (n == null || (n != 1 && n != 2)) { sayOwner(L_LANG); return true; }
+                lang = n == 1 ? "en" : "tl";
                 startIntro();
                 return true;
             }
@@ -353,7 +366,7 @@ public final class Bingo {
         sayOwner(L_INTRO_SKIPPED + "\n" + L_SCOPE);
     }
 
-    /** What comes after Jenny has introduced the game: the setup, or the Unlucky Number window. */
+    /** What comes after the host has introduced the game: the setup, or the Unlucky Number window. */
     private void afterIntro() {
         if (setup == null) return;
         if ("unlucky".equals(setup.mode)) { startCollect(); return; }
@@ -361,7 +374,7 @@ public final class Bingo {
         sayOwner(L_SCOPE);
     }
 
-    /** Jenny introduces the game, then the scope question. */
+    /** The host introduces the game, then the scope question. */
     private void startIntro() {
         if (setup == null) return;
         setup.step = "INTRO";
@@ -625,7 +638,7 @@ public final class Bingo {
         return pick;
     }
 
-    /** The private progress notes, and Jenny's "someone is close" line. */
+    /** The private progress notes, and the host's "someone is close" line. */
     private void hits(Game g, int n, int k, String label) {
         if (game != g) return;
         List<Integer> newlyClose = new ArrayList<>();
@@ -965,10 +978,13 @@ public final class Bingo {
 
     /** Plays one clip over the channel; `missing` runs instead when this device has no clip for it. */
     private void playClip(String name, Runnable then, Runnable missing) {
+        final boolean tagalog = "tl".equals(lang);
         host.bg(() -> {
-            short[] pcm = host.clip(name);
+            short[] pcm = tagalog ? host.clip(name + "_tl") : null;
+            if (pcm == null || pcm.length == 0) pcm = host.clip(name);   // English is the fallback
+            final short[] got = pcm;
             host.after(0, () -> {
-                if (pcm != null && pcm.length > 0) { host.say(pcm); waitVoice(then, 0); }
+                if (got != null && got.length > 0) { host.say(got); waitVoice(then, 0); }
                 else { if (missing != null) missing.run(); if (then != null) then.run(); }
             });
         });
