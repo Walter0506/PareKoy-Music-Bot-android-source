@@ -80,6 +80,11 @@ public class BingoTest {
 
     static Bingo.Say say() { return s -> { }; }
 
+    /** Always picks the lowest number left, so a test knows exactly what was called. */
+    static final class InOrder extends Random {
+        @Override public int nextInt(int bound) { return 0; }
+    }
+
     static final class Rep implements Bingo.Say {
         final List<String> lines = new ArrayList<>();
         @Override public void say(String s) { lines.add(s); }
@@ -359,6 +364,73 @@ public class BingoTest {
         f.admin = true;
         b.command(3, "stop", true, r);
         assertTrue(f.chanHas("The bingo game was stopped"));
+    }
+
+    /** Runs the caller until the player is told they have every number, then lets them claim. */
+    static void playToAWin(Fake f, Bingo b, int uid, int maxCalls) {
+        for (int i = 0; i < maxCalls && !f.pmHas("type 'bingo' now!"); i++) f.advance(15 * 1000L);
+        assertTrue("the player never got all their numbers: " + f.pm, f.pmHas("type 'bingo' now!"));
+        b.command(uid, "", true, say());
+        assertTrue("a valid claim was not acknowledged: " + f.pm, f.pmHas("Hey, you're BINGO now!"));
+        b.answer(uid, "1", say());
+    }
+
+    @Test
+    public void luckySevenEndsWhenThePlayerCallsBingoAtSeven() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new InOrder());
+        setupToEntry(f, b, 2, 3, 3);
+        numbers(b, 2, 1, 2, 3, 4, 5, 6, 7);
+        numbers(b, 3, 8, 9, 10, 11, 12, 13, 14);
+        b.answer(2, "yes", say());
+        b.answer(2, "1", say());
+        playToAWin(f, b, 2, 80);
+        assertTrue(f.chan.toString(), f.chanHas("nick2 says BINGO!"));
+        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 got bingo in the bingo game!"));
+        // the round is over: bingo now starts a fresh setup instead of claiming again
+        f.advance(10_000);                 // the win clip finishes and the game is put away
+        b.command(2, "", true, say());
+        assertTrue(f.lastPm(), f.lastPm().contains("Which bingo do you want to play?"));
+    }
+
+    @Test
+    public void originalBingoEndsWhenThePlayerCallsBingoAtFive() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new InOrder());
+        setupToEntry(f, b, 2, 1, 3);
+        numbers(b, 2, 1, 16, 31, 46, 61);
+        numbers(b, 3, 2, 17, 32, 47, 62);
+        b.answer(2, "yes", say());
+        b.answer(2, "1", say());
+        playToAWin(f, b, 2, 80);
+        assertTrue(f.chan.toString(), f.chanHas("nick2 says BINGO!"));
+    }
+
+    @Test
+    public void unluckyEndsByItselfWhenOnePlayerIsLeft() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new Random(3));
+        setupToEntry(f, b, 2, 2, 3);
+        numbers(b, 2, 1, 16, 31, 46, 61);
+        numbers(b, 3, 2, 17, 32, 47, 62);
+        b.answer(2, "yes", say());
+        b.answer(2, "1", say());
+        f.advance(15 * 1000L * 80);
+        assertTrue(f.chan.toString(), f.chanHas("is the last one standing and wins Unlucky Number"));
+    }
+
+    @Test
+    public void aClaimTypedInTheChannelCountsToo() {
+        Fake f = new Fake().users(2, 3);
+        Bingo b = new Bingo(f, new InOrder());
+        setupToEntry(f, b, 2, 3, 3);
+        numbers(b, 2, 1, 2, 3, 4, 5, 6, 7);
+        numbers(b, 3, 8, 9, 10, 11, 12, 13, 14);
+        b.answer(2, "yes", say());
+        b.answer(2, "1", say());
+        for (int i = 0; i < 80 && !f.pmHas("type 'bingo' now!"); i++) f.advance(15 * 1000L);
+        b.command(2, "", false, say());            // in the channel, not by private message
+        assertTrue(f.pm.toString(), f.pmHas("Hey, you're BINGO now!"));
     }
 
     @Test
