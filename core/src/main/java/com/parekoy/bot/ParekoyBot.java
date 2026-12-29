@@ -2052,7 +2052,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         boolean otherQuestion = wpState.containsKey(uid) || lyricsState.containsKey(uid) || bringState.containsKey(uid)
                 || dlpState.containsKey(uid) || plState.containsKey(uid) || linkState.containsKey(uid)
                 || rsState.containsKey(uid) || multiState.containsKey(uid) || dedState.containsKey(uid);
-        if (bingo.answer(uid, text, otherQuestion, reply::say)) return;
+        if (bingo.answer(uid, text, priv, otherQuestion, reply::say)) return;
         // 2.18.7: a waiting question keeps only its own answers (yes, no, cancel, a bare number).
         // Any other message that names a command runs as that command, and the question stays open.
         boolean commandWins = otherQuestion && Prompts.commandWins(text, KNOWN_CMDS);
