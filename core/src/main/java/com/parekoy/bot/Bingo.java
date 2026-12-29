@@ -800,20 +800,20 @@ public final class Bingo {
         g.active = false;
         g.winner = done.get(0).uid;
         StringBuilder names = new StringBuilder();
-        StringBuilder labels = new StringBuilder();
         for (P p : done) {
             if (names.length() > 0) names.append(" and ");
             names.append(p.name);
-            for (int v : p.nums) { if (labels.length() > 0) labels.append(", "); labels.append(labelFor(g.mode, v)); }
         }
         if (done.size() > 1) {
-            say("\uD83C\uDF89 It's a tie! " + names + " both have every number called. Winning numbers: "
-                    + labels + " \u2014 all called \u2714 (verified correct).");
-            host.broadcast("BINGO! " + names + " tied in the bingo game!");
+            say("\uD83C\uDF89 BINGO! " + names + " completed their numbers in " + g.mode.name
+                    + " on the same call. It's a tie.");
+            host.broadcast("BINGO! A tie in " + g.mode.name + "!");
         } else {
-            say("\uD83C\uDF89 " + names + " says BINGO! Winning numbers: " + labels
-                    + " \u2014 all called \u2714 (verified correct).");
-            host.broadcast("BINGO! " + names + " got bingo in the bingo game!");
+            StringBuilder labels = new StringBuilder();
+            for (int v : done.get(0).nums) { if (labels.length() > 0) labels.append(", "); labels.append(labelFor(g.mode, v)); }
+            say("\uD83C\uDF89 BINGO! " + names + " has all " + done.get(0).nums.length + " numbers in "
+                    + g.mode.name + ": " + labels);
+            host.broadcast("BINGO! " + names + " won " + g.mode.name + "!");
         }
         host.log("Bingo: " + names + " completed every number; the round ended on the call");
         playClip("win", () -> endGame(g));

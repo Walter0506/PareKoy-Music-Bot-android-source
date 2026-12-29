@@ -270,7 +270,7 @@ public class BingoTest {
             total++;
         }
         assertTrue("calls " + total, total >= 20);
-        assertTrue("the round did not end on the winning call: " + f.chan, f.chanHas("says BINGO!"));
+        assertTrue("the round did not end on the winning call: " + f.chan, f.chanHas("BINGO! nick"));
     }
 
     @Test
@@ -302,11 +302,11 @@ public class BingoTest {
         numbers(b, 3, 5, 25, 40, 55, 75);
         b.answer(2, "yes", say());
         b.answer(2, "1", say());
-        for (int i = 0; i < 75 && !f.chanHas("says BINGO!"); i++) f.advance(15 * 1000L);
-        assertTrue(f.chan.toString(), f.chanHas("Winning numbers:"));
-        assertTrue(f.casts.contains("BINGO! nick2 got bingo in the bingo game!"));
+        for (int i = 0; i < 75 && !f.chanHas("BINGO! nick2"); i++) f.advance(15 * 1000L);
+        assertTrue(f.chan.toString(), f.chanHas("BINGO! nick2 has all 5 numbers in Original Bingo:"));
+        assertTrue(f.casts.contains("BINGO! nick2 won Original Bingo!"));
         int announced = 0;
-        for (String c : f.chan) if (c.contains("says BINGO!")) announced++;
+        for (String c : f.chan) if (c.contains("BINGO! nick2")) announced++;
         assertEquals("the win was announced more than once", 1, announced);
         b.command(2, "", true, say());                    // too late: the round is over
         assertEquals("the win was announced again", 1, announced);
@@ -386,8 +386,8 @@ public class BingoTest {
         b.answer(2, "yes", say());
         b.answer(2, "1", say());
         playToAWin(f, b, 80);
-        assertTrue(f.chan.toString(), f.chanHas("nick2 says BINGO!"));
-        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 got bingo in the bingo game!"));
+        assertTrue(f.chan.toString(), f.chanHas("BINGO! nick2 has all 7 numbers in Lucky 7: 1, 2, 3, 4, 5, 6, 7"));
+        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 won Lucky 7!"));
         assertTrue("no win clip: " + f.clips, f.clips.contains("win"));
         // the round is over: bingo now starts a fresh setup instead of claiming again
         f.advance(10_000);                 // the win clip finishes and the game is put away
@@ -405,8 +405,8 @@ public class BingoTest {
         b.answer(2, "yes", say());
         b.answer(2, "1", say());
         playToAWin(f, b, 80);
-        assertTrue(f.chan.toString(), f.chanHas("nick2 says BINGO!"));
-        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 got bingo in the bingo game!"));
+        assertTrue(f.chan.toString(), f.chanHas("BINGO! nick2 has all 5 numbers in Original Bingo:"));
+        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 won Original Bingo!"));
         assertTrue("the caller kept calling after the win: " + f.clips, f.clips.contains("win"));
     }
 
@@ -420,11 +420,9 @@ public class BingoTest {
         b.answer(2, "yes", say());
         b.answer(2, "1", say());
         playToAWin(f, b, 70);
-        assertTrue(f.chan.toString(), f.chanHas("It's a tie!"));
-        assertTrue(f.chan.toString(), f.chanHas("nick2 and nick3"));
-        assertTrue(f.chan.toString(), f.chanHas("Winning numbers:"));
-        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick2 and nick3 tied in the bingo game!"));
-        assertFalse("one name was announced as the only winner: " + f.chan, f.chanHas("says BINGO!"));
+        assertTrue(f.chan.toString(), f.chanHas("BINGO! nick2 and nick3 completed their numbers in Original Bingo on the same call. It's a tie."));
+        assertTrue(f.casts.toString(), f.casts.contains("BINGO! A tie in Original Bingo!"));
+        assertFalse("one name was announced as the only winner: " + f.chan, f.chanHas("has all 5 numbers"));
     }
 
     @Test
@@ -443,9 +441,9 @@ public class BingoTest {
         f.users.add(4);
         f.nicks.put(4, "nick3");
         f.chanOf.put(4, 7);
-        for (int i = 0; i < 70 && !f.chanHas("says BINGO!"); i++) f.advance(15 * 1000L);
-        assertTrue("the round did not end for the reconnected player: " + f.chan, f.chanHas("nick3 says BINGO!"));
-        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick3 got bingo in the bingo game!"));
+        for (int i = 0; i < 70 && !f.chanHas("BINGO! nick3"); i++) f.advance(15 * 1000L);
+        assertTrue("the round did not end for the reconnected player: " + f.chan, f.chanHas("BINGO! nick3 has all 5 numbers in Original Bingo:"));
+        assertTrue(f.casts.toString(), f.casts.contains("BINGO! nick3 won Original Bingo!"));
         assertTrue("the private win note went to the dead session: " + f.pm, f.pmHas("4|"));
     }
 
@@ -461,7 +459,7 @@ public class BingoTest {
         for (int i = 0; i < 8; i++) f.advance(15 * 1000L);
         assertTrue(f.pm.toString(), f.pmHas("1 is one of your numbers!"));
         assertFalse("a letter in a Lucky 7 private note: " + f.pm, f.pmHas("B1 is one of your numbers"));
-        assertTrue(f.chan.toString(), f.chanHas("Winning numbers: 1, 2, 3, 4, 5, 6, 7"));
+        assertTrue(f.chan.toString(), f.chanHas("has all 7 numbers in Lucky 7: 1, 2, 3, 4, 5, 6, 7"));
         assertFalse("a letter in the Lucky 7 win line: " + f.chan, f.chanHas("B1, I2"));
     }
 
