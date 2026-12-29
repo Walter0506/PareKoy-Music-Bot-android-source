@@ -140,7 +140,7 @@ public final class Bingo {
     }
 
     private static final class P {
-        final int uid;
+        int uid;                       // changes when the person drops and comes back
         final String name;
         int[] nums;
         P(int uid, String name) { this.uid = uid; this.name = name; }
@@ -198,6 +198,9 @@ public final class Bingo {
     public static String letter(int n) { return LETTERS[(n - 1) / 15]; }
     public static String label(int n) { return letter(n) + "-" + n; }
 
+    /** 2.19.1: Lucky 7 has no letters, so its numbers are shown plain (the PC 3.93 fix). */
+    static String labelFor(Mode mode, int n) { return mode != null && mode.letters ? label(n) : String.valueOf(n); }
+
     /** The PC bot's numbers_text: lettered games show one per line, Lucky 7 shows them in a row. */
     static String numbersText(int[] nums, Mode mode) {
         if (!mode.letters) {
@@ -232,6 +235,32 @@ public final class Bingo {
         try { return Integer.parseInt(s); } catch (NumberFormatException e) { return null; }
     }
 
+    /**
+     * 2.19.1: the player behind this session id. Someone who drops and comes back gets a new id,
+     * so when the id is unknown the name is used to find them, and the game follows them over.
+     */
+    private P resolve(int uid) {
+        Game g = game;
+        if (g == null) return null;
+        P p = g.players.get(uid);
+        if (p != null) return p;
+        String name = nickOf(uid).toLowerCase(Locale.ROOT);
+        for (P q : new ArrayList<>(g.players.values())) {
+            if (q.name == null || !q.name.toLowerCase(Locale.ROOT).equals(name)) continue;
+            int old = q.uid;
+            g.players.remove(old);
+            q.uid = uid;
+            g.players.put(uid, q);
+            if (g.out.remove(old)) g.out.add(uid);
+            if (g.closeSeen.remove(old)) g.closeSeen.add(uid);
+            Integer st = g.strikes.remove(old);
+            if (st != null) g.strikes.put(uid, st);
+            host.log("Bingo: " + q.name + " came back as a new session (" + old + " to " + uid + "), still in the game");
+            return q;
+        }
+        return null;
+    }
+
     private String nickOf(int uid) {
         String n = host.nick(uid);
         return n == null || n.trim().isEmpty() ? ("User " + uid) : n.trim();
@@ -250,7 +279,8 @@ public final class Bingo {
         if (a.equals("stop") || a.equals("cancel") || a.equals("end")) { stopCmd(uid, reply); return true; }
         if (a.equals("help") || a.equals("?")) { reply.say(helpText()); return true; }
         if (game != null) {
-            if (game.player(uid) != null && !game.out.contains(uid)) { claim(uid); return true; }
+            P p = resolve(uid);
+            if (p != null && !game.out.contains(uid)) { claim(uid); return true; }
             warnNonPlayer(uid);
             return true;
         }
@@ -654,7 +684,7 @@ public final class Bingo {
         g.called.add(n);
         g.calledSet.add(n);
         int k = g.called.size();
-        String label = label(n);
+        String label = labelFor(g.mode, n);
         String shake = pickShake(g);
         Runnable after = () -> { hits(g, n, k, label); waitDelay(g); };
         if (shake != null) playClip(shake, () -> numberAudio(g, n, k, label, after));
@@ -674,9 +704,42 @@ public final class Bingo {
         return pick;
     }
 
+    /**
+     * 2.19.1: a person who drops out and comes back arrives on a new session id. Before the bot
+     * acts on a round it looks for a player whose stored session is gone and whose nickname is now
+     * on a live session, and moves the player over - numbers, strikes, "out" and "close" state.
+     */
+    private void rekey(Game g) {
+        if (g == null || g.players.isEmpty()) return;
+        for (P q : new ArrayList<>(g.players.values())) {
+            if (host.online(q.uid) && host.inChannel(q.uid)) continue;
+            if (q.name == null) continue;
+            int found = -1;
+            for (int uid : host.serverUsers()) {
+                if (uid == q.uid || g.players.containsKey(uid)) continue;
+                String n = host.nick(uid);
+                if (n == null || !n.trim().equalsIgnoreCase(q.name)) continue;
+                if (!host.inChannel(uid)) continue;
+                found = uid;
+                break;
+            }
+            if (found < 0) continue;
+            g.players.remove(q.uid);
+            if (g.out.remove(q.uid)) g.out.add(found);
+            if (g.closeSeen.remove(q.uid)) g.closeSeen.add(found);
+            Integer st = g.strikes.remove(q.uid);
+            if (st != null) g.strikes.put(found, st);
+            int old = q.uid;
+            q.uid = found;
+            g.players.put(found, q);
+            host.log("Bingo: " + q.name + " came back as a new session (" + old + " to " + found + "), still in the game");
+        }
+    }
+
     /** The private notes, the Unlucky Number elimination, and the host's "someone is close" line. */
     private void hits(Game g, int n, int k, String label) {
         if (game != g) return;
+        rekey(g);
         List<Integer> newlyClose = new ArrayList<>();
         List<P> outNow = new ArrayList<>();
         for (P p : new ArrayList<>(g.players.values())) {
@@ -691,11 +754,12 @@ public final class Bingo {
             for (int v : p.nums) if (g.calledSet.contains(v)) have++;
             int left = p.nums.length - have;
             if (left == 1 && !g.closeSeen.contains(p.uid)) { g.closeSeen.add(p.uid); newlyClose.add(p.uid); }
+            String shown = labelFor(g.mode, n);
             if (left > 0) {
-                host.pm(p.uid, "\uD83C\uDFAF " + label + " is one of your numbers! You now have " + have + " of "
+                host.pm(p.uid, "\uD83C\uDFAF " + shown + " is one of your numbers! You now have " + have + " of "
                         + p.nums.length + ". " + left + " more to go.");
             } else {
-                host.pm(p.uid, "\uD83C\uDFAF " + label + " is one of your numbers! You now have all " + p.nums.length
+                host.pm(p.uid, "\uD83C\uDFAF " + shown + " is one of your numbers! You now have all " + p.nums.length
                         + " \u2014 type 'bingo' now!");
             }
         }
@@ -706,6 +770,7 @@ public final class Bingo {
             }
             if (g.alive() <= 1) { endUnlucky(g); return; }
         }
+        if (checkAutoWin(g)) return;
         if (!g.mode.eliminate && !newlyClose.isEmpty() && g.active && g.closeN < 3 && k - g.closeLast >= 3) {
             String pick = "close";
             g.lastClose = pick;
@@ -713,6 +778,46 @@ public final class Bingo {
             g.closeLast = k;
             playClip(pick, null);
         }
+    }
+
+    /**
+     * 2.19.1, the PC 3.93 rule: after every call, if a player's numbers have all been called the
+     * round ends right there - announced in the channel, broadcast, the win clip, and the caller
+     * stops. Two players completing on the same call is a tie and both are named. Typing bingo
+     * still works too and still asks whether to announce.
+     */
+    private boolean checkAutoWin(Game g) {
+        if (g == null || game != g || !g.active || !g.mode.claim) return false;
+        rekey(g);
+        List<P> done = new ArrayList<>();
+        for (P p : g.players.values()) {
+            if (p.nums == null || p.nums.length == 0) continue;
+            boolean all = true;
+            for (int v : p.nums) if (!g.calledSet.contains(v)) { all = false; break; }
+            if (all) done.add(p);
+        }
+        if (done.isEmpty()) return false;
+        g.active = false;
+        g.winner = done.get(0).uid;
+        StringBuilder names = new StringBuilder();
+        StringBuilder labels = new StringBuilder();
+        for (P p : done) {
+            if (names.length() > 0) names.append(" and ");
+            names.append(p.name);
+            for (int v : p.nums) { if (labels.length() > 0) labels.append(", "); labels.append(labelFor(g.mode, v)); }
+        }
+        if (done.size() > 1) {
+            say("\uD83C\uDF89 It's a tie! " + names + " both have every number called. Winning numbers: "
+                    + labels + " \u2014 all called \u2714 (verified correct).");
+            host.broadcast("BINGO! " + names + " tied in the bingo game!");
+        } else {
+            say("\uD83C\uDF89 " + names + " says BINGO! Winning numbers: " + labels
+                    + " \u2014 all called \u2714 (verified correct).");
+            host.broadcast("BINGO! " + names + " got bingo in the bingo game!");
+        }
+        host.log("Bingo: " + names + " completed every number; the round ended on the call");
+        playClip("win", () -> endGame(g));
+        return true;
     }
 
     private void waitDelay(Game g) {
@@ -746,7 +851,7 @@ public final class Bingo {
         if (g == null) return;
         if (!g.mode.claim) { host.pm(uid, L_NO_CLAIM); return; }
         if (!g.active) return;
-        P p = g.player(uid);
+        P p = resolve(uid);
         if (p == null || p.nums == null) return;
         boolean win = true;
         for (int v : p.nums) if (!g.calledSet.contains(v)) { win = false; break; }
@@ -754,7 +859,7 @@ public final class Bingo {
         g.active = false;
         g.winner = uid;
         StringBuilder labels = new StringBuilder();
-        for (int v : p.nums) { if (labels.length() > 0) labels.append(", "); labels.append(label(v)); }
+        for (int v : p.nums) { if (labels.length() > 0) labels.append(", "); labels.append(labelFor(g.mode, v)); }
         pending = new Pending(uid, p.name, labels.toString(), g);
         host.pm(uid, "\uD83C\uDF89 Hey, you're BINGO now! Your numbers are verified correct: " + labels
                 + "\nDo you want to announce it in the channel? Reply 1 or Y to announce, or type no to cancel.");
@@ -768,8 +873,8 @@ public final class Bingo {
         StringBuilder have = new StringBuilder();
         StringBuilder missing = new StringBuilder();
         for (int v : p.nums) {
-            if (g.calledSet.contains(v)) { if (have.length() > 0) have.append(", "); have.append(label(v)); }
-            else { if (missing.length() > 0) missing.append(", "); missing.append(label(v)); }
+            if (g.calledSet.contains(v)) { if (have.length() > 0) have.append(", "); have.append(labelFor(g.mode, v)); }
+            else { if (missing.length() > 0) missing.append(", "); missing.append(labelFor(g.mode, v)); }
         }
         String status = "Numbers called so far: " + g.called.size() + ".\nYour numbers already called: "
                 + (have.length() == 0 ? "none" : have) + ".\nYour numbers still NOT called: " + missing + ".";
@@ -898,7 +1003,9 @@ public final class Bingo {
     /** A player of the running game may not use other commands by private message. */
     public boolean blocksCommand(int uid, boolean priv) {
         Game g = game;
-        return priv && g != null && g.winner < 0 && g.player(uid) != null && !g.out.contains(uid);
+        if (!priv || g == null || g.winner >= 0) return false;
+        P p = resolve(uid);
+        return p != null && !g.out.contains(uid);
     }
 
     /** Someone with a bingo question open: their replies stay private. */
