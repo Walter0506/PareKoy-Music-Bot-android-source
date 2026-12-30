@@ -33,7 +33,7 @@ public class CoDevActivity extends Activity {
     }
 
     TextView code, codeHint, status, listTitle;
-    Button makeCode, copy, add, sync;
+    Button makeCode, copy, add, sync, feedback;
     EditText email;
     LinearLayout rows;
 
@@ -98,6 +98,13 @@ public class CoDevActivity extends Activity {
         sync.setLayoutParams(Ui.wide(this, 12));
         root.addView(sync);
 
+        // 2.20.6: what has already been sent, read only
+        root.addView(Ui.heading(this, getString(R.string.coders_feedback_title), 20));
+        root.addView(Ui.text(this, getString(R.string.coders_feedback_hint)));
+        feedback = Ui.button(this, getString(R.string.coders_feedback), null, v -> showFeedback());
+        feedback.setLayoutParams(Ui.wide(this, 8));
+        root.addView(feedback);
+
         setContentView(scroll);
         refresh();
     }
@@ -151,6 +158,58 @@ public class CoDevActivity extends Activity {
                 refresh();
             });
         }).start();
+    }
+
+    /** 2.20.6: reads the feedback list back from the script. Nothing here changes anything. */
+    void showFeedback() {
+        final String secret = CoDevStore.secret(this);
+        if (secret.isEmpty()) { status.setText(R.string.coders_no_secret); return; }
+        if (!FeedbackConfig.canSend()) { status.setText(R.string.coders_not_setup); return; }
+        status.setText(R.string.coders_feedback_loading);
+        final String url = FeedbackConfig.scriptUrl();
+        new Thread(() -> {
+            final int[] err = new int[1];
+            final String json = FeedbackSender.postList(url, secret, err);
+            runOnUiThread(() -> {
+                if (json == null) {
+                    status.setText(err[0] == FeedbackSender.NO_SECRET ? R.string.coders_no_secret : R.string.coders_feedback_failed);
+                    return;
+                }
+                status.setText("");
+                showRows(json);
+            });
+        }).start();
+    }
+
+    void showRows(String json) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = Ui.dp(this, 16);
+        box.setPadding(pad, Ui.dp(this, 4), pad, pad);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        org.json.JSONArray rows = null;
+        try { rows = new org.json.JSONArray(json); } catch (Exception e) { rows = null; }
+        if (rows == null || rows.length() == 0) {
+            box.addView(Ui.text(this, getString(R.string.coders_feedback_empty)));
+        } else {
+            for (int i = 0; i < rows.length(); i++) {
+                org.json.JSONObject r = rows.optJSONObject(i);
+                if (r == null) continue;
+                String kind = r.optString("kind", "bug").equals("idea")
+                        ? getString(R.string.feedback_kind_idea) : getString(R.string.feedback_kind_bug);
+                String when = r.optString("when", "");
+                int dot = when.indexOf('T');
+                if (dot > 0) when = when.substring(0, dot);
+                box.addView(Ui.text(this, Lang.str(this, R.string.coders_feedback_row,
+                        when, kind, r.optString("email", ""))));
+                String text = r.optString("text", "");
+                if (text.length() > 400) text = text.substring(0, 400) + "…";
+                box.addView(Ui.text(this, text));
+            }
+        }
+        new Ui.Dialog(this).setTitle(R.string.coders_feedback_title).setView(scroll)
+                .setNegativeButton(R.string.close, null).show();
     }
 
     void refresh() {

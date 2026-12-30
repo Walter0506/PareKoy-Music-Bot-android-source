@@ -202,7 +202,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
             Ui.toast(this, R.string.restoring, Toast.LENGTH_SHORT).show();
             BotService.restore(this);
         }
-        maybeAskSignIn();   // 2.20.5: asks once per launch, and "Not now" is a real answer
+        enforceGate();   // 2.20.6: sign-in first, unless this run was let through offline
 
     }
 
@@ -316,6 +316,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
     @Override
     protected void onResume() {
         super.onResume();
+        enforceGate();   // 2.20.6: coming back to the app must not be a way around the gate
         // 1.9.6: a restore can change the app's language while this screen is in the background
         if (shownLang != null && !shownLang.equals(Lang.code(this))) { recreate(); return; }
         manager.addListener(this);
@@ -594,24 +595,21 @@ public class MainActivity extends Activity implements BotManager.Listener {
     /** For the tests. */
     AlertDialog moreDialog;
 
-    /** 2.20.5: for the tests. */
-    AlertDialog signInDialog;
-    static boolean askedSignInThisRun;   // for the tests
+    /** 2.20.6: for the tests - the gate was put in front of the app. */
+    boolean gateShown;
 
     /**
-     * 2.20.5: the app asks for the Google sign-in once per launch. It is a question, not a wall:
-     * "Not now" leaves the app completely usable, and everything that needs the account says so.
+     * 2.20.6: sign-in is required before the app is used. If nobody is signed in, and this run has
+     * not been let through because there was no network, the sign-in screen goes in front and the
+     * app stays behind it. The screen leaves the app rather than walking past it when Back is
+     * pressed.
      */
-    void maybeAskSignIn() {
-        if (askedSignInThisRun) return;
-        askedSignInThisRun = true;
-        if (!GoogleSignIn.canSignIn() || GoogleSignIn.signedIn(this)) return;
-        signInDialog = new Ui.Dialog(this)
-                .setTitle(R.string.signin_prompt_title)
-                .setMessage(R.string.signin_prompt_text)
-                .setPositiveButton(R.string.signin_prompt_yes, (d, w) -> askSignIn())
-                .setNegativeButton(R.string.signin_prompt_not_now, null)
-                .show();
+    void enforceGate() {
+        if (GoogleSignIn.signedIn(this)) return;
+        if (SignInActivity.offlineBypass) return;
+        if (!GoogleSignIn.canSignIn()) return;   // nothing to sign in with yet: do not brick the app
+        gateShown = true;
+        startActivity(new Intent(this, SignInActivity.class));
     }
 
     /** Signs in from the main screen, the same flow the feedback screen uses. */

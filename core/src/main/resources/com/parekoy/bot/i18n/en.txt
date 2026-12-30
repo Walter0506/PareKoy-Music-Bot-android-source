@@ -511,6 +511,7 @@ Parekoy Android {0}
 New in 2.19: bingo now plays exactly like the PC bot - the same menu words, the same questions, Unlucky Number set up the same way as the other two, the same announcements, and the same numbers typed by private message only
 Bingo: {0} came back as a new session ({1} to {2}), still in the game
 Bingo: {0} completed every number; the round ended on the call
+New in 2.20.6: Parekoy asks you to sign in with Google before you start, so your servers and settings are backed up to your own Google Drive from the first day. If the phone has no internet at all, the sign-in screen offers to continue without it. Co-developers can now show the feedback that has been sent, newest first
 New in 2.20.5: sign in with Google and your settings go into your own Google Drive - a private folder only Parekoy can see. On a new phone, sign in with the same account and Parekoy offers to restore what it finds, and it asks before it replaces anything. The Google backup does not carry your passwords or keys; the password file backup still does. Send feedback is in More options too, and feedback waits on the phone when there is no internet
 New in 2.20.4: Sign in with Google now works - the app uses the web client ID Google requires for a sign-in, which is why the account sheet used to close without signing anyone in
 New in 2.20.3: Co-developers only shows for Walter's own signed-in Google address; everyone else sees just Send feedback, and the screen closes itself for them

@@ -118,45 +118,54 @@ public class DriveBackup20Test {
     }
 
     @Test
-    public void theAppAsksForTheSignInOnceAndNotAgainInTheSameLaunch() {
-        MainActivity.askedSignInThisRun = false;
+    public void aSignedOutLaunchPutsTheSignInScreenInFront() {
+        SignInActivity.offlineBypass = false;
         GoogleSignIn.signOut(ctx());
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         ShadowLooper.idleMainLooper();
-        assertNotNull("a signed-out launch must ask", a.signInDialog);
-
-        // the same launch asks once, no matter how often the screen comes back
-        a.maybeAskSignIn();
-        assertNotNull(a.signInDialog);
+        assertTrue("the gate must go up when nobody is signed in", a.gateShown);
+        android.content.Intent next = Shadows.shadowOf(a).getNextStartedActivity();
+        assertNotNull("the sign-in screen must be opened", next);
+        assertEquals(SignInActivity.class.getName(), next.getComponent().getClassName());
     }
 
     @Test
-    public void aSignedInLaunchIsNotAskedAndIsNotBlocked() {
-        MainActivity.askedSignInThisRun = false;
+    public void aSignedInLaunchIsNotGated() {
+        SignInActivity.offlineBypass = false;
         GoogleSignIn.remember(ctx(), "juan@gmail.com", "Juan", "tok", System.currentTimeMillis() + 3600_000L);
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         ShadowLooper.idleMainLooper();
-        assertNull("no question when already signed in", a.signInDialog);
-        assertNotNull("the screen must open as usual", a.findViewById(android.R.id.content));
+        assertFalse("a signed-in phone goes straight in", a.gateShown);
+        android.content.Intent next;
+        while ((next = Shadows.shadowOf(a).getNextStartedActivity()) != null) {
+            assertFalse("the sign-in screen must not be opened for a signed-in phone",
+                    next.getComponent() != null && SignInActivity.class.getName().equals(next.getComponent().getClassName()));
+        }
     }
 
     @Test
-    public void notNowLeavesTheAppCompletelyUsable() {
-        MainActivity.askedSignInThisRun = false;
+    public void theOfflineWayOutOnlyAppearsAfterAFailedSignInWithNoNetwork() {
+        SignInActivity.offlineBypass = false;
+        SignInActivity g = Robolectric.buildActivity(SignInActivity.class).setup().get();
+        assertFalse("there must be no skip button before an attempt", g.offlineOffered());
+        // with no network and a failed attempt, the way out appears
+        Shadows.shadowOf((android.net.ConnectivityManager) g.getSystemService(Context.CONNECTIVITY_SERVICE))
+                .setActiveNetworkInfo(null);
+        g.status.setText("Google did not finish the sign-in.");
+        g.offline.setVisibility(SignInActivity.online(g) ? android.view.View.GONE : android.view.View.VISIBLE);
+        assertTrue("a phone with no internet must not be bricked", g.offlineOffered());
+    }
+
+    @Test
+    public void theOfflineWayOutLetsThisRunThroughAndIsRemembered() {
+        SignInActivity.offlineBypass = false;
+        SignInActivity g = Robolectric.buildActivity(SignInActivity.class).setup().get();
+        g.continueOffline();
+        assertTrue("this run is let through", SignInActivity.offlineBypass);
         GoogleSignIn.signOut(ctx());
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         ShadowLooper.idleMainLooper();
-        AlertDialog d = a.signInDialog;
-        assertNotNull(d);
-        android.widget.Button notNow = d.getButton(android.content.DialogInterface.BUTTON_NEGATIVE);
-        assertNotNull("the question must offer Not now", notNow);
-        notNow.performClick();
-        ShadowLooper.idleMainLooper();
-        assertFalse("dismissing the question must not close the app", a.isFinishing());
-        assertFalse("and it must not sign anyone in", GoogleSignIn.signedIn(a));
-        // the rest of the screen still works
-        a.showMoreOptions();
-        ShadowLooper.idleMainLooper();
-        assertNotNull(a.moreDialog);
+        assertFalse("the gate must not go up again in the same run", a.gateShown);
+        SignInActivity.offlineBypass = false;
     }
 }

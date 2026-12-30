@@ -144,4 +144,41 @@ final class FeedbackSender {
             if (c != null) c.disconnect();
         }
     }
+
+    /**
+     * 2.20.6: the feedback that has already been sent, read back from the Sheet by the script.
+     * Read only: the app never deletes or answers anything here. Returns the JSON text, or null
+     * when the script refused, with err[0] holding the reason code.
+     */
+    static String postList(String url, String secret, int[] err) {
+        err[0] = OK;
+        if (url == null || url.trim().isEmpty()) { err[0] = NO_URL; return null; }
+        if (secret == null || secret.trim().isEmpty()) { err[0] = NO_SECRET; return null; }
+        HttpURLConnection c = null;
+        try {
+            StringBuilder body = new StringBuilder();
+            add(body, "action", "list");
+            add(body, "secret", secret);
+            byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
+            c = (HttpURLConnection) new URL(url.trim()).openConnection();
+            c.setConnectTimeout(CONNECT_MS);
+            c.setReadTimeout(READ_MS);
+            c.setRequestMethod("POST");
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+            c.setRequestProperty("Content-Length", Integer.toString(bytes.length));
+            try (OutputStream o = c.getOutputStream()) { o.write(bytes); }
+            int code = c.getResponseCode();
+            String answer = read(code >= 400 ? c.getErrorStream() : c.getInputStream());
+            if (code != 200) { err[0] = HTTP_ERROR; return null; }
+            String t = answer.trim();
+            if (!t.startsWith("[")) { err[0] = REFUSED; return null; }
+            return t;
+        } catch (Exception e) {
+            err[0] = FAILED;
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
 }
