@@ -75,6 +75,47 @@ public class ManifestScreens20Test {
     }
 
     @Test
+    public void aSignedOutPhoneSeesOnlySendFeedback() {
+        GoogleSignIn.signOut(ctx());
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        ShadowLooper.idleMainLooper();
+        a.showMoreOptions();
+        ShadowLooper.idleMainLooper();
+        android.widget.ListView lv = a.moreDialog.getListView();
+        int count = lv.getAdapter().getCount();
+        assertEquals("Send feedback", lv.getAdapter().getItem(count - 1).toString());
+        for (int i = 0; i < count; i++) {
+            assertTrue("a signed-out phone must not be offered Co-developers: " + lv.getAdapter().getItem(i),
+                    !"Co-developers".contentEquals(lv.getAdapter().getItem(i).toString()));
+        }
+    }
+
+    @Test
+    public void someoneElseSignedInSeesOnlySendFeedback() {
+        GoogleSignIn.remember(ctx(), "maria@gmail.com", "Maria", "test-token",
+                System.currentTimeMillis() + 3600_000L);
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        ShadowLooper.idleMainLooper();
+        a.showMoreOptions();
+        ShadowLooper.idleMainLooper();
+        android.widget.ListView lv = a.moreDialog.getListView();
+        int count = lv.getAdapter().getCount();
+        assertEquals("Send feedback", lv.getAdapter().getItem(count - 1).toString());
+        for (int i = 0; i < count; i++) {
+            assertTrue("only the owner sees Co-developers: " + lv.getAdapter().getItem(i),
+                    !"Co-developers".contentEquals(lv.getAdapter().getItem(i).toString()));
+        }
+    }
+
+    @Test
+    public void theCoDeveloperScreenClosesItselfForAnyoneElse() {
+        GoogleSignIn.remember(ctx(), "maria@gmail.com", "Maria", "test-token",
+                System.currentTimeMillis() + 3600_000L);
+        CoDevActivity a = Robolectric.buildActivity(CoDevActivity.class).setup().get();
+        assertTrue("the screen must close for a non-owner", a.isFinishing());
+    }
+
+    @Test
     public void theTwoNewScreensAreNotExported() throws Exception {
         PackageManager pm = ctx().getPackageManager();
         for (String name : new String[]{"com.parekoy.android.FeedbackActivity", "com.parekoy.android.CoDevActivity"}) {
@@ -84,8 +125,14 @@ public class ManifestScreens20Test {
         }
     }
 
+    static void signInAsOwner() {
+        GoogleSignIn.remember(ctx(), ctx().getString(R.string.owner_email), "Walter", "test-token",
+                System.currentTimeMillis() + 3600_000L);
+    }
+
     @Test
     public void moreOptionsOpensSendFeedbackAndCoDevelopers() {
+        signInAsOwner();
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
         ShadowLooper.idleMainLooper();
         while (Shadows.shadowOf(a).getNextStartedActivity() != null) { }

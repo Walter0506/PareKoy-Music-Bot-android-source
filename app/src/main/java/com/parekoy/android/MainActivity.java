@@ -592,31 +592,47 @@ public class MainActivity extends Activity implements BotManager.Listener {
     /** For the tests. */
     AlertDialog moreDialog;
 
-    /** More options: Import/Export, (0.12) Setup Equalizer, and (0.22) Merge Server (Bridge) next to it. */
+    /**
+     * More options: Import/Export, (0.12) Setup Equalizer, and (0.22) Merge Server (Bridge) next to it.
+     *
+     * 2.20.3: the rows are built as a list now, because Co-developers is only there for the app's
+     * owner - signed in with his Google account. For everybody else the row is not there at all,
+     * not greyed out, so TalkBack never reads it out to them.
+     */
     void showMoreOptions() {
-        String[] items = {getString(R.string.import_export), getString(R.string.setup_equalizer),
-                getString(R.string.merge_server), getString(R.string.import_cookies),
-                getString(R.string.background_running), getString(R.string.proxy),
-                getString(R.string.ahangify_account), getString(R.string.gemini_key), getString(R.string.check_updates),
-                getString(R.string.language), getString(R.string.backup_restore),
-                getString(R.string.feedback), getString(R.string.coders)};
+        final java.util.List<String> labels = new java.util.ArrayList<>();
+        final java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        labels.add(getString(R.string.import_export));
+        actions.add(this::showImportExport);
+        labels.add(getString(R.string.setup_equalizer));
+        actions.add(() -> startActivity(new Intent(this, EqualizerActivity.class)));
+        labels.add(getString(R.string.merge_server));
+        actions.add(() -> Extras.openMerge(this));                       // 0.22: next to Setup Equalizer
+        labels.add(getString(R.string.import_cookies));
+        actions.add(this::pickCookiesFile);                              // 0.26: Python's Import cookies.txt
+        labels.add(getString(R.string.background_running));
+        actions.add(this::showBackground);                               // 1.1: battery and auto-start help
+        labels.add(getString(R.string.proxy));
+        actions.add(() -> startActivity(new Intent(this, ProxyActivity.class)));       // 1.4
+        labels.add(getString(R.string.ahangify_account));
+        actions.add(() -> startActivity(new Intent(this, AhangifyActivity.class)));    // 1.4
+        labels.add(getString(R.string.gemini_key));
+        actions.add(() -> startActivity(new Intent(this, GeminiKeyActivity.class)));   // 1.8
+        labels.add(getString(R.string.check_updates));
+        actions.add(() -> AppUpdater.checkNow(this));                    // 1.4
+        labels.add(getString(R.string.language));
+        actions.add(this::showLanguage);                                 // 1.9
+        labels.add(getString(R.string.backup_restore));
+        actions.add(() -> startActivity(new Intent(this, BackupActivity.class)));      // 1.9.6
+        labels.add(getString(R.string.feedback));
+        actions.add(() -> startActivity(new Intent(this, FeedbackActivity.class)));    // 2.20.0
+        if (FeedbackConfig.isOwner(this)) {
+            labels.add(getString(R.string.coders));
+            actions.add(() -> startActivity(new Intent(this, CoDevActivity.class)));   // 2.20.0, the owner only
+        }
         moreDialog = new Ui.Dialog(this)
                 .setTitle(R.string.more_options)
-                .setItems(items, (d, which) -> {
-                    if (which == 0) showImportExport();
-                    else if (which == 1) startActivity(new Intent(this, EqualizerActivity.class));
-                    else if (which == 2) Extras.openMerge(this);   // 0.22: next to Setup Equalizer
-                    else if (which == 3) pickCookiesFile();         // 0.26: Python's Import cookies.txt
-                    else if (which == 4) showBackground();          // 1.1: battery and auto-start help
-                    else if (which == 5) startActivity(new Intent(this, ProxyActivity.class));    // 1.4
-                    else if (which == 6) startActivity(new Intent(this, AhangifyActivity.class)); // 1.4
-                    else if (which == 7) startActivity(new Intent(this, GeminiKeyActivity.class)); // 1.8
-                    else if (which == 8) AppUpdater.checkNow(this); // 1.4
-                    else if (which == 9) showLanguage();            // 1.9
-                    else if (which == 10) startActivity(new Intent(this, BackupActivity.class)); // 1.9.6
-                    else if (which == 11) startActivity(new Intent(this, FeedbackActivity.class)); // 2.20.0
-                    else startActivity(new Intent(this, CoDevActivity.class)); // 2.20.0
-                })
+                .setItems(labels.toArray(new CharSequence[0]), (d, which) -> actions.get(which).run())
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }

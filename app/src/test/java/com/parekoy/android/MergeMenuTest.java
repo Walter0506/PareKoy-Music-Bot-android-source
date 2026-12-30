@@ -122,7 +122,7 @@ public class MergeMenuTest {
         a.showMoreOptions();
         ShadowLooper.idleMainLooper();
         CharSequence[] items = Shadows.shadowOf(a.moreDialog).getItems();
-        assertEquals(13, items.length);   // 2.20.0: Send feedback and Co-developers; 1.9.7: Backup and Restore; 1.9: Language; 1.8: Gemini API key; 0.26: Import cookies.txt after it; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for updates
+        assertEquals(12, items.length);   // 2.20.3: Send feedback (Co-developers is the owner only); 1.9.7: Backup and Restore; 1.9: Language; 1.8: Gemini API key; 0.26: Import cookies.txt after it; 1.1: Background running; 1.4: Proxy, Ahangify account, Check for updates
         assertEquals("Import/Export", items[0].toString());
         assertEquals("Setup Equalizer", items[1].toString());
         assertEquals("Merge Server (Bridge)", items[2].toString());

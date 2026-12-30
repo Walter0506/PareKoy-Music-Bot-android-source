@@ -422,4 +422,5 @@ Please send it to the developer so it can be fixed.</string>
     <string name="feedback_sign_in_no_account">There is no Google account on this phone to sign in with. Add one in Android Settings, Accounts, then try again.</string>
     <string name="feedback_sign_in_failed">Google did not finish the sign-in. Try again in a moment.</string>
     <string name="coders_no_secret">Make the admin code first: without it this phone cannot change the list.</string>
+    <string name="owner_email" translatable="false">waltermilescano@gmail.com</string>
 </resources>

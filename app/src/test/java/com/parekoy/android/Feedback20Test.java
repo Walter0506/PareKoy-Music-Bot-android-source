@@ -51,6 +51,10 @@ public class Feedback20Test {
     }
 
     static CoDevActivity coders() {
+        // 2.20.3: Co-developers is the owner's screen, and it closes for anyone else
+        android.content.Context c = ApplicationProvider.getApplicationContext();
+        GoogleSignIn.remember(c, c.getString(R.string.owner_email), "Walter", "test-token",
+                System.currentTimeMillis() + 3600_000L);
         return Robolectric.buildActivity(CoDevActivity.class).setup().get();
     }
 

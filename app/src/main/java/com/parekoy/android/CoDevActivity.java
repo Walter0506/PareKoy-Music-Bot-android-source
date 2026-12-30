@@ -40,6 +40,12 @@ public class CoDevActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // 2.20.3: only the owner's phone opens this. The row is hidden from everyone else, and this
+        // closes the screen if it is ever reached another way.
+        if (!FeedbackConfig.isOwner(this)) {
+            finish();
+            return;
+        }
         setTitle(R.string.coders);
         ScrollView scroll = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
