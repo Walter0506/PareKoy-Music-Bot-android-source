@@ -10,8 +10,8 @@ android {
         applicationId 'com.parekoy.android'
         minSdk 24
         targetSdk 35
-        versionCode 273
-        versionName '2.20.4'
+        versionCode 274
+        versionName '2.20.5'
         // 1.9.1: English is the only built-in language (others are files in the language folder),
         // so the libraries' own translations are left out too
         resourceConfigurations += ['en']
@@ -141,6 +141,8 @@ dependencies {
     implementation 'androidx.credentials:credentials:1.5.0'
     implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
     implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    // 2.20.5: the Drive access token for the backup (identity and Drive access are separate)
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
     testImplementation 'androidx.test:core:1.6.1'

@@ -425,4 +425,29 @@ Please send it to the developer so it can be fixed.</string>
     <string name="owner_email" translatable="false">waltermilescano@gmail.com</string>
     <string name="feedback_needs_web_client">Sign in with Google needs one more value from the developer: the web client ID from the same Google Cloud project. Until it is there Google cannot hand the app a sign-in.</string>
     <string name="feedback_sign_in_provider">Google did not finish the sign-in. Make sure Google Play Services is up to date on this phone, then try again.</string>
+    <string name="drive_section">Google account and backup</string>
+    <string name="drive_hint">The backup goes into a private folder in your own Google Drive - only Parekoy can see it, and it is never sent anywhere else. It carries your servers and their settings, equalizer settings, playlists, language files, filters and the app settings, but not your passwords or keys.</string>
+    <string name="drive_account">Signed in as %1$s.</string>
+    <string name="drive_not_signed_in">Not signed in. Sign in to back up to your Google Drive and to send feedback.</string>
+    <string name="drive_backup_now">Back up now</string>
+    <string name="drive_restore">Restore from Google</string>
+    <string name="drive_working">Working…</string>
+    <string name="drive_backed_up">Backed up to your Google Drive as %1$s.</string>
+    <string name="drive_none">There is no backup in your Google Drive yet.</string>
+    <string name="drive_failed">Google Drive did not answer. Try again in a moment.</string>
+    <string name="drive_no_connection">No connection to Google Drive. Try again when the phone is online.</string>
+    <string name="drive_not_allowed">Google did not allow access to your Drive. Sign in again and allow it.</string>
+    <string name="drive_corrupt">That backup is damaged, so nothing was changed.</string>
+    <string name="drive_too_new">That backup was made by a newer Parekoy (%1$s). Update Parekoy first, then restore it.</string>
+    <string name="drive_restore_confirm">This backup was made on %1$s. Restoring it replaces the %2$d server(s) and all the settings on this phone - anything you set up since then is replaced.</string>
+    <string name="drive_restore_confirm_empty">This backup was made on %1$s. Nothing is set up on this phone yet, so it will be restored as it is.</string>
+    <string name="drive_restored">Restored from your Google Drive: %1$d server(s) and %2$d file(s).</string>
+    <string name="drive_restored_no_secrets">Passwords and keys are not in the Google backup: type your server passwords, the proxy password, the Ahangify login and the Gemini key again.</string>
+    <string name="drive_sign_in_first">Sign in with Google first.</string>
+    <string name="drive_try_again">Google allowed it. Tap the button again to continue.</string>
+    <string name="signin_prompt_title">Sign in with Google</string>
+    <string name="signin_prompt_text">Sign in so Parekoy can back up your servers to your own Google Drive, and so a new phone can find them again. You can skip this: Parekoy works without it, but backup stays off until you sign in.</string>
+    <string name="signin_prompt_yes">Sign in</string>
+    <string name="signin_prompt_not_now">Not now</string>
+    <string name="signin_done">Signed in as %1$s.</string>
 </resources>

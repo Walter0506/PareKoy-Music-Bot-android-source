@@ -440,7 +440,7 @@ public class MainScreenTest {
         String[] expected = {"Import/Export", "Setup Equalizer", "Merge Server (Bridge)", "Import cookies.txt",
                 "Background running", "Proxy", "Ahangify account", "Gemini API key", "Check for updates",
                 "Language", "Backup and Restore"};
-        assertEquals(11, sd.getItems().length);
+        assertEquals(12, sd.getItems().length);
         for (int i = 0; i < expected.length; i++)
             assertEquals("More options item " + i, expected[i], sd.getItems()[i].toString());
         sd.clickOnItem(0);

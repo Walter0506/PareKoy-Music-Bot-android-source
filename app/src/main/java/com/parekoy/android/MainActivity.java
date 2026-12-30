@@ -202,6 +202,8 @@ public class MainActivity extends Activity implements BotManager.Listener {
             Ui.toast(this, R.string.restoring, Toast.LENGTH_SHORT).show();
             BotService.restore(this);
         }
+        maybeAskSignIn();   // 2.20.5: asks once per launch, and "Not now" is a real answer
+
     }
 
     // ---------------------------------------------------------------- 1.9.3: phone memory
@@ -591,6 +593,40 @@ public class MainActivity extends Activity implements BotManager.Listener {
 
     /** For the tests. */
     AlertDialog moreDialog;
+
+    /** 2.20.5: for the tests. */
+    AlertDialog signInDialog;
+    static boolean askedSignInThisRun;   // for the tests
+
+    /**
+     * 2.20.5: the app asks for the Google sign-in once per launch. It is a question, not a wall:
+     * "Not now" leaves the app completely usable, and everything that needs the account says so.
+     */
+    void maybeAskSignIn() {
+        if (askedSignInThisRun) return;
+        askedSignInThisRun = true;
+        if (!GoogleSignIn.canSignIn() || GoogleSignIn.signedIn(this)) return;
+        signInDialog = new Ui.Dialog(this)
+                .setTitle(R.string.signin_prompt_title)
+                .setMessage(R.string.signin_prompt_text)
+                .setPositiveButton(R.string.signin_prompt_yes, (d, w) -> askSignIn())
+                .setNegativeButton(R.string.signin_prompt_not_now, null)
+                .show();
+    }
+
+    /** Signs in from the main screen, the same flow the feedback screen uses. */
+    void askSignIn() {
+        GoogleSignIn.start(this, new GoogleSignIn.Done() {
+            @Override public void ok(String email, String name) {
+                Ui.toast(MainActivity.this, Lang.str(MainActivity.this, R.string.signin_done, email),
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+
+            @Override public void no(String message) {
+                Ui.toast(MainActivity.this, message, android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
+    }
 
     /**
      * More options: Import/Export, (0.12) Setup Equalizer, and (0.22) Merge Server (Bridge) next to it.
