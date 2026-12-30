@@ -84,6 +84,8 @@
         <activity android:name=".GeminiKeyActivity" android:exported="false" />
         <activity android:name=".AhangifyActivity" android:exported="false" />
         <activity android:name=".BackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FeedbackActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CoDevActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <receiver android:name=".AppUpdater$InstallResult" android:exported="false" />
     </application>
 </manifest>

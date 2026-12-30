@@ -107,7 +107,7 @@ public class Feedback20Test {
         a.signInForTest("juan@gmail.com", "Juan");
         String details = a.detailsForTest();
         assertTrue(details, details.contains("juan@gmail.com"));
-        assertTrue(details, details.contains("2.20.1"));
+        assertTrue("the app version must be on the screen: " + details, details.contains(a.appVersion()));
         assertTrue(details, details.contains("Android"));
         assertTrue(details, details.contains("App language"));
         String screen = all(texts(a.findViewById(android.R.id.content)));
@@ -133,7 +133,7 @@ public class Feedback20Test {
         FeedbackStore.Item kept = FeedbackStore.list(FeedbackStore.file(a.getFilesDir())).get(0);
         assertEquals("The mic stops after one song", kept.text);
         assertEquals("juan@gmail.com", kept.email);
-        assertEquals("2.20.1", kept.app);
+        assertEquals(a.appVersion(), kept.app);
         assertEquals("", a.text.getText().toString());
     }
 
