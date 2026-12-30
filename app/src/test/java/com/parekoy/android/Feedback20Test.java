@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +34,17 @@ import java.util.List;
  */
 @RunWith(RobolectricTestRunner.class)
 public class Feedback20Test {
+
+    @org.junit.After public void reset() {
+        FeedbackConfig.clientIdOverride = null;
+        FeedbackConfig.scriptUrlOverride = null;
+    }
+
+    /** Signs in the way the real flow does, with a token that has an hour left on it. */
+    static void signIn(Activity a, String email, String name) {
+        GoogleSignIn.remember(a, email, name, "test-token",
+                System.currentTimeMillis() + 3600_000L);
+    }
 
     static FeedbackActivity feedback() {
         return Robolectric.buildActivity(FeedbackActivity.class).setup().get();
@@ -69,7 +81,9 @@ public class Feedback20Test {
     }
 
     @Test
-    public void theFeedbackScreenSaysItIsNotSetUpAndStillTakesTheWords() {
+    public void theFeedbackScreenSaysItIsNotSetUpWhenThereIsNoClientId() {
+        FeedbackConfig.clientIdOverride = "";
+        FeedbackConfig.scriptUrlOverride = "";
         FeedbackActivity a = feedback();
         String screen = all(texts(a.findViewById(android.R.id.content)));
         assertTrue(screen, screen.contains("Not signed in"));
@@ -93,7 +107,7 @@ public class Feedback20Test {
         a.signInForTest("juan@gmail.com", "Juan");
         String details = a.detailsForTest();
         assertTrue(details, details.contains("juan@gmail.com"));
-        assertTrue(details, details.contains("2.20.0"));
+        assertTrue(details, details.contains("2.20.1"));
         assertTrue(details, details.contains("Android"));
         assertTrue(details, details.contains("App language"));
         String screen = all(texts(a.findViewById(android.R.id.content)));
@@ -102,8 +116,10 @@ public class Feedback20Test {
 
     @Test
     public void sendingWithNoSignalKeepsTheItemOnThePhone() {
+        FeedbackConfig.scriptUrlOverride = "";
         FeedbackActivity a = feedback();
-        a.signInForTest("juan@gmail.com", "Juan");
+        signIn(a, "juan@gmail.com", "Juan");
+        a.refresh();
         a.text.setText("The mic stops after one song");
         Button send = null;
         for (Button b : buttons(a.findViewById(android.R.id.content))) {
@@ -117,7 +133,7 @@ public class Feedback20Test {
         FeedbackStore.Item kept = FeedbackStore.list(FeedbackStore.file(a.getFilesDir())).get(0);
         assertEquals("The mic stops after one song", kept.text);
         assertEquals("juan@gmail.com", kept.email);
-        assertEquals("2.20.0", kept.app);
+        assertEquals("2.20.1", kept.app);
         assertEquals("", a.text.getText().toString());
     }
 
@@ -201,12 +217,59 @@ public class Feedback20Test {
     }
 
     @Test
-    public void nothingIsSentBeforeTheGoogleAccountIsSetUp() {
-        assertFalse(FeedbackConfig.canSend());
+    public void theGoogleAccountIsSetUpInThisBuild() {
+        assertTrue("the client ID is baked in", FeedbackConfig.canSignIn());
+        assertTrue("the script URL is baked in", FeedbackConfig.canSend());
+        assertTrue(FeedbackConfig.scriptUrl().endsWith("/exec"));
+        assertTrue(FeedbackConfig.clientId().endsWith(".apps.googleusercontent.com"));
         CoDevActivity a = coders();
-        assertFalse("the push button is off until the script exists", a.sync.isEnabled());
+        assertTrue("the push is offered now", a.sync.isEnabled());
+        // no admin code on this phone yet, so the push must say what is missing, not fail silently
         a.push();
-        assertEquals("The list is kept on this phone for now. It goes to your Google account once the script is set up.",
+        assertEquals("Make the admin code first: without it this phone cannot change the list.",
                 a.status.getText().toString());
+    }
+
+    @Test
+    public void aTokenThatHasRunOutSendsNothingAndKeepsTheWords() {
+        FeedbackConfig.scriptUrlOverride = "";
+        FeedbackActivity a = feedback();
+        GoogleSignIn.remember(a, "juan@gmail.com", "Juan", "old-token", System.currentTimeMillis() - 1000L);
+        a.refresh();
+        assertTrue("an expired token must not be offered to the script", GoogleSignIn.token(a).isEmpty());
+        a.text.setText("Still nothing in the channel");
+        Button send = null;
+        for (Button b : buttons(a.findViewById(android.R.id.content))) {
+            if ("Send".contentEquals(b.getText())) send = b;
+        }
+        assertNotNull(send);
+        send.performClick();
+        assertEquals("the words must be kept even when the sign-in has run out",
+                1, FeedbackStore.count(FeedbackStore.file(a.getFilesDir())));
+    }
+
+    @Test
+    public void theTokenExpiryIsReadFromTheTokenItself() {
+        // header.payload.signature, with exp 1700000000 in the payload
+        String payload = android.util.Base64.encodeToString("{\"exp\":1700000000}".getBytes(),
+                android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
+        String token = "header." + payload + ".signature";
+        assertEquals(1700000000000L, GoogleSignIn.expiryOf(token));
+        assertEquals("a broken token has no expiry", 0, GoogleSignIn.expiryOf("nonsense"));
+        assertEquals(0, GoogleSignIn.expiryOf(""));
+    }
+
+    @Test
+    public void theSenderNeverPostsWithoutAToken() {
+        FeedbackConfig.scriptUrlOverride = "";
+        FeedbackActivity a = feedback();
+        GoogleSignIn.remember(a, "juan@gmail.com", "Juan", "", 0);
+        FeedbackStore.Item i = new FeedbackStore.Item();
+        i.text = "queued";
+        i.email = "juan@gmail.com";
+        FeedbackStore.add(FeedbackStore.file(a.getFilesDir()), i);
+        assertEquals("nothing may leave without the token the script checks",
+                0, FeedbackSender.flush(a));
+        assertEquals(1, FeedbackStore.count(FeedbackStore.file(a.getFilesDir())));
     }
 }

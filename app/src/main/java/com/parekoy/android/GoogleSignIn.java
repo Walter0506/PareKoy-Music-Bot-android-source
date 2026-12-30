@@ -1,19 +1,28 @@
 package com.parekoy.android;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
 /**
- * 2.20.0: who is signed in for feedback.
+ * 2.20.1: Sign in with Google, and the ID token that proves who is sending feedback.
  *
- * Only the address and the display name are kept, so the Feedback screen can say who is sending
- * and the script can put a Reply-To on the mail. Nothing here signs anyone in yet: the Google
- * client ID is not set up, so {@link #canSignIn()} is false and the screen says so plainly
- * instead of pretending.
- *
- * When the client ID arrives this is the one place that changes: start the Credential Manager
- * request, and on success call {@link #remember(Context, String, String)} with the address and
- * name from the ID token.
+ * The token is what the Apps Script checks with Google before it takes anything: without it the
+ * script answers "error: sign in again" and the app keeps the item queued. Tokens last about an
+ * hour, so the expiry is kept here too; when it has passed the app asks Google again on the next
+ * Send rather than posting something the script will refuse.
  */
 final class GoogleSignIn {
 
@@ -22,6 +31,14 @@ final class GoogleSignIn {
     static final String PREFS = "feedback_signin";
     private static final String EMAIL = "email";
     private static final String NAME = "name";
+    private static final String TOKEN = "token";
+    private static final String EXPIRES = "expires";
+
+    /** What the screen is told when the sign-in finishes. */
+    interface Done {
+        void ok(String email, String name);
+        void no(String message);
+    }
 
     static boolean canSignIn() { return FeedbackConfig.canSignIn(); }
 
@@ -41,12 +58,110 @@ final class GoogleSignIn {
 
     static boolean signedIn(Context c) { return !email(c).isEmpty(); }
 
+    /** The ID token, or "" when it is missing or past its hour. */
+    static String token(Context c) {
+        String t = prefs(c).getString(TOKEN, "");
+        long exp = prefs(c).getLong(EXPIRES, 0);
+        if (t == null || t.isEmpty()) return "";
+        // a minute of slack: a token that expires while the post is in flight is no use
+        if (exp > 0 && System.currentTimeMillis() > exp - 60_000L) return "";
+        return t;
+    }
+
+    static void remember(Context c, String email, String name, String token, long expiresAt) {
+        prefs(c).edit()
+                .putString(EMAIL, email == null ? "" : email.trim())
+                .putString(NAME, name == null ? "" : name.trim())
+                .putString(TOKEN, token == null ? "" : token)
+                .putLong(EXPIRES, expiresAt)
+                .apply();
+    }
+
     static void remember(Context c, String email, String name) {
-        prefs(c).edit().putString(EMAIL, email == null ? "" : email.trim())
-                .putString(NAME, name == null ? "" : name.trim()).apply();
+        remember(c, email, name, "", 0);
     }
 
     static void signOut(Context c) {
-        prefs(c).edit().remove(EMAIL).remove(NAME).apply();
+        prefs(c).edit().remove(EMAIL).remove(NAME).remove(TOKEN).remove(EXPIRES).apply();
+    }
+
+    /**
+     * Opens Google's account sheet and comes back with the address and the token. Called on the
+     * UI thread from the Feedback screen; Done is called on the UI thread too.
+     */
+    static void start(Activity a, final Done done) {
+        if (!canSignIn()) {
+            done.no(a.getString(R.string.feedback_not_setup));
+            return;
+        }
+        try {
+            GetGoogleIdOption option = new GetGoogleIdOption.Builder()
+                    .setFilterByAuthorizedAccounts(false)
+                    .setServerClientId(FeedbackConfig.clientId().trim())
+                    .setAutoSelectEnabled(false)
+                    .build();
+            GetCredentialRequest request = new GetCredentialRequest.Builder()
+                    .addCredentialOption(option)
+                    .build();
+            CredentialManager manager = CredentialManager.create(a);
+            manager.getCredentialAsync(a, request, null, a.getMainExecutor(),
+                    new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                        @Override public void onResult(GetCredentialResponse r) {
+                            try {
+                                if (!(r.getCredential() instanceof CustomCredential)) {
+                                    done.no(a.getString(R.string.feedback_sign_in_failed));
+                                    return;
+                                }
+                                CustomCredential cc = (CustomCredential) r.getCredential();
+                                if (!GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(cc.getType())) {
+                                    done.no(a.getString(R.string.feedback_sign_in_failed));
+                                    return;
+                                }
+                                GoogleIdTokenCredential g = GoogleIdTokenCredential.createFrom(cc.getData());
+                                String mail = g.getId();
+                                String who = g.getDisplayName() == null ? "" : g.getDisplayName();
+                                String tok = g.getIdToken();
+                                remember(a, mail, who, tok, expiryOf(tok));
+                                done.ok(mail, who);
+                            } catch (Exception e) {
+                                done.no(a.getString(R.string.feedback_sign_in_failed));
+                            }
+                        }
+
+                        @Override public void onError(GetCredentialException e) {
+                            if (e instanceof GetCredentialCancellationException) {
+                                done.no(a.getString(R.string.feedback_sign_in_cancelled));
+                            } else if (e instanceof NoCredentialException) {
+                                done.no(a.getString(R.string.feedback_sign_in_no_account));
+                            } else {
+                                done.no(a.getString(R.string.feedback_sign_in_failed));
+                            }
+                        }
+                    });
+        } catch (Exception e) {
+            done.no(a.getString(R.string.feedback_sign_in_failed));
+        }
+    }
+
+    /** The exp claim inside the ID token, in millis. 0 when it cannot be read. */
+    static long expiryOf(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length < 2) return 0;
+            String json = new String(android.util.Base64.decode(parts[1],
+                    android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP),
+                    java.nio.charset.StandardCharsets.UTF_8.name());
+            int i = json.indexOf("\"exp\"");
+            if (i < 0) return 0;
+            int c = json.indexOf(':', i);
+            int k = c + 1;
+            while (k < json.length() && !Character.isDigit(json.charAt(k))) k++;
+            int e = k;
+            while (e < json.length() && Character.isDigit(json.charAt(e))) e++;
+            if (e <= k) return 0;
+            return Long.parseLong(json.substring(k, e)) * 1000L;
+        } catch (Exception e) {
+            return 0;
+        }
     }
 }

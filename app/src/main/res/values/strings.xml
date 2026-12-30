@@ -415,4 +415,11 @@ Please send it to the developer so it can be fixed.</string>
     <string name="coders_pushed">The list is on your Google account now.</string>
     <string name="coders_push_failed">The list could not be sent. Check the script URL and the admin code, then try again.</string>
     <string name="coders_not_setup">The list is kept on this phone for now. It goes to your Google account once the script is set up.</string>
+    <string name="feedback_signing_in">Opening Google…</string>
+    <string name="feedback_signed_in_now">Signed in.</string>
+    <string name="feedback_sign_in_again">Your Google sign-in has run out for now. Sign in again and the feedback goes out straight after.</string>
+    <string name="feedback_sign_in_cancelled">Sign-in cancelled. Nothing was sent.</string>
+    <string name="feedback_sign_in_no_account">There is no Google account on this phone to sign in with. Add one in Android Settings, Accounts, then try again.</string>
+    <string name="feedback_sign_in_failed">Google did not finish the sign-in. Try again in a moment.</string>
+    <string name="coders_no_secret">Make the admin code first: without it this phone cannot change the list.</string>
 </resources>

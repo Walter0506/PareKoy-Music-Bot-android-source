@@ -126,8 +126,12 @@ public class CoDevActivity extends Activity {
             status.setText(R.string.coders_not_setup);
             return;
         }
-        final String url = FeedbackConfig.SCRIPT_URL;
         final String secret = CoDevStore.secret(this);
+        if (secret.isEmpty()) {
+            status.setText(R.string.coders_no_secret);
+            return;
+        }
+        final String url = FeedbackConfig.scriptUrl();
         final StringBuilder list = new StringBuilder();
         for (String e : CoDevStore.list(this)) {
             if (list.length() > 0) list.append(',');

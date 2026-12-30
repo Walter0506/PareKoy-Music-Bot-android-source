@@ -31,13 +31,14 @@ final class FeedbackSender {
     private static final int READ_MS = 20000;
 
     /** Posts one item. Returns null when the script took it, else a short reason for the log. */
-    static int post(String url, FeedbackStore.Item item) {
+    static int post(String url, FeedbackStore.Item item, String token) {
         if (url == null || url.trim().isEmpty()) return NO_URL;
         HttpURLConnection c = null;
         try {
             StringBuilder body = new StringBuilder();
             add(body, "action", "feedback");
             add(body, "id", item.id);
+            add(body, "idtoken", token == null ? "" : token);
             add(body, "email", item.email);
             add(body, "kind", item.kind);
             add(body, "app", item.app);
@@ -94,13 +95,15 @@ final class FeedbackSender {
 
     /** Sends everything waiting, oldest first. Stops at the first failure. Returns how many went. */
     static int flush(Context c) {
-        String url = FeedbackConfig.SCRIPT_URL;
+        String url = FeedbackConfig.scriptUrl();
         if (url.trim().isEmpty()) return 0;
+        String token = GoogleSignIn.token(c);
+        if (token.isEmpty()) return 0;
         List<FeedbackStore.Item> all = FeedbackStore.list(FeedbackStore.file(c.getFilesDir()));
         int sent = 0;
         for (FeedbackStore.Item i : all) {
             if (i.email == null || i.email.isEmpty()) continue;
-            int err = post(url, i);
+            int err = post(url, i, token);
             if (err != OK) break;
             FeedbackStore.remove(FeedbackStore.file(c.getFilesDir()), i.id);
             sent++;

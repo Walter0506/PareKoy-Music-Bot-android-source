@@ -10,8 +10,8 @@ android {
         applicationId 'com.parekoy.android'
         minSdk 24
         targetSdk 35
-        versionCode 269
-        versionName '2.20.0'
+        versionCode 270
+        versionName '2.20.1'
         // 1.9.1: English is the only built-in language (others are files in the language folder),
         // so the libraries' own translations are left out too
         resourceConfigurations += ['en']
@@ -137,6 +137,10 @@ dependencies {
     implementation files('libs/TeamTalk5.jar')
     implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
     implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+    // 2.20.1: Sign in with Google (Credential Manager) and the Google ID token it hands back
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
     testImplementation 'androidx.test:core:1.6.1'

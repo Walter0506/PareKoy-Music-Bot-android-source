@@ -160,14 +160,30 @@ public class FeedbackActivity extends Activity {
         return s.isEmpty() ? "" : s;
     }
 
+    /** True when the words are waiting for a sign-in to go out. */
+    boolean sendAfterSignIn;
+
     void startSignIn() {
         if (!GoogleSignIn.canSignIn()) {
             status.setText(R.string.feedback_not_setup);
             return;
         }
-        // 2.20.0: the Google client ID is not set up yet, so this is where the Credential Manager
-        // request goes once it is. Until then the button stays disabled (see refresh()).
-        status.setText(R.string.feedback_not_setup);
+        status.setText(R.string.feedback_signing_in);
+        GoogleSignIn.start(this, new GoogleSignIn.Done() {
+            @Override public void ok(String email, String name) {
+                refresh();
+                status.setText(R.string.feedback_signed_in_now);
+                if (sendAfterSignIn) {
+                    sendAfterSignIn = false;
+                    doSend();
+                }
+            }
+
+            @Override public void no(String message) {
+                sendAfterSignIn = false;
+                status.setText(message);
+            }
+        });
     }
 
     void doSend() {
@@ -190,9 +206,18 @@ public class FeedbackActivity extends Activity {
         item.android = androidVersion();
         item.phone = phoneModel();
         item.lang = Lang.code(this);
+        // 2.20.1: the words are written down first, always. Nothing typed is lost if the phone is
+        // offline, if the sign-in has run out, or if the script cannot be reached.
         FeedbackStore.add(FeedbackStore.file(getFilesDir()), item);
         text.setText("");
         refresh();
+        if (GoogleSignIn.token(this).isEmpty() && GoogleSignIn.canSignIn()) {
+            // the hour is up: the script would refuse it, so ask Google first and then send
+            sendAfterSignIn = true;
+            status.setText(R.string.feedback_sign_in_again);
+            startSignIn();
+            return;
+        }
         send.setEnabled(false);
         status.setText(R.string.feedback_sending);
         final Context app = getApplicationContext();
@@ -227,7 +252,7 @@ public class FeedbackActivity extends Activity {
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 Button now = Ui.button(this, getString(R.string.feedback_queue_resend), null, v -> {
                     new Thread(() -> {
-                        int err = FeedbackSender.post(FeedbackConfig.SCRIPT_URL, i);
+                        int err = FeedbackSender.post(FeedbackConfig.scriptUrl(), i, GoogleSignIn.token(getApplicationContext()));
                         if (err == FeedbackSender.OK) FeedbackStore.remove(FeedbackStore.file(getFilesDir()), i.id);
                         runOnUiThread(() -> {
                             status.setText(err == FeedbackSender.OK ? R.string.feedback_sent : R.string.feedback_still_waiting);
@@ -259,7 +284,7 @@ public class FeedbackActivity extends Activity {
 
     /** Kept for the tests: puts an address in as if the sign-in had finished. */
     void signInForTest(String email, String name) {
-        GoogleSignIn.remember(this, email, name);
+        GoogleSignIn.remember(this, email, name, "test-token", System.currentTimeMillis() + 3600_000L);
         refresh();
     }
 }
