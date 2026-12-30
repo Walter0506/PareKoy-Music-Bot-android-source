@@ -147,6 +147,15 @@ final class Backup {
     }
 
     static JSONObject build(Context c, String password, long now, Made m) throws Exception {
+        return build(c, password, now, m, false);
+    }
+
+    /**
+     * 2.20.7: plainSecrets keeps the passwords and keys in the backup as they are, with no
+     * password of its own. It is for the Google Drive backup only: that file lives in the user's
+     * own private Drive folder, so it can carry everything the file backup used to carry.
+     */
+    static JSONObject build(Context c, String password, long now, Made m, boolean plainSecrets) throws Exception {
         JSONObject root = new JSONObject();
         root.put("format", FORMAT);
         root.put("formatVersion", FORMAT_VERSION);
@@ -198,7 +207,10 @@ final class Backup {
         if (gs.isFile() && gs.length() <= MAX_FILE) secrets.put("global_settings_json", new String(read(gs), StandardCharsets.UTF_8));
 
         if (secrets.length() > 0) {
-            if (password != null && !password.isEmpty()) {
+            if (plainSecrets) {
+                root.put("secretsPlain", secrets);
+                m.secrets = true;
+            } else if (password != null && !password.isEmpty()) {
                 root.put("secrets", encrypt(secrets.toString(), password));
                 m.secrets = true;
             } else {
@@ -429,6 +441,9 @@ final class Backup {
             try { secrets = new JSONObject(decrypt(enc, password)); }
             catch (JSONException e) { throw new WrongPassword(); }
         }
+        // 2.20.7: a Google Drive backup keeps them as they are, in the user's own private folder
+        JSONObject plain = o.optJSONObject("secretsPlain");
+        if (secrets == null && plain != null) secrets = plain;
         // check everything before changing anything
         JSONObject prefs = o.optJSONObject("prefs");
         JSONObject files = o.optJSONObject("files");

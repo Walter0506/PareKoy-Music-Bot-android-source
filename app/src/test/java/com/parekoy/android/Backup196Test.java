@@ -216,13 +216,11 @@ public class Backup196Test {
         assertTrue(f.backups.isEmpty());
         assertTrue(f.unreadable.isEmpty());
 
+        // 2.20.7: the screen has no file restore any more - it is the Google backup only
         BackupActivity a = Robolectric.buildActivity(BackupActivity.class).setup().get();
-        BackupActivity.runInline = true;
-        a.doRestore();
         ShadowLooper.idleMainLooper();
-        String said = a.result.getText().toString();
-        assertTrue(said, said.startsWith("No backups found in "));
-        assertTrue(said, said.contains("Parekoy/backup"));
+        String said = a.accountState.getText().toString();
+        assertTrue(said, said.contains("Google"));
     }
 
     @Test
@@ -298,47 +296,7 @@ public class Backup196Test {
         assertFalse(new File(ext, "evil.json").exists());
     }
 
-    @Test
-    public void withoutFileAccessItSaysSo() throws Exception {
-        Shadows.shadowOf((android.app.Application) ctx).denyPermissions(android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        try {
-            Backup.backup(ctx, "");
-            fail();
-        } catch (Backup.NoAccess expected) { }
-        try {
-            Backup.list(ctx);
-            fail();
-        } catch (Backup.NoAccess expected) { }
-    }
 
-    @Test
-    public void screenBackupThenRestoreThroughTheList() throws Exception {
-        fill();
-        BackupActivity a = Robolectric.buildActivity(BackupActivity.class).setup().get();
-        BackupActivity.runInline = true;
-        assertEquals("Backup and Restore", a.getTitle().toString());
-        a.doBackup();
-        String said = a.result.getText().toString();
-        assertTrue(said, said.startsWith("Backup saved: Parekoy-backup-"));
-        assertTrue(said, said.contains("It has 2 servers and 1 playlists."));
-        assertTrue(said, said.contains("left out"));
-        ServerStore.put(ctx, server("s3", "Gamma", "g"));
-
-        a.doRestore();
-        ShadowLooper.idleMainLooper();
-        AlertDialog d = a.lastDialog;
-        assertNotNull(d);
-        ListView lv = d.getListView();
-        assertEquals(1, lv.getAdapter().getCount());
-        assertTrue(lv.getAdapter().getItem(0).toString().contains("2 servers"));
-        Shadows.shadowOf(lv).performItemClick(0);
-        ShadowLooper.idleMainLooper();
-        a.lastDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
-        ShadowLooper.idleMainLooper();
-        said = a.result.getText().toString();
-        assertTrue(said, said.startsWith("Restored the backup from "));
-        assertEquals(2, ServerStore.load(ctx).size());
-    }
 
     @Test
     public void moreOptionsHasBackupAndRestore() {

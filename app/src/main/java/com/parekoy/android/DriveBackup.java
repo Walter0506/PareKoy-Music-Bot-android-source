@@ -27,16 +27,19 @@ final class DriveBackup {
     private DriveBackup() { }
 
     static final String ENVELOPE = "parekoyDrive";
-    static final int ENVELOPE_VERSION = 1;
+    static final int ENVELOPE_VERSION = 2;
 
     /** The text to upload. */
     static String make(Context c, String account) throws Exception {
         Backup.Made made = new Backup.Made();
-        JSONObject body = Backup.build(c, "", System.currentTimeMillis(), made);
+        // 2.20.7: the whole thing, passwords and keys included - this file lives in the user's own
+        // private Drive folder, which only this app can read
+        JSONObject body = Backup.build(c, "", System.currentTimeMillis(), made, true);
         JSONObject root = new JSONObject();
         root.put(ENVELOPE, ENVELOPE_VERSION);
         root.put("account", account == null ? "" : account);
         root.put("created", System.currentTimeMillis());
+        root.put("full", true);
         root.put("body", body);
         return root.toString(1);
     }
@@ -58,6 +61,22 @@ final class DriveBackup {
         if (bv > Backup.FORMAT_VERSION) throw new Backup.BackupException(R.string.br_too_new, body.optString("appVersion", "?"));
         if (bv < 1) throw new Backup.BackupException(R.string.drive_corrupt, DriveApi.NAME);
         return body;
+    }
+
+    /**
+     * 2.20.7: true when this backup carries the passwords and keys. A backup made before 2.20.7
+     * does not, and a restore of one has to say so instead of leaving them empty.
+     */
+    static boolean hasSecrets(String text) {
+        try {
+            JSONObject root = new JSONObject(text);
+            if (root.optInt(ENVELOPE, 0) >= 2) return true;
+            JSONObject body = root.optJSONObject("body");
+            if (body == null) return false;
+            return body.optJSONObject("secretsPlain") != null || body.optJSONObject("secrets") != null;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /** When the backup was made, from the envelope. */

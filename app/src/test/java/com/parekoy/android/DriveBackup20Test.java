@@ -37,7 +37,7 @@ public class DriveBackup20Test {
     public void aBackupSaysWhatItIsAndWhoItBelongsTo() throws Exception {
         String text = DriveBackup.make(ctx(), "juan@gmail.com");
         JSONObject root = new JSONObject(text);
-        assertEquals(1, root.optInt("parekoyDrive", 0));
+        assertEquals(2, root.optInt("parekoyDrive", 0));   // 2.20.7: the full backup
         assertEquals("juan@gmail.com", root.optString("account"));
         assertTrue(root.optLong("created") > 0);
 
@@ -50,20 +50,37 @@ public class DriveBackup20Test {
     }
 
     @Test
-    public void theGoogleBackupCarriesNoPasswordsOrKeys() throws Exception {
+    public void theGoogleBackupCarriesThePasswordsAndKeys() throws Exception {
+        // 2.20.7: the file lives in the user's own private Drive folder, so it carries everything
         String text = DriveBackup.make(ctx(), "juan@gmail.com");
         JSONObject body = DriveBackup.unwrap(text);
-        assertNull("no password means no secrets block at all", body.optJSONObject("secrets"));
+        assertNull("nothing is encrypted, there is no password to encrypt with", body.optJSONObject("secrets"));
+        assertNotNull("the secrets travel with the backup", body.optJSONObject("secretsPlain"));
+        assertTrue("and the backup says so", DriveBackup.hasSecrets(text));
+    }
+
+    @Test
+    public void anOldBackupWithoutPasswordsIsRecognised() throws Exception {
+        // an envelope from 2.20.5/2.20.6: version 1, body with no secrets at all
+        Backup.Made made = new Backup.Made();
+        JSONObject oldBody = Backup.build(ctx(), "", System.currentTimeMillis(), made);
+        JSONObject env = new JSONObject();
+        env.put("parekoyDrive", 1);
+        env.put("account", "juan@gmail.com");
+        env.put("created", System.currentTimeMillis());
+        env.put("body", oldBody);
+        assertFalse("an old backup carries no passwords", DriveBackup.hasSecrets(env.toString()));
+        assertNotNull(DriveBackup.unwrap(env.toString()));   // and it still restores
     }
 
     @Test
     public void aBackupFromANewerParekoyIsRefusedWithItsVersion() {
         try {
-            DriveBackup.unwrap("{\"parekoyDrive\":2,\"account\":\"a@b.co\",\"body\":{\"format\":\"parekoy-backup\",\"formatVersion\":1,\"prefs\":{}}}");
+            DriveBackup.unwrap("{\"parekoyDrive\":3,\"account\":\"a@b.co\",\"body\":{\"format\":\"parekoy-backup\",\"formatVersion\":1,\"prefs\":{}}}");
             fail("a newer envelope must be refused");
         } catch (Backup.BackupException e) {
             String said = e.text(ctx());
-            assertTrue(said, said.contains("2"));
+            assertTrue(said, said.contains("3"));
         }
     }
 
