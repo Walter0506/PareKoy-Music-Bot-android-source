@@ -598,7 +598,8 @@ public class MainActivity extends Activity implements BotManager.Listener {
                 getString(R.string.merge_server), getString(R.string.import_cookies),
                 getString(R.string.background_running), getString(R.string.proxy),
                 getString(R.string.ahangify_account), getString(R.string.gemini_key), getString(R.string.check_updates),
-                getString(R.string.language), getString(R.string.backup_restore)};
+                getString(R.string.language), getString(R.string.backup_restore),
+                getString(R.string.feedback), getString(R.string.coders)};
         moreDialog = new Ui.Dialog(this)
                 .setTitle(R.string.more_options)
                 .setItems(items, (d, which) -> {
@@ -612,7 +613,9 @@ public class MainActivity extends Activity implements BotManager.Listener {
                     else if (which == 7) startActivity(new Intent(this, GeminiKeyActivity.class)); // 1.8
                     else if (which == 8) AppUpdater.checkNow(this); // 1.4
                     else if (which == 9) showLanguage();            // 1.9
-                    else startActivity(new Intent(this, BackupActivity.class)); // 1.9.6
+                    else if (which == 10) startActivity(new Intent(this, BackupActivity.class)); // 1.9.6
+                    else if (which == 11) startActivity(new Intent(this, FeedbackActivity.class)); // 2.20.0
+                    else startActivity(new Intent(this, CoDevActivity.class)); // 2.20.0
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();

@@ -348,9 +348,10 @@ public class Backup196Test {
         a.showMoreOptions();
         ShadowLooper.idleMainLooper();
         ListView lv = a.moreDialog.getListView();
-        int last = lv.getAdapter().getCount() - 1;
-        assertEquals("Backup and Restore", lv.getAdapter().getItem(last).toString());
-        Shadows.shadowOf(a.moreDialog).clickOnItem(last);
+        // 2.20.0: Send feedback and Co-developers are after Backup and Restore now
+        int at = 10;
+        assertEquals("Backup and Restore", lv.getAdapter().getItem(at).toString());
+        Shadows.shadowOf(a.moreDialog).clickOnItem(at);
         ShadowLooper.idleMainLooper();
         android.content.Intent i = Shadows.shadowOf(a).getNextStartedActivity();
         assertNotNull(i);

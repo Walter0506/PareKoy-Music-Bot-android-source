@@ -1,0 +1,180 @@
+package com.parekoy.android;
+
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.util.List;
+
+/**
+ * 2.20.0: More options > Co-developers.
+ *
+ * Two things live here: the admin code, made on this phone and never sent anywhere, and the list
+ * of addresses feedback is mailed to. Walter copies the code out of this screen straight into the
+ * Apps Script property ADMIN_SECRET, so it never travels through a chat or a build.
+ *
+ * The list is what the script mails. Until the script URL is set up the list is kept on this
+ * phone and the screen says so, so he can build it up now and push it later.
+ */
+public class CoDevActivity extends Activity {
+
+    /** 1.9: screens follow the language picked in More options (else the phone's). */
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Lang.wrap(base));
+    }
+
+    TextView code, codeHint, status, listTitle;
+    Button makeCode, copy, add, sync;
+    EditText email;
+    LinearLayout rows;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setTitle(R.string.coders);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        int pad = Ui.dp(this, 16);
+        root.setPadding(pad, Ui.dp(this, 8), pad, pad);
+        scroll.addView(root);
+
+        root.addView(Ui.text(this, getString(R.string.coders_hint)));
+
+        root.addView(Ui.heading(this, getString(R.string.coders_code_label), 18));
+        code = Ui.text(this, "");
+        code.setTextIsSelectable(true);
+        code.setTypeface(android.graphics.Typeface.MONOSPACE);
+        root.addView(code);
+        codeHint = Ui.text(this, "");
+        root.addView(codeHint);
+
+        makeCode = Ui.primaryButton(this, getString(R.string.coders_code_make), v -> {
+            CoDevStore.saveSecret(this, CoDevStore.newCode());
+            status.setText(R.string.coders_code_made);
+            refresh();
+            copy.requestFocus();
+        });
+        makeCode.setLayoutParams(Ui.wide(this, 12));
+        root.addView(makeCode);
+
+        copy = Ui.button(this, getString(R.string.coders_copy), getString(R.string.coders_copy_hint), v -> copyCode());
+        copy.setLayoutParams(Ui.wide(this, 8));
+        root.addView(copy);
+
+        root.addView(Ui.heading(this, getString(R.string.coders_add_label), 20));
+        email = Ui.field(this, root, getString(R.string.coders_email_field), getString(R.string.coders_email_helper), "",
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        add = Ui.primaryButton(this, getString(R.string.coders_add), v -> addAddress());
+        add.setLayoutParams(Ui.wide(this, 8));
+        root.addView(add);
+
+        listTitle = Ui.heading(this, getString(R.string.coders_list_label), 20);
+        root.addView(listTitle);
+        rows = new LinearLayout(this);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        root.addView(rows);
+
+        status = Ui.text(this, "");
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        root.addView(status);
+
+        sync = Ui.button(this, getString(R.string.coders_sync), null, v -> push());
+        sync.setLayoutParams(Ui.wide(this, 12));
+        root.addView(sync);
+
+        setContentView(scroll);
+        refresh();
+    }
+
+    void copyCode() {
+        String c = CoDevStore.secret(this);
+        if (c.isEmpty()) return;
+        ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(getString(R.string.coders_code_label), c));
+        status.setText(R.string.coders_copied);
+    }
+
+    void addAddress() {
+        String e = email.getText().toString().trim();
+        if (!CoDevStore.looksLikeEmail(e)) {
+            status.setText(R.string.coders_bad_email);
+            email.requestFocus();
+            return;
+        }
+        if (!CoDevStore.add(this, e)) {
+            status.setText(R.string.coders_already);
+            return;
+        }
+        email.setText("");
+        status.setText(R.string.coders_added);
+        refresh();
+        push();
+    }
+
+    void push() {
+        if (!FeedbackConfig.canSend()) {
+            status.setText(R.string.coders_not_setup);
+            return;
+        }
+        final String url = FeedbackConfig.SCRIPT_URL;
+        final String secret = CoDevStore.secret(this);
+        final StringBuilder list = new StringBuilder();
+        for (String e : CoDevStore.list(this)) {
+            if (list.length() > 0) list.append(',');
+            list.append(e);
+        }
+        status.setText(R.string.coders_pushing);
+        new Thread(() -> {
+            int err = FeedbackSender.postCoders(url, secret, list.toString());
+            runOnUiThread(() -> {
+                status.setText(err == FeedbackSender.OK ? R.string.coders_pushed : R.string.coders_push_failed);
+                refresh();
+            });
+        }).start();
+    }
+
+    void refresh() {
+        String c = CoDevStore.secret(this);
+        boolean has = !c.isEmpty();
+        code.setText(has ? c : getString(R.string.coders_code_none));
+        codeHint.setText(R.string.coders_code_hint);
+        makeCode.setText(has ? R.string.coders_code_remake : R.string.coders_code_make);
+        copy.setEnabled(has);
+        sync.setEnabled(FeedbackConfig.canSend());
+
+        rows.removeAllViews();
+        List<String> all = CoDevStore.list(this);
+        if (all.isEmpty()) {
+            rows.addView(Ui.text(this, getString(R.string.coders_empty)));
+            return;
+        }
+        for (final String e : all) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            TextView t = Ui.text(this, e);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            t.setLayoutParams(lp);
+            Button del = Ui.button(this, getString(R.string.coders_remove), getString(R.string.coders_remove_hint), v -> {
+                CoDevStore.remove(this, e);
+                status.setText(R.string.coders_removed);
+                refresh();
+                push();
+            });
+            row.addView(t);
+            row.addView(del);
+            rows.addView(row);
+        }
+    }
+}
