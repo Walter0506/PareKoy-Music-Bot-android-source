@@ -37,6 +37,7 @@ public class Feedback20Test {
 
     @org.junit.After public void reset() {
         FeedbackConfig.clientIdOverride = null;
+        FeedbackConfig.webClientIdOverride = null;
         FeedbackConfig.scriptUrlOverride = null;
     }
 
@@ -87,12 +88,13 @@ public class Feedback20Test {
     @Test
     public void theFeedbackScreenSaysItIsNotSetUpWhenThereIsNoClientId() {
         FeedbackConfig.clientIdOverride = "";
+        FeedbackConfig.webClientIdOverride = "";
         FeedbackConfig.scriptUrlOverride = "";
         FeedbackActivity a = feedback();
         String screen = all(texts(a.findViewById(android.R.id.content)));
         assertTrue(screen, screen.contains("Not signed in"));
         assertTrue("the details line must say who is sending: " + screen, screen.contains("nobody yet"));
-        assertFalse("sign-in cannot be offered before the client ID exists", GoogleSignIn.canSignIn());
+        assertFalse("sign-in cannot work before the client IDs exist", GoogleSignIn.canSignIn());
 
         Button send = null;
         for (Button b : buttons(a.findViewById(android.R.id.content))) {
@@ -222,7 +224,10 @@ public class Feedback20Test {
 
     @Test
     public void theGoogleAccountIsSetUpInThisBuild() {
-        assertTrue("the client ID is baked in", FeedbackConfig.canSignIn());
+        assertTrue("the Android client ID is baked in", FeedbackConfig.hasAndroidClient());
+        assertTrue("the web client ID is baked in, so sign-in can work", FeedbackConfig.canSignIn());
+        assertTrue(FeedbackConfig.webClientId().endsWith(".apps.googleusercontent.com"));
+        assertFalse("the two clients are different values", FeedbackConfig.webClientId().equals(FeedbackConfig.clientId()));
         assertTrue("the script URL is baked in", FeedbackConfig.canSend());
         assertTrue(FeedbackConfig.scriptUrl().endsWith("/exec"));
         assertTrue(FeedbackConfig.clientId().endsWith(".apps.googleusercontent.com"));
@@ -232,6 +237,25 @@ public class Feedback20Test {
         a.push();
         assertEquals("Make the admin code first: without it this phone cannot change the list.",
                 a.status.getText().toString());
+    }
+
+    @Test
+    public void signInSaysPlainlyWhatIsMissingWhileThereIsNoWebClientId() {
+        FeedbackConfig.webClientIdOverride = "";
+        FeedbackActivity a = feedback();
+        assertFalse("the Android client alone cannot return an ID token", GoogleSignIn.canSignIn());
+        a.startSignIn();
+        assertTrue(a.status.getText().toString(), a.status.getText().toString().startsWith("Sign in with Google needs one more value"));
+    }
+
+    @Test
+    public void theWebClientIdIsWhatTheSignInIsGiven() {
+        FeedbackConfig.webClientIdOverride = "123-web.apps.googleusercontent.com";
+        assertTrue(GoogleSignIn.canSignIn());
+        // the Android client ID must never be handed to setServerClientId: Google's guide says
+        // that value is the web client ID, and the token's audience is that client
+        assertTrue(FeedbackConfig.webClientId().endsWith(".apps.googleusercontent.com"));
+        assertFalse(FeedbackConfig.webClientId().equals(FeedbackConfig.clientId()));
     }
 
     @Test

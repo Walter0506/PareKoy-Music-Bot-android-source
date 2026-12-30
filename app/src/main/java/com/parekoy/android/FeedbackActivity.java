@@ -134,7 +134,8 @@ public class FeedbackActivity extends Activity {
         }
         signIn.setVisibility(in ? View.GONE : View.VISIBLE);
         signOut.setVisibility(in ? View.VISIBLE : View.GONE);
-        signIn.setEnabled(GoogleSignIn.canSignIn() && !in);
+        // 2.20.4: always tappable while signed out, so a tap explains what is missing
+        signIn.setEnabled(!in);
         details.setText(Lang.str(this, R.string.feedback_details,
                 GoogleSignIn.signedIn(this) ? GoogleSignIn.email(this) : getString(R.string.feedback_no_email),
                 appVersion(), androidVersion(), phoneModel(), Lang.code(this)));
@@ -165,7 +166,8 @@ public class FeedbackActivity extends Activity {
 
     void startSignIn() {
         if (!GoogleSignIn.canSignIn()) {
-            status.setText(R.string.feedback_not_setup);
+            status.setText(FeedbackConfig.hasAndroidClient()
+                    ? R.string.feedback_needs_web_client : R.string.feedback_not_setup);
             return;
         }
         status.setText(R.string.feedback_signing_in);

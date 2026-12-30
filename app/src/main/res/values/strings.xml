@@ -423,4 +423,6 @@ Please send it to the developer so it can be fixed.</string>
     <string name="feedback_sign_in_failed">Google did not finish the sign-in. Try again in a moment.</string>
     <string name="coders_no_secret">Make the admin code first: without it this phone cannot change the list.</string>
     <string name="owner_email" translatable="false">waltermilescano@gmail.com</string>
+    <string name="feedback_needs_web_client">Sign in with Google needs one more value from the developer: the web client ID from the same Google Cloud project. Until it is there Google cannot hand the app a sign-in.</string>
+    <string name="feedback_sign_in_provider">Google did not finish the sign-in. Make sure Google Play Services is up to date on this phone, then try again.</string>
 </resources>

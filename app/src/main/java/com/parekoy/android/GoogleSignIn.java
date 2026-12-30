@@ -91,13 +91,15 @@ final class GoogleSignIn {
      */
     static void start(Activity a, final Done done) {
         if (!canSignIn()) {
-            done.no(a.getString(R.string.feedback_not_setup));
+            // 2.20.4: without the web client ID Google cannot hand back an ID token at all
+            done.no(a.getString(FeedbackConfig.hasAndroidClient()
+                    ? R.string.feedback_needs_web_client : R.string.feedback_not_setup));
             return;
         }
         try {
             GetGoogleIdOption option = new GetGoogleIdOption.Builder()
                     .setFilterByAuthorizedAccounts(false)
-                    .setServerClientId(FeedbackConfig.clientId().trim())
+                    .setServerClientId(FeedbackConfig.webClientId().trim())
                     .setAutoSelectEnabled(false)
                     .build();
             GetCredentialRequest request = new GetCredentialRequest.Builder()
@@ -129,12 +131,16 @@ final class GoogleSignIn {
                         }
 
                         @Override public void onError(GetCredentialException e) {
+                            // 2.20.4: the reason is kept in the log screen, so a failure on a real
+                            // phone can be read back instead of guessed at
+                            SessionLog.add("feedback sign-in failed: " + e.getClass().getSimpleName()
+                                    + " " + e.getMessage());
                             if (e instanceof GetCredentialCancellationException) {
                                 done.no(a.getString(R.string.feedback_sign_in_cancelled));
                             } else if (e instanceof NoCredentialException) {
                                 done.no(a.getString(R.string.feedback_sign_in_no_account));
                             } else {
-                                done.no(a.getString(R.string.feedback_sign_in_failed));
+                                done.no(a.getString(R.string.feedback_sign_in_provider));
                             }
                         }
                     });

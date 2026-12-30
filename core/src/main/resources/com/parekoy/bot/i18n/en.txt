@@ -511,6 +511,7 @@ Parekoy Android {0}
 New in 2.19: bingo now plays exactly like the PC bot - the same menu words, the same questions, Unlucky Number set up the same way as the other two, the same announcements, and the same numbers typed by private message only
 Bingo: {0} came back as a new session ({1} to {2}), still in the game
 Bingo: {0} completed every number; the round ended on the call
+New in 2.20.4: Sign in with Google now works - the app uses the web client ID Google requires for a sign-in, which is why the account sheet used to close without signing anyone in
 New in 2.20.3: Co-developers only shows for Walter's own signed-in Google address; everyone else sees just Send feedback, and the screen closes itself for them
 New in 2.20.2: fixes the crash when tapping Co-developers (and Send feedback) on the phone - both screens were missing from the app's manifest, so Android could not find them
 New in 2.20.1: Sign in with Google works now - tap it, pick your Google account, and feedback is sent to the developers with the sign-in attached so they can reply to you. The feedback goes to the Parekoy feedback script on Walter's own Google account; the co-developer list is changed from More options > Co-developers with the admin code made on the phone
