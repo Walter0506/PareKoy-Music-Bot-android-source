@@ -33,7 +33,8 @@ public class CoDevActivity extends Activity {
     }
 
     TextView code, codeHint, status, listTitle;
-    Button makeCode, copy, add, sync, feedback;
+    Button makeCode, copy, add, sync, feedback, sendNotice;
+    EditText noticeText;
     EditText email;
     LinearLayout rows;
 
@@ -104,6 +105,18 @@ public class CoDevActivity extends Activity {
         feedback = Ui.button(this, getString(R.string.coders_feedback), null, v -> showFeedback());
         feedback.setLayoutParams(Ui.wide(this, 8));
         root.addView(feedback);
+
+        // 2.20.9: a notice for everyone who is signed in
+        root.addView(Ui.heading(this, getString(R.string.coders_notice_label), 20));
+        root.addView(Ui.text(this, getString(R.string.coders_notice_hint)));
+        noticeText = Ui.field(this, root, getString(R.string.coders_notice_field), null, "",
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                        | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        noticeText.setSingleLine(false);
+        noticeText.setMinLines(4);
+        sendNotice = Ui.primaryButton(this, getString(R.string.coders_notice_send), v -> confirmNotice());
+        sendNotice.setLayoutParams(Ui.wide(this, 8));
+        root.addView(sendNotice);
 
         setContentView(scroll);
         refresh();
@@ -210,6 +223,38 @@ public class CoDevActivity extends Activity {
         }
         new Ui.Dialog(this).setTitle(R.string.coders_feedback_title).setView(scroll)
                 .setNegativeButton(R.string.close, null).show();
+    }
+
+    /** 2.20.9: names plainly that this is a broadcast, and shows exactly what will go. */
+    void confirmNotice() {
+        final String text = noticeText.getText().toString().trim();
+        if (text.isEmpty()) { status.setText(R.string.coders_notice_empty); noticeText.requestFocus(); return; }
+        if (CoDevStore.secret(this).isEmpty()) { status.setText(R.string.coders_no_secret); return; }
+        new Ui.Dialog(this)
+                .setTitle(R.string.coders_notice_confirm_title)
+                .setMessage(Lang.str(this, R.string.coders_notice_confirm, text))
+                .setPositiveButton(R.string.coders_notice_send, (d, w) -> sendNotice(text))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    void sendNotice(final String text) {
+        final String secret = CoDevStore.secret(this);
+        if (secret.isEmpty()) { status.setText(R.string.coders_no_secret); return; }
+        if (!FeedbackConfig.canSend()) { status.setText(R.string.coders_not_setup); return; }
+        status.setText(R.string.coders_notice_sending);
+        final String url = FeedbackConfig.scriptUrl();
+        new Thread(() -> {
+            final int err = FeedbackSender.announce(url, secret, text);
+            runOnUiThread(() -> {
+                if (err == FeedbackSender.OK) {
+                    noticeText.setText("");
+                    status.setText(R.string.coders_notice_sent);
+                } else {
+                    status.setText(R.string.coders_notice_failed);
+                }
+            });
+        }).start();
     }
 
     void refresh() {

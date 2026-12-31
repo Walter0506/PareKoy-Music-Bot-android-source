@@ -181,4 +181,60 @@ final class FeedbackSender {
             if (c != null) c.disconnect();
         }
     }
+
+    /** 2.20.9: the current notice, or "" when there is none. No secret: it is a broadcast. */
+    static String getNotice(String url) {
+        if (url == null || url.trim().isEmpty()) return "";
+        HttpURLConnection c = null;
+        try {
+            StringBuilder body = new StringBuilder();
+            add(body, "action", "notice");
+            byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
+            c = (HttpURLConnection) new URL(url.trim()).openConnection();
+            c.setConnectTimeout(CONNECT_MS);
+            c.setReadTimeout(READ_MS);
+            c.setRequestMethod("POST");
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+            c.setRequestProperty("Content-Length", Integer.toString(bytes.length));
+            try (OutputStream o = c.getOutputStream()) { o.write(bytes); }
+            if (c.getResponseCode() != 200) return "";
+            return read(c.getInputStream()).trim();
+        } catch (Exception e) {
+            return "";
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    /** 2.20.9: publishes a notice for every signed-in user. Admin code only. */
+    static int announce(String url, String secret, String text) {
+        if (url == null || url.trim().isEmpty()) return NO_URL;
+        if (secret == null || secret.trim().isEmpty()) return NO_SECRET;
+        HttpURLConnection c = null;
+        try {
+            StringBuilder body = new StringBuilder();
+            add(body, "action", "announce");
+            add(body, "secret", secret);
+            add(body, "text", text);
+            byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
+            c = (HttpURLConnection) new URL(url.trim()).openConnection();
+            c.setConnectTimeout(CONNECT_MS);
+            c.setReadTimeout(READ_MS);
+            c.setRequestMethod("POST");
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+            c.setRequestProperty("Content-Length", Integer.toString(bytes.length));
+            try (OutputStream o = c.getOutputStream()) { o.write(bytes); }
+            int code = c.getResponseCode();
+            String answer = read(code >= 400 ? c.getErrorStream() : c.getInputStream());
+            if (code != 200) return HTTP_ERROR;
+            if (!answer.trim().startsWith("ok")) return REFUSED;
+            return OK;
+        } catch (Exception e) {
+            return FAILED;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
 }

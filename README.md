@@ -85,6 +85,26 @@ account. `apps-script/parekoy-feedback.gs` in this repo is that script.
 Without the script the app still signs in and still works; feedback waits in the phone's queue and
 the backup still goes to Drive. The Co-developers screen and the feedback list need the script.
 
+
+## Notices (optional)
+
+The same script can publish one notice that every signed-in user sees the next time they open the
+app. It needs nothing beyond the properties above.
+
+- **Publishing** is done from the app, not from here: More options > Co-developers > "Send a notice
+  to everyone" (owner only), with a confirmation that names it as a broadcast. Under the hood that is
+  the script's `announce` action, which takes `secret` (the admin code) and `text`, and stores the
+  notice in the `NOTICE` script property with an id and a timestamp. Only one notice is live at a
+  time; a new one replaces it.
+- **Reading** is the `notice` action, which needs no authentication - a broadcast is meant to be
+  readable. It returns the stored notice as JSON (`id`, `when`, `text`), or an empty body when there
+  is none.
+- **In the app**, the notice is fetched once per launch after sign-in and shown only if its id is new
+  to that phone; the id of the last one shown is kept in the app's preferences. Offline, nothing is
+  fetched and nothing is queued.
+- An app version that predates `notice` ignores the action entirely, so publishing one does not
+  affect older builds.
+
 ## What is not in the repo
 
 - The release signing key and its passwords.

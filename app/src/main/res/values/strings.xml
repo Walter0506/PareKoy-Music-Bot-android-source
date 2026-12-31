@@ -462,4 +462,18 @@ Please send it to the developer so it can be fixed.</string>
     <string name="coders_feedback_row">%1$s · %2$s · %3$s</string>
     <string name="drive_restored_full">Your passwords and keys came with it: server passwords, the proxy password, the Ahangify login and the Gemini key are back.</string>
     <string name="drive_restored_old">This backup was made before Parekoy started keeping passwords in it, so your server passwords, the proxy password, the Ahangify login and the Gemini key were not restored - type them again.</string>
+    <string name="notice_title">Notice from Parekoy</string>
+    <string name="notice_ok">OK</string>
+    <string name="coders_notice_label">Send a notice to everyone</string>
+    <string name="coders_notice_hint">This goes to every person who has the app and is signed in. They see it the next time they open Parekoy. Only one notice is live at a time - a new one replaces the old one.</string>
+    <string name="coders_notice_field">The notice</string>
+    <string name="coders_notice_send">Send the notice</string>
+    <string name="coders_notice_confirm_title">Send this to everyone?</string>
+    <string name="coders_notice_confirm">This is a broadcast: every person who has Parekoy and is signed in will see exactly this, the next time they open the app.
+
+%1$s</string>
+    <string name="coders_notice_empty">Write the notice first.</string>
+    <string name="coders_notice_sending">Sending the notice…</string>
+    <string name="coders_notice_sent">The notice is live. Everyone sees it the next time they open Parekoy.</string>
+    <string name="coders_notice_failed">The notice was not sent. Check the script URL and the admin code, then try again.</string>
 </resources>

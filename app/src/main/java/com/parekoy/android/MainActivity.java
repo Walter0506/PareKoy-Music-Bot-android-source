@@ -325,6 +325,7 @@ public class MainActivity extends Activity implements BotManager.Listener {
         refreshExtras();
         AppUpdater.onResume(this);       // 1.4: back from "Install unknown apps"
         AppUpdater.checkOnStart(this);   // 1.4: once per launch, quiet unless there's a newer version
+        Notice.checkAndShow(this);       // 2.20.9: the owner's notice, once per notice, never blocking
     }
 
     @Override
