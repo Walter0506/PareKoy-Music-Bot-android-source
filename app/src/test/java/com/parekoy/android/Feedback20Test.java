@@ -230,6 +230,8 @@ public class Feedback20Test {
         assertFalse("the two clients are different values", FeedbackConfig.webClientId().equals(FeedbackConfig.clientId()));
         assertTrue("the script URL is baked in", FeedbackConfig.canSend());
         assertTrue(FeedbackConfig.scriptUrl().endsWith("/exec"));
+        assertTrue("the deployed script address is baked in",
+                FeedbackConfig.scriptUrl().contains("AKfycbxJGJ5JYj4sk5gCJgvUEL-CF6ObmBrOg1dBDP9I2MK"));
         assertTrue(FeedbackConfig.clientId().endsWith(".apps.googleusercontent.com"));
         CoDevActivity a = coders();
         assertTrue("the push is offered now", a.sync.isEnabled());

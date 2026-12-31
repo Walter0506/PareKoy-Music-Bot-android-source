@@ -27,7 +27,7 @@ final class FeedbackConfig {
     static final String WEB_CLIENT_ID = "337423990300-riog1s4otrjvlb6bmde5ct3vovmv5170.apps.googleusercontent.com";
 
     static final String SCRIPT_URL =
-            "https://script.google.com/macros/s/AKfycby1b922xkMAOVeNAm42ExhQvKOFOv6mlWYqcL1NQ_365QHbo1_5tqAkHhq2vpVPfpyooRGg/exec";
+            "https://script.google.com/macros/s/AKfycbxJGJ5JYj4sk5gCJgvUEL-CF6ObmBrOg1dBDP9I2MK_E7eFwU_L3u5f4SR5onmXymWFGQ/exec";
 
     /**
      * 2.20.3: the app's owner. Only this signed-in Google address sees Co-developers in More
