@@ -36,6 +36,8 @@ public class BackupActivity extends Activity {
     TextView result;
     // 2.20.5: the Google Drive backup, in the user's own Drive, nothing in Walter's account
     TextView accountState;
+    // 2.20.11: when the automatic backup last ran, and whether a change is waiting for it
+    TextView autoState;
     Button signIn, backUpNow, restoreNow;
     /** For the tests. */
     AlertDialog lastDialog;
@@ -54,13 +56,15 @@ public class BackupActivity extends Activity {
         scroll.addView(root);
 
         // 2.20.7: the file backup and restore are gone - there is one place a backup lives now,
-        // the user's own Google Drive folder, and nothing to pick on the phone.
-        root.addView(Ui.text(this, getString(R.string.br_hint)));
+        // the user's own Google Drive folder, and nothing to pick on the phone. 2.20.11: the old
+        // paragraph about a file in the Parekoy folder said the opposite, so it is gone too.
 
         root.addView(Ui.heading(this, getString(R.string.drive_section), 18));
         root.addView(Ui.text(this, getString(R.string.drive_hint)));
         accountState = Ui.text(this, "");
         root.addView(accountState);
+        autoState = Ui.text(this, "");
+        root.addView(autoState);
         signIn = Ui.button(this, getString(R.string.feedback_sign_in), null, v -> startActivity(
                 new Intent(this, FeedbackActivity.class)));
         signIn.setLayoutParams(Ui.wide(this, 8));
@@ -88,7 +92,7 @@ public class BackupActivity extends Activity {
 
 
     /** 2.20.7: the Google account state, and nothing else - there is no folder to pick any more. */
-    private void refresh() {
+    void refresh() {
         boolean signedIn = GoogleSignIn.signedIn(this);
         accountState.setText(signedIn
                 ? Lang.str(this, R.string.drive_account, GoogleSignIn.email(this))
@@ -96,6 +100,23 @@ public class BackupActivity extends Activity {
         signIn.setVisibility(signedIn ? View.GONE : View.VISIBLE);
         backUpNow.setEnabled(signedIn);
         restoreNow.setEnabled(signedIn);
+        autoState.setText(autoText());
+    }
+
+    /**
+     * 2.20.11: the one line that says what the automatic backup is doing. Everything else about it
+     * is silent on purpose; this is the only place it is mentioned.
+     */
+    String autoText() {
+        if (!GoogleSignIn.signedIn(this)) return "";
+        if (!AutoBackup.granted(this)) return getString(R.string.auto_needs_grant);
+        long last = AutoBackup.lastBackup(this);
+        String line = last > 0
+                ? getString(R.string.auto_last, DateFormat.getDateTimeInstance(DateFormat.MEDIUM,
+                        DateFormat.SHORT, Lang.locale(Lang.code(this))).format(new Date(last)))
+                : getString(R.string.auto_never);
+        if (AutoBackup.waiting(this)) line = line + " " + getString(R.string.auto_waiting);
+        return line;
     }
 
     private void busy(boolean on, int res) {
@@ -152,6 +173,9 @@ public class BackupActivity extends Activity {
                         String json = DriveBackup.make(BackupActivity.this, account);
                         String id = DriveApi.find(token);
                         DriveApi.save(token, json, id);
+                        // 2.20.11: the button also teaches the automatic backup where things stand
+                        AutoBackup.granted(BackupActivity.this, true);
+                        AutoBackup.done(BackupActivity.this, System.currentTimeMillis());
                         text = getString(R.string.drive_backed_up, account);
                     } catch (DriveApi.Err e) {
                         text = getString(e.res);
@@ -275,7 +299,12 @@ public class BackupActivity extends Activity {
     protected void onActivityResult(int req, int res, android.content.Intent data) {
         if (req == GoogleDriveToken.RC) {
             GoogleDriveToken.afterConsent(this, data, new GoogleDriveToken.Cb() {
-                @Override public void ok(String token) { busy(false, 0); result.setText(R.string.drive_try_again); }
+                @Override public void ok(String token) {
+                    AutoBackup.granted(BackupActivity.this, true);
+                    busy(false, 0);
+                    refresh();
+                    result.setText(R.string.drive_try_again);
+                }
                 @Override public void no(int messageRes) { busy(false, 0); result.setText(messageRes); }
             });
             return;

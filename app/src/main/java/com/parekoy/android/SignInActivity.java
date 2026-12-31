@@ -78,7 +78,7 @@ public class SignInActivity extends Activity {
             @Override public void ok(String email, String name) {
                 signIn.setEnabled(true);
                 status.setText(Lang.str(SignInActivity.this, R.string.signin_done, email));
-                goOn();
+                askDrive();
             }
 
             @Override public void no(String message) {
@@ -98,6 +98,44 @@ public class SignInActivity extends Activity {
     void goOn() {
         startActivity(new Intent(this, MainActivity.class));
         finish();
+    }
+
+    /**
+     * 2.20.11: the one Drive grant, asked here and only here - right after the sign-in gate, on the
+     * first run. Asking now is what lets the automatic backup work quietly for good, instead of a
+     * Google sheet appearing on its own some minutes later while someone is listening to music.
+     * A refusal is not a wall: the app carries on, and the Backup and Restore screen says what the
+     * automatic backup still needs.
+     */
+    void askDrive() {
+        if (AutoBackup.granted(this)) { goOn(); return; }
+        status.setText(R.string.drive_ask_once);
+        GoogleDriveToken.ask(this, new GoogleDriveToken.Cb() {
+            @Override public void ok(String token) {
+                AutoBackup.granted(SignInActivity.this, true);
+                goOn();
+            }
+            @Override public void no(int messageRes) {
+                goOn();
+            }
+        });
+    }
+
+    /** The Drive consent sheet's answer. */
+    @Override protected void onActivityResult(int req, int res, android.content.Intent data) {
+        if (req == GoogleDriveToken.RC) {
+            GoogleDriveToken.afterConsent(this, data, new GoogleDriveToken.Cb() {
+                @Override public void ok(String token) {
+                    AutoBackup.granted(SignInActivity.this, true);
+                    goOn();
+                }
+                @Override public void no(int messageRes) {
+                    goOn();
+                }
+            });
+            return;
+        }
+        super.onActivityResult(req, res, data);
     }
 
     /** Back does not walk past the gate: it leaves the app. */

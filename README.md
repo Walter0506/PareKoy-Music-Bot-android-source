@@ -105,6 +105,27 @@ app. It needs nothing beyond the properties above.
 - An app version that predates `notice` ignores the action entirely, so publishing one does not
   affect older builds.
 
+## The automatic backup
+
+The app backs up to the signed-in person's own Drive by itself, into `drive.appdata`, one file per
+Google account (`DriveApi.NAME`). The rules live in `AutoBackup.java`:
+
+- at most one automatic backup every five minutes (`AutoBackup.EVERY_MS`); a change starts the
+  clock and everything after it in that window rides along;
+- one more whenever the app goes to the background;
+- one catch-up a few seconds after launch, if anything has changed since the last one;
+- never while signed out, never with a screen blocked, and no dialog or notification when it fails:
+  offline the change stays pending and the Backup and Restore screen says "Waiting to back up."
+
+"Something has changed" is a fingerprint of everything a backup carries - the settings files, the
+playlists, the language files, the filters, `cookies.txt` and the mail settings - so no store has to
+announce anything.
+
+The Drive scope is asked for once, right after the sign-in gate on the first run
+(`SignInActivity.askDrive`). After that the token is asked for quietly; if Google ever wants a
+decision the automatic backup gives up and leaves it to the next manual **Back up now**, rather than
+a consent sheet appearing on its own.
+
 ## What is not in the repo
 
 - The release signing key and its passwords.

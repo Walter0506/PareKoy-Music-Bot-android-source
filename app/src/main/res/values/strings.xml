@@ -326,7 +326,7 @@ Please send it to the developer so it can be fixed.</string>
     <string name="ram_too_many">This phone can safely run %1$d bots at the same time. With more, Android may close Parekoy.</string>
     <!-- 1.9.6: Backup and Restore -->
     <string name="backup_restore">Backup and Restore</string>
-    <string name="br_hint">Backup saves everything in Parekoy to one file in the Parekoy folder: your saved servers and their settings, the equalizer and effects, playlists, language and translation files, filter.txt, the proxy and the other settings. The file stays on the phone when you uninstall the app, so after installing Parekoy again you can tap Restore to get it all back.</string>
+    <string name="br_hint">Your backup lives in your own Google Drive, in a private folder only Parekoy can see. Restore puts it back on this phone, or on a new one once you sign in with the same Google account.</string>
     <string name="br_where">Backups are saved in: %1$s</string>
     <string name="br_no_access">Parekoy isn\'t allowed to use the Parekoy folder yet, so it can\'t save or find backups. Tap Allow access to the Parekoy folder, turn it on, then come back.</string>
     <string name="br_backup">Backup</string>
@@ -426,7 +426,12 @@ Please send it to the developer so it can be fixed.</string>
     <string name="feedback_needs_web_client">Sign in with Google needs one more value from the developer: the web client ID from the same Google Cloud project. Until it is there Google cannot hand the app a sign-in.</string>
     <string name="feedback_sign_in_provider">Google did not finish the sign-in. Make sure Google Play Services is up to date on this phone, then try again.</string>
     <string name="drive_section">Google account and backup</string>
-    <string name="drive_hint">The backup goes into a private folder in your own Google Drive - only Parekoy can see it, and it is never sent anywhere else. It carries your servers and their settings, equalizer settings, playlists, language files, filters and the app settings, but not your passwords or keys.</string>
+    <string name="drive_hint">The backup goes into a private folder in your own Google Drive - only Parekoy can see it, and it is never sent anywhere else. It carries your servers and their settings, equalizer settings, playlists, language files, filters, the app settings and the passwords and keys you entered. Parekoy backs up by itself a few minutes after something changes, and once more whenever you leave the app, so Back up now is only for when you want it at once.</string>
+    <string name="auto_last">Last backed up %1$s.</string>
+    <string name="auto_waiting">Waiting to back up.</string>
+    <string name="auto_never">Automatic backup has not run yet.</string>
+    <string name="auto_needs_grant">Automatic backup is off until you allow Google Drive access once: tap Back up now and allow it.</string>
+    <string name="drive_ask_once">One more step: Google will ask whether Parekoy may use your own Drive for the backup. Allow it, and from then on Parekoy backs up by itself.</string>
     <string name="drive_account">Signed in as %1$s.</string>
     <string name="drive_not_signed_in">Not signed in. Sign in to back up to your Google Drive and to send feedback.</string>
     <string name="drive_backup_now">Back up now</string>

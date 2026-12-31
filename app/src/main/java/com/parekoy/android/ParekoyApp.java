@@ -51,6 +51,9 @@ public class ParekoyApp extends Application {
         SessionLog.start(this, CrashLog.noteRun(this));
         // 1.9.2: why and when the phone closed the app last time, and how long it had run
         ExitLog.start(this);
+        // 2.20.11: the backup that happens by itself - a catch-up on this launch, one a few
+        // minutes after a change, and one whenever the app goes to the background
+        try { AutoBackup.attach(this); } catch (Throwable ignored) { }
         // 1.4: yt-dlp, ffmpeg and TeamTalk get ready in the background from the moment the app opens
         try { BotManager.get(this); } catch (Throwable ignored) { }
     }

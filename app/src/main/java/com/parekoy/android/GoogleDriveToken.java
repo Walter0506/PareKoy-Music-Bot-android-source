@@ -63,6 +63,33 @@ final class GoogleDriveToken {
         }
     }
 
+    /**
+     * 2.20.11: the same ask, but it never opens a sheet. The automatic backup must not interrupt
+     * anyone, so when Google wants a decision this answers no and the change waits for the next
+     * manual Back up now. The grant itself is asked for once, right after the sign-in gate.
+     */
+    static void quiet(final Activity a, final Cb cb) {
+        try {
+            AuthorizationRequest request = AuthorizationRequest.builder()
+                    .setRequestedScopes(Collections.singletonList(new com.google.android.gms.common.api.Scope(DriveApi.SCOPE)))
+                    .build();
+            Identity.getAuthorizationClient(a).authorize(request)
+                    .addOnSuccessListener(new OnSuccessListener<AuthorizationResult>() {
+                        @Override public void onSuccess(AuthorizationResult r) {
+                            if (r == null || r.hasResolution()) { cb.no(R.string.drive_not_allowed); return; }
+                            String token = r.getAccessToken();
+                            if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
+                            else cb.ok(token);
+                        }
+                    })
+                    .addOnFailureListener(new OnFailureListener() {
+                        @Override public void onFailure(Exception e) { cb.no(R.string.drive_not_allowed); }
+                    });
+        } catch (Exception e) {
+            cb.no(R.string.drive_not_allowed);
+        }
+    }
+
     /** The consent sheet's answer. Call from the screen's onActivityResult with RC. */
     static void afterConsent(Activity a, Intent data, Cb cb) {
         try {
