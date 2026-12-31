@@ -111,6 +111,24 @@ app. It needs nothing beyond the properties above.
 - An app version that predates `notice` ignores the action entirely, so publishing one does not
   affect older builds.
 
+## The schedule (playlist blocks)
+
+More options > Schedule holds the blocks: each one has a start time, an end time and a playlist, and
+is either a playlist link or a JSON playlist uploaded in the app (which is copied into the playlist
+folder like any other). The blocks live in `Parekoy/schedule.json` (`com.parekoy.bot.Blocks`), so the
+times survive the app being closed or restarted and every running bot reads the same file.
+
+A bot checks the schedule every twenty seconds. At a block's start time it takes over: the song on
+now finishes first, then the block plays its playlist in order from where the last run stopped. At
+the end time it starts no more of its songs; whatever is left waits for the next start time, and
+once the playlist is used up the run after that starts at the top. A link block's tracks are fetched
+once, the first time it runs, and kept in the schedule file so the leftovers always count against
+the same list. Requests made during a block still play next: the block never puts its songs in the
+queue, so it cannot swallow one.
+
+In the channel, `sched` lists the blocks with their times, playlist and how many songs are left, and
+`sched off` clears the schedule (admins only).
+
 ## The automatic backup
 
 The app backs up to the signed-in person's own Drive by itself, into `drive.appdata`, one file per

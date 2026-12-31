@@ -84,6 +84,7 @@
         <activity android:name=".GeminiKeyActivity" android:exported="false" />
         <activity android:name=".AhangifyActivity" android:exported="false" />
         <activity android:name=".BackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ScheduleActivity" android:exported="false" />
         <activity android:name=".FeedbackActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".CoDevActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SignInActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />

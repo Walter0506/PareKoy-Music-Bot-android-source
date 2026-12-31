@@ -573,6 +573,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 sharedTick(now);
                 clockTick();
                 djTick();
+                blocksTick(now);   // 2.20.13: a scheduled block takes over at its time
                 if (now >= nextAutoPauseTick) {
                     nextAutoPauseTick = now + AUTOPAUSE_EVERY_MS;
                     autoPauseTick();
@@ -1427,6 +1428,10 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             playItem(nx, null, false);
             return;
         }
+        // 2.20.13: a block that was waiting for the song on now to finish, then the block's own
+        // next song. A request queued during a block plays first (it was taken by upNext above).
+        if (blockPending != null) { Blocks.Block b = blockPending; blockPending = null; startBlock(b); return; }
+        if (blockActive != null && playNextBlockSong()) return;
         if (intQueue != null) { restoreInterrupted(); return; }
         if (autoplay && wasYouTube) { playAutoplay(); return; }
         refreshStatus();
@@ -2221,6 +2226,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 reply.say(on ? "\u267E Autoplay ON" : "\u267E Autoplay OFF");
                 return;
             }
+            case "sched":
+                schedCommand(uid, arg, reply);
+                return;
             case "v": case "volume":
                 if (arg.isEmpty()) { reply.say("Volume: " + volume + "%"); return; }
                 try {
@@ -2968,6 +2976,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             "h", "help", "ch", "changes", "gs", "dj", "about", "cr", "credits"));
     private static final java.util.Set<String> KNOWN_CMDS = new java.util.HashSet<>(java.util.Arrays.asList(
             "p", "play", "q", "queue", "n", "next", "s", "stop", "un", "autoplay", "v", "volume", "rf", "radio",
+            "sched",
             "cm", "cn", "bm", "setmotd", "cl",
             "dl", "download", "fw", "follow", "h", "help", "ch", "changes", "gs", "dj", "il", "bili", "xn", "xnxx", "ph", "pornhub", "ap", "aparat", "apm", "aparatmusic", "ah", "ahangify", "sc", "soundcloud", "dm", "dailymotion", "pl", "playlist", "ad", "add", "pln",
             "del", "glp", "dlp", "gl", "getlink", "cr", "credits", "about", "st", "cs", "status", "np",
@@ -3243,6 +3252,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
      *  reports nothing, so nothing else happens (a song still being looked up goes on, as in
      *  Python, where stop doesn't touch the lookup). */
     private void stopSong(Replier reply) {
+        stopBlock();   // 2.20.13: stopping ends the block; the next run resumes where it stopped
         boolean wasPlaying = player.current() != null;
         // 1.9.22 (owner's call): s while a song was still being looked up (or while autoplay was
         // picking one) drops that lookup too, so the song cannot start playing after the stop.
@@ -3307,7 +3317,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private void nextTrack(Replier reply) {
         boolean radioNow = current != null && current.radio;
         Track pending = xfItem;   // a crossfade already took the next song off the queue: n plays it
-        boolean has = pending != null || hasSkipNext() || intQueue != null;
+        boolean has = pending != null || hasSkipNext() || intQueue != null
+                || (blockActive != null && blockCursor < blockTotal);   // 2.20.13: the block goes on
         if (radioNow && !has) {
             reply.say("Nothing is queued after this station. Type nn for the next station.");
             return;
@@ -6424,6 +6435,217 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     private static int localHour() { return java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY); }
+
+    // ------------------------------------------------------------------ 2.20.13: scheduled blocks
+
+    /** The block playing now, if any. */
+    private Blocks.Block blockActive;
+    /** A block whose start time came while a song was on: it starts when that song finishes. */
+    private Blocks.Block blockPending;
+    /** A link block's tracks are being fetched. */
+    private boolean blockFetching;
+    private java.util.List<Map<String, Object>> blockTracks;
+    private int blockTotal;
+    private int blockCursor;
+    private long nextBlocksTick;
+
+    /** The schedule file, beside the playlist folder (both in the Parekoy folder). */
+    private java.io.File blocksFile() {
+        java.io.File pd = cfg.playlistDir == null || cfg.playlistDir.isEmpty()
+                ? new java.io.File(new java.io.File(pf.workDir(), "Parekoy"), "playlist")
+                : new java.io.File(cfg.playlistDir);
+        return Blocks.beside(pd);
+    }
+
+    /** Checked every twenty seconds: does a block start, or has one reached its end time? */
+    private void blocksTick(long now) {
+        if (now < nextBlocksTick) return;
+        nextBlocksTick = now + 20000L;
+        java.io.File f = blocksFile();
+        if (f == null) return;
+        if (blockActive != null) {
+            if (Blocks.over(blockActive, java.time.LocalTime.now())) {
+                // 2.20.13: the end time. No more songs from this block; what is left waits for the
+                // next start time, the song on now plays itself out.
+                pf.log("Schedule " + blockActive.start() + ": end time reached, the rest waits for the next start");
+                stopBlock();
+            }
+            return;
+        }
+        if (blockPending != null || blockFetching) return;
+        Blocks.Block due = Blocks.due(Blocks.load(f), java.time.LocalTime.now(), java.time.LocalDate.now());
+        if (due == null) return;
+        if (current != null || player.current() != null) {
+            blockPending = due;   // the song on now finishes first
+            return;
+        }
+        startBlock(due);
+    }
+
+    /** The block takes over: its playlist, from where the last run stopped. */
+    private void startBlock(final Blocks.Block b) {
+        if (b.isLink()) {
+            String cached = b.tracks == null ? "" : b.tracks.trim();
+            if (!cached.isEmpty() && !cached.equals("[]")) {
+                beginBlock(b, parseTracks(cached));
+                return;
+            }
+            // first run of a link block: fetch it once, keep the list, then the leftovers are stable
+            blockFetching = true;
+            sendChannel("\u23F3 " + b.start() + " \u2014 getting the playlist for the scheduled block");
+            new Thread(() -> {
+                String json = null;
+                String err = null;
+                try {
+                    YouTube.LinkList l = YouTube.playlist(pf, b.source);
+                    json = tracksJson(l);
+                } catch (Throwable e) {
+                    err = e.getMessage() == null ? e.toString() : e.getMessage();
+                }
+                final String j = json, er = err;
+                post(() -> {
+                    blockFetching = false;
+                    if (j == null || j.equals("[]")) {
+                        pf.log("Schedule " + b.start() + ": the link gave nothing (" + er + ")");
+                        return;
+                    }
+                    Blocks.setTracks(blocksFile(), b.id, j);
+                    beginBlock(b, parseTracks(j));
+                });
+            }, "parekoy-block-link").start();
+            return;
+        }
+        beginBlock(b, playlists.load(b.source));
+    }
+
+    private void beginBlock(Blocks.Block b, java.util.List<Map<String, Object>> tracks) {
+        if (tracks == null || tracks.isEmpty()) {
+            pf.log("Schedule " + b.start() + ": nothing to play");
+            Blocks.mark(blocksFile(), b.id, 0, java.time.LocalDate.now().toString());
+            return;
+        }
+        blockActive = b;
+        blockTracks = tracks;
+        blockTotal = tracks.size();
+        blockCursor = Blocks.nextIndex(b, blockTotal);
+        Blocks.mark(blocksFile(), b.id, blockCursor, java.time.LocalDate.now().toString());
+        pmClear();
+        pf.log("Schedule " + b.start() + ": " + blockName(b) + ", " + (blockTotal - blockCursor) + " left");
+        sendChannel("\u23F0 " + b.start() + " \u2014 " + blockName(b) + ", " + (blockTotal - blockCursor) + " songs");
+        if (!playNextBlockSong()) stopBlock();
+    }
+
+    private String blockName(Blocks.Block b) {
+        if (!b.isLink()) return b.source;
+        String u = b.source;
+        java.util.regex.Matcher lm = java.util.regex.Pattern.compile("[?&]list=([A-Za-z0-9_-]+)").matcher(u);
+        if (lm.find()) return lm.group(1);
+        int q = u.indexOf('?');
+        if (q >= 0) u = u.substring(0, q);
+        u = u.replaceAll("/+$", "");
+        int sl = u.lastIndexOf('/');
+        return sl >= 0 && sl + 1 < u.length() ? u.substring(sl + 1) : "the playlist";
+    }
+
+    /**
+     * One song of the block, from the cursor on. Nothing goes into the queue, so a request someone
+     * makes while the block runs still plays next and the block goes on afterwards - a block never
+     * swallows a request, however long it runs.
+     */
+    private boolean playNextBlockSong() {
+        if (blockActive == null || blockTracks == null) return false;
+        if (Blocks.over(blockActive, java.time.LocalTime.now())) { stopBlock(); return false; }
+        while (blockCursor < blockTotal) {
+            Map<String, Object> t = blockTracks.get(blockCursor);
+            blockCursor++;
+            Blocks.mark(blocksFile(), blockActive.id, blockCursor, null);
+            Track r = playlistTrack(t, blockActive.source);
+            if (r == null) continue;
+            r.fromPlaylist = true;
+            playItem(r, null, false);
+            return true;
+        }
+        Blocks.Block b = blockActive;
+        blockActive = null;
+        blockTracks = null;
+        blockTotal = 0;
+        blockCursor = 0;
+        // used up: the run after this one starts the playlist over from the top
+        Blocks.mark(blocksFile(), b.id, 0, null);
+        pf.log("Schedule " + b.start() + ": playlist finished, the next run starts at the top");
+        return false;
+    }
+
+    /** Stopping, the end time, clearing the schedule: the block ends, the cursor stays where it is. */
+    private void stopBlock() {
+        blockPending = null;
+        blockActive = null;
+        blockTracks = null;
+        blockTotal = 0;
+        blockCursor = 0;
+    }
+
+    private java.util.List<Map<String, Object>> parseTracks(String json) {
+        java.util.List<Map<String, Object>> out = new java.util.ArrayList<>();
+        try {
+            Object o = Json.parse(json);
+            if (!(o instanceof java.util.List)) return out;
+            for (Object x : (java.util.List<?>) o) {
+                if (!(x instanceof Map)) continue;
+                Map<?, ?> m = (Map<?, ?>) x;
+                Map<String, Object> t = new java.util.LinkedHashMap<>();
+                t.put("title", Json.str(m, "title"));
+                t.put("url", Json.str(m, "url"));
+                t.put("source", "youtube");
+                if (!String.valueOf(t.get("url")).isEmpty() || !String.valueOf(t.get("title")).isEmpty()) out.add(t);
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    private String tracksJson(YouTube.LinkList list) {
+        StringBuilder b = new StringBuilder("[");
+        boolean first = true;
+        if (list != null) for (String[] it : list.items) {
+            if (it == null || it.length < 2) continue;
+            if (!first) b.append(',');
+            first = false;
+            b.append("{\"title\": \"").append(esc(it[1])).append("\", \"url\": \"").append(esc(it[0])).append("\"}");
+        }
+        return b.append(']').toString();
+    }
+
+    private static String esc(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ");
+    }
+
+    /** sched: what is scheduled. sched off: clear it, admins only. */
+    private void schedCommand(int uid, String arg, Replier reply) {
+        java.io.File f = blocksFile();
+        java.util.List<Blocks.Block> all = f == null ? new java.util.ArrayList<Blocks.Block>() : Blocks.load(f);
+        String a = arg == null ? "" : arg.trim().toLowerCase(Locale.ROOT);
+        if (a.equals("off")) {
+            if (!isAdmin(uid)) { reply.say("\u26D4 Access denied."); return; }
+            if (all.isEmpty()) { reply.say("Nothing is scheduled."); return; }
+            Blocks.save(f, new java.util.ArrayList<Blocks.Block>());
+            stopBlock();
+            pf.log("Schedule cleared by admin " + uid);
+            reply.say("\u23F0 Schedule cleared.");
+            return;
+        }
+        if (!a.isEmpty()) { reply.say("Usage: sched \u2014 what is scheduled; sched off \u2014 clear it (admins)."); return; }
+        if (all.isEmpty()) { reply.say("Nothing is scheduled. Add a block in the app: More options > Schedule."); return; }
+        StringBuilder sb = new StringBuilder("\u23F0 Schedule:");
+        for (Blocks.Block b : all) {
+            int total = b.isLink() ? parseTracks(b.tracks == null ? "" : b.tracks).size() : playlists.load(b.source).size();
+            sb.append("\n\u2022 ").append(b.start()).append(" to ").append(b.end()).append(" \u2014 ")
+              .append(b.isLink() ? "link " + blockName(b) : b.source)
+              .append(", ").append(Blocks.left(b, total)).append(" of ").append(total).append(" songs left")
+              .append(b.on ? "" : " (off)");
+        }
+        reply.say(sb.toString());
+    }
 
     private void djTick() {
         if(!dj.active()) return;

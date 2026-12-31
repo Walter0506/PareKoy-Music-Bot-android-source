@@ -306,8 +306,9 @@ public class Backup196Test {
         a.showMoreOptions();
         ShadowLooper.idleMainLooper();
         ListView lv = a.moreDialog.getListView();
-        // 2.20.0: Send feedback and Co-developers are after Backup and Restore now
-        int at = 10;
+        // 2.20.0: Send feedback and Co-developers are after Backup and Restore now.
+        // 2.20.13: Schedule sits before it, so Backup and Restore moved to 11.
+        int at = 11;
         assertEquals("Backup and Restore", lv.getAdapter().getItem(at).toString());
         Shadows.shadowOf(a.moreDialog).clickOnItem(at);
         ShadowLooper.idleMainLooper();

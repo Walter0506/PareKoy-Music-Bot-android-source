@@ -657,6 +657,8 @@ public class MainActivity extends Activity implements BotManager.Listener {
         actions.add(() -> AppUpdater.checkNow(this));                    // 1.4
         labels.add(getString(R.string.language));
         actions.add(this::showLanguage);                                 // 1.9
+        labels.add(getString(R.string.schedule_title));
+        actions.add(() -> startActivity(new Intent(this, ScheduleActivity.class)));    // 2.20.13
         labels.add(getString(R.string.backup_restore));
         actions.add(() -> startActivity(new Intent(this, BackupActivity.class)));      // 1.9.6
         labels.add(getString(R.string.feedback));

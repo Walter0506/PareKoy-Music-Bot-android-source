@@ -439,8 +439,8 @@ public class MainScreenTest {
         // updates; 1.8: Gemini API key; 1.9: Language; 1.9.6: Backup and Restore.
         String[] expected = {"Import/Export", "Setup Equalizer", "Merge Server (Bridge)", "Import cookies.txt",
                 "Background running", "Proxy", "Ahangify account", "Gemini API key", "Check for updates",
-                "Language", "Backup and Restore"};
-        assertEquals(12, sd.getItems().length);
+                "Language", "Schedule", "Backup and Restore"};
+        assertEquals("2.20.13: Schedule sits before Backup and Restore", 13, sd.getItems().length);
         for (int i = 0; i < expected.length; i++)
             assertEquals("More options item " + i, expected[i], sd.getItems()[i].toString());
         sd.clickOnItem(0);
