@@ -102,6 +102,12 @@ app. It needs nothing beyond the properties above.
 - **In the app**, the notice is fetched once per launch after sign-in and shown only if its id is new
   to that phone; the id of the last one shown is kept in the app's preferences. Offline, nothing is
   fetched and nothing is queued.
+- **In a server's channel**, the bot writes the notice itself (2.20.12), once for each notice: only
+  on servers that are connected at the time and where "Post notices in this channel" is switched on
+  on the server's own screen (`ServerProfile.noticeToChannel`, off by default). The id of the last
+  notice each server was given is kept in the app's preferences, so a restart, a reconnect or a
+  second launch never repeats one; a server that was away gets the live notice the next time it is
+  connected and the app fetches it.
 - An app version that predates `notice` ignores the action entirely, so publishing one does not
   affect older builds.
 

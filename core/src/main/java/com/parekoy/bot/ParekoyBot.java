@@ -501,6 +501,20 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
 
     public boolean isRunning() { return running; }
 
+    /**
+     * 2.20.12: one line in the channel this bot is in, for a notice the app fetched from the
+     * script. It goes on the bot's own task list, so it is written in order with everything else
+     * and never on the caller's thread. A bot that has stopped says nothing.
+     */
+    public void postNotice(String text) {
+        if (text == null) return;
+        final String t = text.trim();
+        if (t.isEmpty()) return;
+        postTask(() -> {
+            try { if (running) sendChannel(t); } catch (Throwable ignored) { }
+        });
+    }
+
     // ------------------------------------------------------------------ main loop
 
     private static boolean leftoversCleaned;

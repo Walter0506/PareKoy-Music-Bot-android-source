@@ -56,6 +56,8 @@
     <string name="f_status">Status message</string>
     <string name="h_status">The bot\'s status text on the server. The st command changes it too. Empty: none.</string>
     <string name="f_channel_replies">Send replies to the channel</string>
+    <string name="f_notice_channel">Post notices in this channel</string>
+    <string name="h_notice_channel">When you publish a notice, the bot also writes it in the channel of this server, once for each notice, as long as the bot is connected here. Servers with this off never see it.</string>
     <string name="h_channel_replies">On: the bot answers song requests and other commands sent to it by private message in the channel instead (queued and coming-up notes, now playing, search results). Errors, help, pm, playlists, AI chats, menus and admin replies stay private. The cm command switches it too.</string>
     <string name="f_admins">Bot admins</string>
     <string name="f_admins_hint">Usernames or nicknames, separated by commas. Only they can use st, lock, unlock and rs.</string>

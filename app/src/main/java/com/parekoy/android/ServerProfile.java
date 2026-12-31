@@ -49,6 +49,9 @@ public class ServerProfile {
     public String language = "";
     /** 1.9.1, cm / "Send replies to the channel". */
     public boolean channelReplies = false;
+    /** 2.20.12: post each notice the owner publishes as a message in this server's channel, once
+     *  per notice, while this bot is connected. Off unless the owner switches it on for the server. */
+    public boolean noticeToChannel = false;
 
     /** Python: admins_raw.split(','), each trimmed, empty ones dropped. */
     public static java.util.List<String> adminList(String raw) {
@@ -119,6 +122,7 @@ public class ServerProfile {
         o.put("motd", motd);
         o.put("language", language == null ? "" : language);
         o.put("channel_replies", channelReplies);
+        o.put("notice_channel", noticeToChannel);
         o.put("schema", SCHEMA);
         return o;
     }
@@ -151,6 +155,7 @@ public class ServerProfile {
         p.motd = o.optString("motd", "");   // 1.4; servers saved before 1.4 have none (off)
         p.language = o.optString("language", "");   // 1.9; "" = the app's language
         p.channelReplies = o.optBoolean("channel_replies", false);   // 1.9.1
+        p.noticeToChannel = o.optBoolean("notice_channel", false);   // 2.20.12, off unless switched on
         return p;
     }
 }

@@ -70,6 +70,13 @@ final class Notice {
         new Thread(() -> {
             final String text = FeedbackSender.getNotice(FeedbackConfig.scriptUrl());
             final JSONObject n = parse(text);
+            if (n != null) {
+                // 2.20.12: the same notice goes into the channel of every server that is connected
+                // and has it switched on, once per notice, whether or not this phone has seen it
+                final String id = n.optString("id", "");
+                final String body = n.optString("text", "");
+                new Thread(() -> NoticeToChannel.post(app, id, body), "parekoy-notice-channel").start();
+            }
             if (!isNew(app, n)) return;
             a.runOnUiThread(() -> show(a, n));
         }).start();

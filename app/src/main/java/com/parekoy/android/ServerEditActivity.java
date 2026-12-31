@@ -31,6 +31,8 @@ public class ServerEditActivity extends Activity {
     /** 1.9.1: the bot's status message (st), and cm. For the tests. */
     EditText status;
     CheckBox channelReplies;
+    // 2.20.12: whether a notice the owner publishes also goes out in this server's channel
+    CheckBox noticeChannel;
     /** What the form showed when it opened: a value the owner didn't touch keeps what a command
      *  (cn, setmotd, st, cl, cm) saved while the form was open. */
     private String openedNick, openedMotd, openedStatus, openedLanguage;
@@ -134,6 +136,14 @@ public class ServerEditActivity extends Activity {
         root.addView(channelReplies);
         root.addView(Ui.help(this, getString(R.string.h_channel_replies)));
 
+        // 2.20.12: the notice posted as a channel message, once per notice, on this server only
+        noticeChannel = new CheckBox(this);
+        noticeChannel.setChecked(profile.noticeToChannel);
+        noticeChannel.setLayoutParams(Ui.wide(this, 12));
+        Ui.onOff(noticeChannel, getString(R.string.f_notice_channel), null);
+        root.addView(noticeChannel);
+        root.addView(Ui.help(this, getString(R.string.h_notice_channel)));
+
         admins = field(root, R.string.f_admins, R.string.f_admins_hint, profile.admins, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
 
         Button save = Ui.primaryButton(this, getString(R.string.save), v -> save());   // 2.15: the main action
@@ -197,6 +207,7 @@ public class ServerEditActivity extends Activity {
         }
         profile.status = status.getText().toString().trim();
         profile.channelReplies = channelReplies.isChecked();
+        profile.noticeToChannel = noticeChannel.isChecked();
         // st, un and xf save while the bot runs; keep what they saved since this form opened
         ServerProfile stored = ServerStore.get(this, profile.id);
         if (stored != null) {
