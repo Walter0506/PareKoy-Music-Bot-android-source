@@ -129,6 +129,15 @@ queue, so it cannot swallow one.
 In the channel, `sched` lists the blocks with their times, playlist and how many songs are left, and
 `sched off` clears the schedule (admins only).
 
+## Saved servers
+
+`ServerStore` keeps the list in the `parekoy` settings file under `servers`, and writes it with
+`commit()` so it is on disk before the call returns. A second copy lives in its own settings file
+(`parekoy_servers`/`copy`), used only when the main list is missing or damaged - never when the owner
+deleted every server, because that saves `[]` to both. It is a separate file on purpose: a backup
+carries every key of `parekoy`, so a copy there would have put the server passwords into a backup as
+plain text. A restore from a backup that carries no servers is refused while the phone has some.
+
 ## The automatic backup
 
 The app backs up to the signed-in person's own Drive by itself, into `drive.appdata`, one file per

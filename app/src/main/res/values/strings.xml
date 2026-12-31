@@ -490,6 +490,7 @@ Please send it to the developer so it can be fixed.</string>
     <string name="coders_feedback_empty">Nothing has been sent yet.</string>
     <string name="coders_feedback_failed">The script did not answer. Check the script URL and the admin code, then try again.</string>
     <string name="coders_feedback_row">%1$s · %2$s · %3$s</string>
+    <string name="drive_restore_empty">That backup has no servers in it, so nothing on this phone was changed. Your servers are still here.</string>
     <string name="drive_restored_full">Your passwords and keys came with it: server passwords, the proxy password, the Ahangify login and the Gemini key are back.</string>
     <string name="drive_restored_old">This backup was made before Parekoy started keeping passwords in it, so your server passwords, the proxy password, the Ahangify login and the Gemini key were not restored - type them again.</string>
     <string name="notice_title">Notice from Parekoy</string>

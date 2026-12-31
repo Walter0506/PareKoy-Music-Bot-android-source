@@ -97,6 +97,22 @@ final class DriveBackup {
         }
     }
 
+    /** How many servers a backup body carries, or -1 when that cannot be told. */
+    static int serversIn(JSONObject body) {
+        try {
+            JSONObject prefs = body.optJSONObject("prefs");
+            if (prefs == null) return -1;
+            JSONObject p = prefs.optJSONObject("parekoy");
+            if (p == null) return -1;
+            JSONObject enc = p.optJSONObject("servers");
+            String raw = enc == null ? "" : enc.optString("v", "");
+            if (raw.trim().isEmpty()) return 0;
+            return new org.json.JSONArray(raw).length();
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
     /** True when the phone already has something a restore would replace. */
     static boolean phoneHasData(Context c) {
         try {
@@ -113,6 +129,12 @@ final class DriveBackup {
      */
     static Backup.Restored restore(Context c, String text) throws Backup.BackupException {
         JSONObject body = unwrap(text);
+        // 2.20.14: a backup that carries no servers never replaces a phone that has some. An empty
+        // backup is what a phone with nothing set up uploads, and restoring it used to empty the
+        // list of a phone that had servers.
+        if (serversIn(body) == 0 && phoneHasData(c)) {
+            throw new Backup.BackupException(R.string.drive_restore_empty, DriveApi.NAME);
+        }
         File tmp = new File(c.getCacheDir(), "drive-restore.json");
         try (FileOutputStream o = new FileOutputStream(tmp)) {
             o.write(body.toString().getBytes(StandardCharsets.UTF_8));

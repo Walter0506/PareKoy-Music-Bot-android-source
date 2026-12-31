@@ -64,6 +64,9 @@ public class MainActivity extends Activity implements BotManager.Listener {
     static final int REQ_EXPORT_TT = 12;
     static final int REQ_IMPORT_COOKIES = 13;
     private List<ServerProfile> profiles = new ArrayList<>();
+    /** For the tests: how many rows the list is showing. */
+    int rowCount() { return rows.size(); }
+
     private final List<Row> rows = new ArrayList<>();
 
     /** One saved server's row: the name with its state, and a detail line under it. */

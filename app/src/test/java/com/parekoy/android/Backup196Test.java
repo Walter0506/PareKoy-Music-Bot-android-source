@@ -116,7 +116,10 @@ public class Backup196Test {
 
     /** What an uninstall leaves: the Parekoy folder in shared storage, nothing else. */
     void wipeApp() throws Exception {
-        for (String n : new String[]{"parekoy", "parekoy_proxy", "parekoy_ui", "background", "parekoy_ahangify", "parekoy_gemini"})
+        // 2.20.14: the second copy of the server list lives in its own settings file; a real wipe
+        // of the app clears it too, so this one has to as well
+        for (String n : new String[]{"parekoy", "parekoy_proxy", "parekoy_ui", "background", "parekoy_ahangify",
+                "parekoy_gemini", "parekoy_servers"})
             ctx.getSharedPreferences(n, Context.MODE_PRIVATE).edit().clear().commit();
         deleteTree(new File(ctx.getFilesDir(), "resume"));
         CookiesTxt.file(ctx).delete();
