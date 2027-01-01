@@ -128,10 +128,12 @@ public class MainButtons215Test {
         assertTrue(buttonSaying(a, "More options").performClick());
         AlertDialog d = (AlertDialog) ShadowAlertDialog.getLatestDialog();
         ShadowAlertDialog sd = Shadows.shadowOf(d);
+        // 2.20.16: Schedule came in at 2.20.13 and Feedback at 2.20.0; this list had not been
+        // brought up to date since 2.16, so it was failing before this build too.
         String[] expected = {"Import/Export", "Setup Equalizer", "Merge Server (Bridge)", "Import cookies.txt",
                 "Background running", "Proxy", "Ahangify account", "Gemini API key", "Check for updates",
-                "Language", "Backup and Restore"};
-        assertEquals("More options still holds all eleven items", 11, sd.getItems().length);
+                "Language", "Schedule", "Backup and Restore", "Send feedback"};
+        assertEquals("More options still holds all thirteen items", 13, sd.getItems().length);
         for (int i = 0; i < expected.length; i++)
             assertEquals("More options item " + i, expected[i], sd.getItems()[i].toString());
         assertNotNull("Cancel is still there", d.getButton(AlertDialog.BUTTON_NEGATIVE));

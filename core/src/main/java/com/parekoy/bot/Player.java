@@ -106,6 +106,9 @@ public class Player {
     public static final double MAX_FADE_IN = 10;
     /** Blocks the next song may decode ahead while it waits for its turn (64 x 40 ms = 2.56 s). */
     static final int HOLD_BLOCKS = 64;
+    /** 2.20.16: with beat matching on, the next song is kept longer (240 x 40 ms = 9.6 s), because its
+     *  own tempo has to be read from its own audio before the mix starts. */
+    static final int HOLD_BLOCKS_BEAT = 240;
     /** 1.5: the blend for a song someone asks for (p, ap, ah, u, radio, nn/bb, n, b, s...): the song
      *  on now plays on at full volume while the new one is looked up and opened, and when the new
      *  song's audio is ready the two cross over in the server's crossfade time (xf). With xf 0 they
@@ -913,7 +916,8 @@ public class Player {
         private volatile boolean notified;
         /** The next song, held, while this one plays out. */
         volatile Session incoming;
-        final java.util.concurrent.ArrayBlockingQueue<byte[]> hold = new java.util.concurrent.ArrayBlockingQueue<>(HOLD_BLOCKS);
+        final java.util.concurrent.ArrayBlockingQueue<byte[]> hold = new java.util.concurrent.ArrayBlockingQueue<>(
+                beatMatch ? HOLD_BLOCKS_BEAT : HOLD_BLOCKS);
         volatile boolean mixing;
         /** 0.10: ffmpeg is done with this song (to its end, or it broke off): nothing more will reach hold. */
         volatile boolean decodeDone;
@@ -943,6 +947,18 @@ public class Player {
         volatile long blendFrames;
         /** 2.20.15: the mix has begun, so the beat of this song is no longer needed. */
         boolean beatDone;
+
+        // 2.20.16: tempo matching of the song coming in, for the length of the mix (see TempoMatch)
+        /** The stretch, while this song is coming in over one whose tempo is different. */
+        TempoMatch tempo;
+        /** Audio played at the matched tempo, waiting to go out (stereo, floats). */
+        float[] tOut;
+        int tOutLen;
+        /** Scratch for one block on its way into the stretch, and one produce call. */
+        float[] tIn, tProd;
+        /** 2.20.16: the song's own audio from where the stretch stopped, played before the rest of
+         *  its queue once it takes over, so nothing is skipped or repeated at the handover. */
+        byte[] carry;
 
         // 2.20.15: the beat of this song, from the audio as it plays (see Beats)
         final float[] env = new float[Beats.WINDOW];
@@ -1242,6 +1258,8 @@ public class Player {
                     if (frames == 0) break;
                     long te = System.nanoTime();
                     applyEq(buf, frames);   // 1.4: the volume is applied later, in feed()
+                    if (!beatDone) beatTap(buf, frames);   // 2.20.16: from the decode thread, so the
+                                                           // song waiting for its turn is read too
                     procNs += System.nanoTime() - te;
                     decodedFrames += frames;
                     if (!startedFlag) {
@@ -1304,6 +1322,11 @@ public class Player {
         }
 
         private void drainHold() throws InterruptedException {
+            if (carry != null && !cancelled && !fadeDone) {   // 2.20.16: the rest of a stretched mix
+                byte[] c = carry;
+                carry = null;
+                play(c, c.length / FRAME_BYTES);
+            }
             byte[] b;
             while (!cancelled && !fadeDone && (b = hold.poll()) != null) play(b, b.length / FRAME_BYTES);
         }
@@ -1352,17 +1375,17 @@ public class Player {
             if (mixing && in != null) {
                 // 1.5 fix: wait for the next song's block only while TeamTalk has enough queued, so a
                 // slow or broken next song can't starve the stream the listeners hear (nextIn).
-                byte[] ib = nextIn(in);
+                byte[] ib = tempoBlock(in, frames);
                 if (DEBUG_BLEND && ib == null) dbg("mix: no block from " + in.track.title + " at mixPos " + mixPos);
                 mix(buf, frames, ib, in);
                 if (mixPos >= mixLen && !in.cancelled && !in.failed && in.startedFlag && !fadeDone) {
                     fadeDone = true;
+                    in.finishTempo();   // 2.20.16: what the stretch did not use plays next, in order
                     pf.log("Crossfade: " + track.title + " has faded out");
                 }
             } else if (mixing) {
                 fadeOutOnly(buf, frames);
             }
-            if (!beatDone) beatTap(buf, frames);   // 2.20.15: the beat of this song, as it plays
             feed(buf, frames);
             if (fadeDone) handOver();
         }
@@ -1503,9 +1526,33 @@ public class Player {
                 mixPos = 0;
                 in.fadeInLen = (long) (Math.min(fade, MAX_FADE_IN) * SAMPLE_RATE);
                 in.fadeInPos = 0;
+                // 2.20.16: when both tempos are known and close enough, the song coming in plays a
+                // little faster or slower for the length of the mix, so the two share one tempo.
+                double speed = 1;
+                boolean bothKnown = beatMatch && beats != null && beats.confident()
+                        && in.beats != null && in.beats.confident();
+                if (bothKnown) {
+                    speed = TempoMatch.speedFor(beats.bpm, in.beats.bpm);
+                    if (speed != 1) {
+                        in.tempo = new TempoMatch(speed);
+                        in.tOut = new float[8192 * 2];
+                        in.tIn = new float[BLOCK_BYTES / FRAME_BYTES * 2];
+                        in.tProd = new float[8192 * 2];
+                    }
+                }
                 mixing = true;
                 beatDone = true;
-                if (beatMatch && beats != null && beats.confident()) {
+                if (in.tempo != null) {
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Tempo match: %.0f BPM into %.0f BPM (%.1f percent %s), %s comes in on the beat, %.1f s overlap",
+                            in.beats.bpm, beats.bpm, Math.abs(speed - 1) * 100, speed > 1 ? "faster" : "slower",
+                            in.track.title, fade));
+                } else if (bothKnown) {
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Tempo match skipped: %.0f BPM against %.0f BPM is more than %.0f percent apart, "
+                                    + "so %s comes in on the beat at its own tempo, %.1f s overlap",
+                            in.beats.bpm, beats.bpm, TempoMatch.MAX_DIFF * 100, in.track.title, fade));
+                } else if (beatMatch && beats != null && beats.confident()) {
                     pf.log(String.format(java.util.Locale.ROOT, "Beat match: %.0f BPM, %s comes in on the beat, %.1f s overlap",
                             beats.bpm, in.track.title, fade));
                 } else {
@@ -1572,6 +1619,65 @@ public class Player {
                 ib = nextInRaw(in);
             }
             return ib;
+        }
+
+        /** 2.20.16: the next block of the song coming in. With tempo matching on its audio goes
+         *  through the stretch first, so it arrives at the tempo of the song going out; otherwise it
+         *  is its own audio, block for block, as before. */
+        private byte[] tempoBlock(Session in, int frames) throws InterruptedException {
+            TempoMatch t = in.tempo;
+            if (t == null) return nextIn(in);
+            while (in.tOutLen < frames) {
+                int got = t.produce(in.tProd, Math.min(in.tProd.length / 2, frames - in.tOutLen + TempoMatch.HOP));
+                if (got > 0) {
+                    System.arraycopy(in.tProd, 0, in.tOut, in.tOutLen * 2, got * 2);
+                    in.tOutLen += got;
+                    continue;
+                }
+                byte[] nb = nextInRaw(in);
+                if (nb == null) break;
+                int n = nb.length / FRAME_BYTES;
+                for (int f = 0; f < n; f++) {
+                    in.tIn[f * 2] = Dsp.getF(nb, f * FRAME_BYTES);
+                    in.tIn[f * 2 + 1] = Dsp.getF(nb, f * FRAME_BYTES + 4);
+                }
+                t.push(in.tIn, n);
+            }
+            int n = Math.min(frames, in.tOutLen);
+            if (n <= 0) return null;
+            byte[] out = new byte[n * FRAME_BYTES];
+            for (int f = 0; f < n; f++) {
+                Dsp.putF(out, f * FRAME_BYTES, in.tOut[f * 2]);
+                Dsp.putF(out, f * FRAME_BYTES + 4, in.tOut[f * 2 + 1]);
+            }
+            System.arraycopy(in.tOut, n * 2, in.tOut, 0, (in.tOutLen - n) * 2);
+            in.tOutLen -= n;
+            return out;
+        }
+
+        /** 2.20.16: the mix is over. What the stretch still holds is played next, before the rest of
+         *  this song's queue, so it carries on from exactly where the mix left it: nothing skipped,
+         *  nothing played twice. */
+        void finishTempo() {
+            TempoMatch t = tempo;
+            tempo = null;
+            if (t == null) return;
+            float[] rest = new float[16384 * 2];
+            int n = t.leftover(rest);
+            int total = tOutLen + n;
+            if (total <= 0) return;
+            byte[] out = new byte[total * FRAME_BYTES];
+            for (int f = 0; f < tOutLen; f++) {
+                Dsp.putF(out, f * FRAME_BYTES, tOut[f * 2]);
+                Dsp.putF(out, f * FRAME_BYTES + 4, tOut[f * 2 + 1]);
+            }
+            for (int f = 0; f < n; f++) {
+                int at = (tOutLen + f) * FRAME_BYTES;
+                Dsp.putF(out, at, rest[f * 2]);
+                Dsp.putF(out, at + 4, rest[f * 2 + 1]);
+            }
+            tOutLen = 0;
+            carry = out;
         }
 
         private byte[] nextInRaw(Session in) throws InterruptedException {
