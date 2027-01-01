@@ -33,6 +33,8 @@ public class ServerEditActivity extends Activity {
     CheckBox channelReplies;
     // 2.20.12: whether a notice the owner publishes also goes out in this server's channel
     CheckBox noticeChannel;
+    // 2.20.15: the next song comes in on a beat of the one ending
+    CheckBox beatMatch;
     /** What the form showed when it opened: a value the owner didn't touch keeps what a command
      *  (cn, setmotd, st, cl, cm) saved while the form was open. */
     private String openedNick, openedMotd, openedStatus, openedLanguage;
@@ -144,6 +146,14 @@ public class ServerEditActivity extends Activity {
         root.addView(noticeChannel);
         root.addView(Ui.help(this, getString(R.string.h_notice_channel)));
 
+        // 2.20.15: beat-matched transitions, off unless the owner turns it on
+        beatMatch = new CheckBox(this);
+        beatMatch.setChecked(profile.beatMatch);
+        beatMatch.setLayoutParams(Ui.wide(this, 12));
+        Ui.onOff(beatMatch, getString(R.string.f_beat_match), null);
+        root.addView(beatMatch);
+        root.addView(Ui.help(this, getString(R.string.h_beat_match)));
+
         admins = field(root, R.string.f_admins, R.string.f_admins_hint, profile.admins, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
 
         Button save = Ui.primaryButton(this, getString(R.string.save), v -> save());   // 2.15: the main action
@@ -208,6 +218,7 @@ public class ServerEditActivity extends Activity {
         profile.status = status.getText().toString().trim();
         profile.channelReplies = channelReplies.isChecked();
         profile.noticeToChannel = noticeChannel.isChecked();
+        profile.beatMatch = beatMatch.isChecked();
         // st, un and xf save while the bot runs; keep what they saved since this form opened
         ServerProfile stored = ServerStore.get(this, profile.id);
         if (stored != null) {

@@ -121,6 +121,17 @@ public class Player {
     /** 1.5: the song on now gave TeamTalk nothing for this long while a new song is ready: switch
      *  straight over instead of waiting for it. */
     static final long BLEND_FORCE_MS = 1500;
+    /**
+     * 2.20.15: beat matching, switched on per server. When it is on, the song ending hands over on
+     * a beat of its own, two beats long, instead of the plain crossfade. Off unless the owner turns
+     * it on for that server.
+     */
+    private volatile boolean beatMatch = false;
+
+    public void setBeatMatch(boolean on) { beatMatch = on; }
+
+    public boolean beatMatch() { return beatMatch; }
+
     /** Python crossfade_seconds (default 10, xf sets it, 0 = off). */
     private volatile double crossfadeSec = 10;
     public void setCrossfade(double sec) { crossfadeSec = Math.max(0, Math.min(60, sec)); }
@@ -930,6 +941,42 @@ public class Player {
         /** 1.5: a song someone asked for, blended in quickly over the song on now (see blendTo). */
         volatile boolean quick;
         volatile long blendFrames;
+        /** 2.20.15: the mix has begun, so the beat of this song is no longer needed. */
+        boolean beatDone;
+
+        // 2.20.15: the beat of this song, from the audio as it plays (see Beats)
+        final float[] env = new float[Beats.WINDOW];
+        int envAt, envCount;
+        volatile Beats.Result beats;
+        long lastBeatAt;
+
+        /** One block of this song's own audio, for the beat. Called on the decode thread. */
+        void beatTap(byte[] buf, int frames) {
+            if (frames <= 0) return;
+            double sum = 0;
+            for (int f = 0; f < frames; f++) {
+                float l = Dsp.getF(buf, f * FRAME_BYTES);
+                sum += l * (double) l;
+            }
+            float rms = (float) Math.sqrt(sum / frames);
+            env[envAt] = rms;
+            envAt = (envAt + 1) % Beats.WINDOW;
+            envCount++;
+            long now = System.currentTimeMillis();
+            if (envCount >= Beats.WINDOW && now - lastBeatAt >= 1000) {
+                lastBeatAt = now;
+                float[] win = new float[Beats.WINDOW];
+                for (int i = 0; i < Beats.WINDOW; i++) win[i] = env[(envAt + i) % Beats.WINDOW];
+                beats = Beats.analyse(win, Beats.WINDOW);
+            }
+        }
+
+        /** Seconds from now to the next beat of this song, -1 when its beat is not known. */
+        double secondsToNextBeat() {
+            Beats.Result b = beats;
+            if (b == null || !b.confident()) return -1;
+            return Beats.binsToNextBeat(b, Beats.WINDOW) / (double) Beats.BIN_HZ;
+        }
         /** 1.5: a newer request came in during this song's fade: cut what's left of it to this. */
         volatile long hurryFrames;
         /** 1.5: what this song was fading into is gone: come back up to full volume. */
@@ -1315,6 +1362,7 @@ public class Player {
             } else if (mixing) {
                 fadeOutOnly(buf, frames);
             }
+            if (!beatDone) beatTap(buf, frames);   // 2.20.15: the beat of this song, as it plays
             feed(buf, frames);
             if (fadeDone) handOver();
         }
@@ -1434,15 +1482,36 @@ public class Player {
                 }
                 return;
             }
-            if (rem <= cf && in.startedFlag && !in.failed) {
-                double fade = Math.max(0.5, Math.min(cf, rem));
+            // 2.20.15: with beat matching on, the next song comes in on a beat of this one: the
+            // mix is two beats long and it starts exactly two beats (plus the wait for the next
+            // beat) before the end, so the join lands where a DJ would put it. With no beat, or a
+            // song whose tempo cannot be read, this is the ordinary crossfade, unchanged.
+            double fadeWant = cf;
+            double startAt = cf;
+            if (beatMatch && in.startedFlag && !in.failed) {
+                double toBeat = secondsToNextBeat();
+                Beats.Result b = beats;
+                if (toBeat >= 0 && b != null && b.confident()) {
+                    double beat = b.beatSeconds();
+                    fadeWant = Math.max(0.6, Math.min(3.0, 2 * beat));
+                    startAt = fadeWant + toBeat;
+                }
+            }
+            if (rem <= startAt && in.startedFlag && !in.failed) {
+                double fade = Math.max(0.5, Math.min(fadeWant, rem));
                 mixLen = (long) (fade * SAMPLE_RATE);
                 mixPos = 0;
                 in.fadeInLen = (long) (Math.min(fade, MAX_FADE_IN) * SAMPLE_RATE);
                 in.fadeInPos = 0;
                 mixing = true;
-                pf.log(String.format(java.util.Locale.ROOT, "Crossfade: %.1f s left, fading out %s and fading in %s over %.1f s",
-                        rem, track.title, in.track.title, fade));
+                beatDone = true;
+                if (beatMatch && beats != null && beats.confident()) {
+                    pf.log(String.format(java.util.Locale.ROOT, "Beat match: %.0f BPM, %s comes in on the beat, %.1f s overlap",
+                            beats.bpm, in.track.title, fade));
+                } else {
+                    pf.log(String.format(java.util.Locale.ROOT, "Crossfade: %.1f s left, fading out %s and fading in %s over %.1f s",
+                            rem, track.title, in.track.title, fade));
+                }
             }
         }
 

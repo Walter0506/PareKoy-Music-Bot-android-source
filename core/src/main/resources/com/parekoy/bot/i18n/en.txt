@@ -511,6 +511,7 @@ Parekoy Android {0}
 New in 2.19: bingo now plays exactly like the PC bot - the same menu words, the same questions, Unlucky Number set up the same way as the other two, the same announcements, and the same numbers typed by private message only
 Bingo: {0} came back as a new session ({1} to {2}), still in the game
 Bingo: {0} completed every number; the round ended on the call
+New in 2.20.15: beat-matched transitions - switch it on for a server and the next song comes in on a beat of the one ending, two beats long, instead of a plain crossfade
 New in 2.20.14: your saved servers can no longer disappear around signing in - the list is written to disk at once and kept in a second copy that puts it back if it is ever lost, and a restore from an empty backup never empties it
 New in 2.20.13: schedule a playlist for a time - it takes over then, picks up where it stopped, and carries the leftover songs into the next run
 New in 2.20.12: a notice can also be written in the channel by the bot itself, once for each notice, on the servers where you switch it on

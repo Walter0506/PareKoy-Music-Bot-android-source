@@ -446,6 +446,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         this.pf = pf;
         this.volume = Math.max(0, Math.min(250, cfg.volume));
         this.player = new Player(pf, this, this);
+        this.player.setBeatMatch(cfg.beatMatch);   // 2.20.15: the server's own switch
         player.setVolume(volume);
         player.setCrossfade(cfg.crossfade);   // Python: crossfade_seconds from the server's settings
         player.setLeveling(cfg.audioLeveling);

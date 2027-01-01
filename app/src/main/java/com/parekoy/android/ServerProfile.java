@@ -28,6 +28,9 @@ public class ServerProfile {
     public int volume = 40;
     /** 0.9: xf, the seconds songs overlap (Python crossfade_seconds, 10 by default, 0 = off). */
     public double crossfade = 10;
+
+    /** 2.20.15: beat-matched transitions - the next song comes in on a beat of the one ending. */
+    public boolean beatMatch = false;
     /** TeamTalk gender: 0 man, 256 woman, 4096 neutral. */
     public int gender = 4096;
     /** un: autoplay related songs when the queue runs out (saved when the user toggles it). */
@@ -84,6 +87,7 @@ public class ServerProfile {
         c.channelPassword = channelPassword;
         c.volume = volume;
         c.crossfade = crossfade;
+        c.beatMatch = beatMatch;
         c.statusMode = gender;
         c.autoplay = autoplay;
         c.ytm = ytm;
@@ -112,6 +116,7 @@ public class ServerProfile {
         o.put("channelPassword", channelPassword);
         o.put("volume", volume);
         o.put("crossfade", crossfade);
+        o.put("beat_match", beatMatch);
         o.put("gender", gender);
         o.put("autoplay", autoplay);
         o.put("ytm", ytm);
@@ -155,6 +160,7 @@ public class ServerProfile {
         p.motd = o.optString("motd", "");   // 1.4; servers saved before 1.4 have none (off)
         p.language = o.optString("language", "");   // 1.9; "" = the app's language
         p.channelReplies = o.optBoolean("channel_replies", false);   // 1.9.1
+        p.beatMatch = o.optBoolean("beat_match", false);             // 2.20.15, off unless switched on
         p.noticeToChannel = o.optBoolean("notice_channel", false);   // 2.20.12, off unless switched on
         return p;
     }

@@ -32,6 +32,9 @@ public class BotConfig {
     public boolean audioLeveling = true;
     /** 0.9, Python crossfade_seconds: how long songs overlap (xf sets it, 0 = off). Default 10. */
     public double crossfade = 10;
+
+    /** 2.20.15: hand over on the beat of the song ending, instead of a plain crossfade. */
+    public boolean beatMatch = false;
     /** un: keep playing related songs when the queue runs out. */
     public boolean autoplay = false;
     /** 1.1: what Platform.saveResume wrote last; played again once the bot is back in its channel. */

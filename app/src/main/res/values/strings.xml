@@ -56,6 +56,8 @@
     <string name="f_status">Status message</string>
     <string name="h_status">The bot\'s status text on the server. The st command changes it too. Empty: none.</string>
     <string name="f_channel_replies">Send replies to the channel</string>
+    <string name="f_beat_match">Beat-matched transitions</string>
+    <string name="h_beat_match">When a song ends, the next one comes in on a beat of it, two beats long, instead of the plain crossfade. The beat is read from the song as it plays; a song with no steady beat, or one whose tempo cannot be read, still crossfades the ordinary way. Nothing is stretched, so the two songs are lined up, not matched in tempo.</string>
     <string name="schedule_title">Schedule</string>
     <string name="sched_hint">A block takes over at its start time and plays a playlist in order until its end time. It picks up where the last run stopped, so a playlist that did not finish carries on at the next start time, and once it is used up the next run starts at the top. The schedule is saved on the phone, so the times hold when the app is closed or restarted.</string>
     <string name="sched_empty">No blocks yet.</string>
