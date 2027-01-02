@@ -273,6 +273,12 @@ public final class Radio {
             String all = new String(data, StandardCharsets.ISO_8859_1).toLowerCase(Locale.ROOT);
             if (low.startsWith("#extm3u") && all.contains("#ext-x-")) return Check.ok(finalUrl, ua, "hls");
             String path = finalUrl.toLowerCase(Locale.ROOT).split("\\?")[0];
+            // 2.20.24: a DASH manifest. It is XML, so without this it was read as a web page, the
+            // link went on to yt-dlp, which cannot read a manifest, and the request ended as
+            // "no audio found at that link". A manifest is a stream, and ffmpeg opens it as one.
+            if (ctype.contains("dash+xml") || path.endsWith(".mpd")
+                    || ((low.startsWith("<?xml") || low.startsWith("<mpd")) && all.contains("<mpd")))
+                return Check.ok(finalUrl, ua, "dash").info(length, ctype, icyHeaders, icyName);
             boolean isList = low.startsWith("[playlist]") || low.startsWith("#extm3u")
                     || ctype.contains("scpls") || ctype.contains("mpegurl") || ctype.contains("x-ms-asf")
                     || low.startsWith("<asx") || low.substring(0, Math.min(200, low.length())).contains("<playlist")

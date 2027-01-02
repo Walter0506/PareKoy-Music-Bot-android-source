@@ -5367,11 +5367,13 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         try {
             t = YouTube.resolve(pf, url, !req.fresh);
         } catch (Exception e) {
-            if (chk.ok && ("hls".equals(chk.kind) || "unchecked".equals(chk.kind))) {
-                // yt-dlp couldn't read it, but it answered like a stream: play it as one.
+            if (chk.ok && ("hls".equals(chk.kind) || "dash".equals(chk.kind) || "unchecked".equals(chk.kind))) {
+                // yt-dlp couldn't read it, but it answered like a stream: play it as one. A DASH
+                // manifest lands here too (2.20.24): it is a stream, and yt-dlp cannot read one.
                 Track r = new Track();
                 r.radio = true; r.live = true; r.directRadio = true;
-                r.title = url; r.station = url; r.webpageUrl = url;
+                String name = req.title == null ? "" : req.title.trim();
+                r.title = name.isEmpty() ? url : name; r.station = r.title; r.webpageUrl = url;
                 r.streamUrl = chk.url; r.userAgent = chk.ua;
                 return r;
             }
@@ -6352,6 +6354,10 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         String a = arg == null ? "" : arg.trim().toLowerCase(Locale.ROOT);
         boolean doubleIt = a.equals("x2") || a.equals("double");
         boolean halveIt = a.equals("/2") || a.equals("halve");
+        // 2.20.24: grid <song> answers for a song that is not playing, so the question "does it
+        // know this one or not" can be asked about any song, not only the one on now.
+        String named = arg == null ? "" : arg.trim();
+        if (!named.isEmpty() && !doubleIt && !halveIt && !named.equals("?")) { gridForNamed(reply, named); return; }
         if (doubleIt || halveIt) {
             if (g == null || !g.usable()) { reply.say("There is no beat grid for " + t.title + " yet."); return; }
             BeatGrid ng = g.times(doubleIt ? 2 : 0.5);
@@ -6369,6 +6375,42 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         reply.say(String.format(Locale.ROOT,
                 "%s: %.1f BPM, first beat at %.2f s, confidence %.2f. grid x2 or grid /2 corrects a wrong octave.",
                 t.title, g.bpm, g.anchorSec, g.confidence));
+    }
+
+    /** 2.20.24: what the grid of a song that is not playing is, measured now if it has none yet. */
+    private void gridForNamed(Replier reply, String arg) {
+        reply.say("\uD83D\uDD0E Getting " + arg + "...");
+        lookups.submit(() -> {
+            Track found = null;
+            String err = null;
+            try {
+                Track req = Track.request(arg, nickOf(0));
+                req.link = isLink(arg);
+                found = resolveRequest(req);
+            } catch (Throwable e) {
+                err = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            final Track f = found;
+            final String e2 = err;
+            post(() -> {
+                if (f == null) { reply.say("Couldn't look that up: " + e2); return; }
+                BeatGrid g = GridStore.load(pf.workDir(), f);
+                if (g == null || !g.usable()) {
+                    Player.GridRead r = Player.measureGridFor(pf, f);
+                    if (r != null && r.grid.usable()) { g = r.grid; GridStore.save(pf.workDir(), f, g); }
+                    else if (r != null) g = r.grid;
+                }
+                if (g == null || !g.usable()) {
+                    reply.say(String.format(Locale.ROOT,
+                            "No beat grid for %s (confidence %.2f), so its joins use the tempo alone.",
+                            f.title, g == null ? 0.0 : g.confidence));
+                    return;
+                }
+                reply.say(String.format(Locale.ROOT,
+                        "%s: %.1f BPM, first beat at %.2f s, confidence %.2f. grid x2 or grid /2 corrects a wrong octave.",
+                        f.title, g.bpm, g.anchorSec, g.confidence));
+            });
+        });
     }
 
     static String changelogText() {
@@ -6412,7 +6454,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     static String helpText() {
         return "Parekoy Android " + VERSION + "\n"
                 + "p <song> - play a song now (links too); p alone resumes or restarts the current song\n"
-                + "grid - the beat grid of the song on now; grid x2 or grid /2 fixes a tempo read at the wrong octave\n"
+                + "grid - the beat grid of the song on now, or grid <song> for any song; grid x2 or grid /2 fixes a tempo read at the wrong octave\n"
                 + "p <song or YouTube link> - play it now (empties the queue; nn and bb go through the search results); a search with \"live\" plays a live stream\n"
                 + "p alone - resume if paused, or start the song that's playing again\n"
                 + "x - pause or resume\n"
@@ -7188,6 +7230,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     private void onResolved(int seq, Track req, Track found, String err) {
+        // 2.20.24: the grid is measured the moment the song is known, not when it starts playing,
+        // so a song has its grid before its first join; the player then finds it already saved.
+        if (found != null) Player.premeasure(pf, found);
         if (seq != loadSeq) return; // a newer p, n or s came in meanwhile
         if (found == null) {
             if (req.djGameToken != 0 && dj.active() && req.djGameToken==djGeneration) { loading=null; loadingReply=null; pf.log("DJ track failed, getting a fresh candidate: "+req.title); fetchDjSet(djGeneration,1); return; }

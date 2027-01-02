@@ -473,6 +473,15 @@ public class Player {
         return path.endsWith(".m3u8") || path.contains(".m3u8/");
     }
 
+    /** 2.20.24: a DASH manifest link, which is how an IPTV channel that gives a .mpd arrives. */
+    static boolean looksDash(String url) {
+        if (url == null) return false;
+        String u = url.toLowerCase(java.util.Locale.ROOT);
+        int q = u.indexOf('?');
+        String path = q >= 0 ? u.substring(0, q) : u;
+        return path.endsWith(".mpd") || path.contains(".mpd/");
+    }
+
     /** 0.23: music + voice, unchanged below SOFT_KNEE; above it the peak is rounded off (tanh) instead of clipping. */
     static float softLimit(float x) {
         float a = Math.abs(x);
@@ -818,6 +827,12 @@ public class Player {
             a.add("-f"); a.add("hls");
             a.add("-extension_picky"); a.add("0");
         }
+        if (http && looksDash(t.streamUrl)) {
+            // 2.20.24: an IPTV channel that answers with a DASH manifest (.mpd). The demuxer is in
+            // the phone's ffmpeg, but it picks the format from the link's extension and the link
+            // carries its auth query string, so the format is named here rather than guessed.
+            a.add("-f"); a.add("dash");
+        }
         if (http && t.startAt <= 0 && t.duration > 0 && !t.live && !t.radio
                 && t.streamUrl.split("[?#]", 2)[0].toLowerCase(java.util.Locale.ROOT).endsWith(".mp3")) {
             // 1.3: an MP3 file (Aparat Music) from the start, with its length known: ffmpeg
@@ -966,58 +981,124 @@ public class Player {
         // measured once: a grid already saved for this track is used as it is
         BeatGrid cached = GridStore.load(pf.workDir(), t);
         if (cached != null && cached.usable()) { t.grid = cached; return; }
+        // 2.20.24: the early measurement for this song may already be running (it starts when the
+        // song is looked up); it sets the grid on this same track when it has one, so the song is
+        // not decoded a second time here.
+        if (premeasuring.contains(GridStore.key(t) + "|" + GridStore.stamp(t))) return;
         Thread th = new Thread(() -> {
-            Process p = null;
-            try {
-                // a window well inside the song, so an intro or a fade-out cannot decide the tempo
-                double start = Math.max(0, Math.min(t.duration * 0.25, t.duration - GRID_WINDOW_SEC - 2));
-                java.util.List<String> a = new java.util.ArrayList<>();
-                a.add("-hide_banner"); a.add("-nostdin"); a.add("-loglevel"); a.add("error");
-                boolean http = t.streamUrl.startsWith("http");
-                if (http) {
-                    a.add("-user_agent"); a.add(t.userAgent.isEmpty() ? BROWSER_UA : t.userAgent);
-                    if (!t.headers.isEmpty()) { a.add("-headers"); a.add(t.headers); }
-                    if (!t.cookies.isEmpty()) { a.add("-cookies"); a.add(t.cookies); }
-                }
-                a.add("-ss"); a.add(String.format(java.util.Locale.ROOT, "%.3f", start));
-                a.add("-i"); a.add(t.streamUrl);
-                a.add("-vn"); a.add("-ac"); a.add("1"); a.add("-ar"); a.add("8000");
-                a.add("-t"); a.add(String.valueOf((int) GRID_WINDOW_SEC));
-                a.add("-f"); a.add("s16le"); a.add("-");
-                p = pf.startFfmpeg(a);
-                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(1 << 20);
-                byte[] buf = new byte[16384];
-                int n;
-                java.io.InputStream in = p.getInputStream();
-                while ((n = in.read(buf)) > 0) {
-                    out.write(buf, 0, n);
-                    if (out.size() > (16 << 20)) break;
-                }
-                byte[] raw = out.toByteArray();
-                short[] pcm = new short[raw.length / 2];
-                for (int i = 0; i < pcm.length; i++) pcm[i] = (short) (((raw[2 * i + 1] & 0xff) << 8) | (raw[2 * i] & 0xff));
-                float[] env = envelope(pcm, 8000);
-                BeatGrid g = BeatGrid.of(env, env.length, start);
-                if (g.usable()) {
-                    t.grid = g;
-                    GridStore.save(pf.workDir(), t, g);
-                    pf.log(String.format(java.util.Locale.ROOT,
-                            "Beat grid: %s is %.1f BPM, first beat at %.3f s (confidence %.2f, %d beats read)",
-                            t.title, g.bpm, g.anchorSec, g.confidence, env.length / Beats.BIN_HZ));
-                } else {
-                    pf.log(String.format(java.util.Locale.ROOT,
-                            "Beat grid: %s has no grid (confidence %.2f), so its joins use the tempo alone",
-                            t.title, g.confidence));
-                }
-            } catch (Throwable e) {
-                pf.log("Beat grid: could not be measured for " + t.title + " (" + e + ")");
-            } finally {
-                if (p != null) killHard(p);
+            GridRead r = measureGridFor(pf, t);
+            if (r == null) return;
+            BeatGrid g = r.grid;
+            if (g.usable()) {
+                t.grid = g;
+                GridStore.save(pf.workDir(), t, g);
+                pf.log(String.format(java.util.Locale.ROOT,
+                        "Beat grid: %s is %.1f BPM, first beat at %.3f s (confidence %.2f, %d beats read)",
+                        t.title, g.bpm, g.anchorSec, g.confidence, r.beats));
+            } else {
+                pf.log(String.format(java.util.Locale.ROOT,
+                        "Beat grid: %s has no grid (confidence %.2f), so its joins use the tempo alone",
+                        t.title, g.confidence));
             }
         }, "parekoy-grid");
         th.setDaemon(true);
         th.start();
     }
+
+    /** 2.20.24: the windows a grid is looked for in, as a fraction of the song. The first is the
+     *  one 2.20.23 used; the second looks further in, because a song can be murky at a quarter of
+     *  the way and clear later; the opening is tried for a short song, where there is no later. */
+    static final double[] GRID_WINDOWS = {0.25, 0.60, 0.00};
+
+    /** 2.20.24: measures a track's grid, trying more than one window before giving up. Returns the
+     *  best grid found, which may still be one that is not confident enough to use, so the caller
+     *  can say what the confidence was. */
+    static GridRead measureGridFor(Platform pf, Track t) {
+        GridRead best = null;
+        boolean shortTrack = t.duration > 0 && t.duration < GRID_WINDOW_SEC * 4;
+        for (int i = 0; i < GRID_WINDOWS.length; i++) {
+            double f = GRID_WINDOWS[i];
+            if (f == 0.00 && !shortTrack) continue;         // the opening only for a short song
+            if (i > 0 && t.duration > 0 && t.duration < GRID_WINDOW_SEC + 4) break;   // no room for a window
+            double start = Math.max(0, Math.min(t.duration * f, t.duration - GRID_WINDOW_SEC - 2));
+            GridRead g = measureGridWindow(pf, t, start);
+            if (g == null) continue;
+            if (g.grid.usable()) return g;
+            if (best == null || g.grid.confidence > best.grid.confidence) best = g;
+        }
+        return best;
+    }
+
+    /** A grid and how many beats it was read from, for the log line. */
+    static final class GridRead {
+        final BeatGrid grid;
+        final int beats;
+        GridRead(BeatGrid grid, int beats) { this.grid = grid; this.beats = beats; }
+    }
+
+    /** One window of a track decoded to 8 kHz mono, its envelope, and the grid read from it. */
+    private static GridRead measureGridWindow(Platform pf, Track t, double start) {
+        Process p = null;
+        try {
+            java.util.List<String> a = new java.util.ArrayList<>();
+            a.add("-hide_banner"); a.add("-nostdin"); a.add("-loglevel"); a.add("error");
+            boolean http = t.streamUrl.startsWith("http");
+            if (http) {
+                a.add("-user_agent"); a.add(t.userAgent.isEmpty() ? BROWSER_UA : t.userAgent);
+                if (!t.headers.isEmpty()) { a.add("-headers"); a.add(t.headers); }
+                if (!t.cookies.isEmpty()) { a.add("-cookies"); a.add(t.cookies); }
+            }
+            a.add("-ss"); a.add(String.format(java.util.Locale.ROOT, "%.3f", start));
+            a.add("-i"); a.add(t.streamUrl);
+            a.add("-vn"); a.add("-ac"); a.add("1"); a.add("-ar"); a.add("8000");
+            a.add("-t"); a.add(String.valueOf((int) GRID_WINDOW_SEC));
+            a.add("-f"); a.add("s16le"); a.add("-");
+            p = pf.startFfmpeg(a);
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(1 << 20);
+            byte[] buf = new byte[16384];
+            int n;
+            java.io.InputStream in = p.getInputStream();
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                if (out.size() > (16 << 20)) break;
+            }
+            byte[] raw = out.toByteArray();
+            if (raw.length < 8000 * 4) return null;        // under half a second decoded: nothing to read
+            short[] pcm = new short[raw.length / 2];
+            for (int i = 0; i < pcm.length; i++) pcm[i] = (short) (((raw[2 * i + 1] & 0xff) << 8) | (raw[2 * i] & 0xff));
+            float[] env = envelope(pcm, 8000);
+            return new GridRead(BeatGrid.of(env, env.length, start), env.length / Beats.BIN_HZ);
+        } catch (Throwable e) {
+            return null;
+        } finally {
+            if (p != null) killHard(p);
+        }
+    }
+
+    /** 2.20.24: measures a track's grid as soon as the track is known, not when it starts playing,
+     *  so a song has its grid before its first join. One measurement per track at a time. */
+    public static void premeasure(final Platform pf, final Track t) {
+        if (NO_GRID || pf == null || t == null || t.live || t.radio || t.duration <= 0) return;
+        if (t.streamUrl == null || t.streamUrl.isEmpty() || t.grid != null) return;
+        final String key = GridStore.key(t) + "|" + GridStore.stamp(t);
+        if (!premeasuring.add(key)) return;
+        BeatGrid cached = GridStore.load(pf.workDir(), t);
+        if (cached != null && cached.usable()) { t.grid = cached; premeasuring.remove(key); return; }
+        Thread th = new Thread(() -> {
+            try {
+                GridRead r = measureGridFor(pf, t);
+                if (r != null && r.grid.usable()) { t.grid = r.grid; GridStore.save(pf.workDir(), t, r.grid); }
+            } catch (Throwable ignored) {
+            } finally {
+                premeasuring.remove(key);
+            }
+        }, "parekoy-grid-early");
+        th.setDaemon(true);
+        th.start();
+    }
+
+    private static final java.util.Set<String> premeasuring =
+            java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
     /** 2.20.23: the onset envelope of decoded audio, one value every 10 ms, as Beats reads it. */
     static float[] envelope(short[] pcm, int rate) {
