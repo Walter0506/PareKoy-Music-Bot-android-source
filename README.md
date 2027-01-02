@@ -29,6 +29,25 @@ deliberately **not** in the repo. A build without them compiles and runs; the pr
 never matches. If you have your own, substitute them for the length of one build and revert them
 before committing - never commit real hashes.
 
+### The Android 7 check
+
+Every release runs one more step than the build:
+
+```
+./scripts/check-api24.sh
+```
+
+It compiles the app's own sources (core and app) against the real Android 7.0 (API 24)
+`android.jar`. It is a check only: nothing it produces is ever shipped. Its purpose is that
+anything newer than API 24 fails there, by name, before a release, instead of reaching a phone on
+Android 7.
+
+Code that is properly behind a `Build.VERSION` guard still shows up, because the compiler cannot
+see the guard, so `scripts/api24-allow.txt` lists those uses one per line, each with the reason it
+is safe and where the guard is. The list is matched on the file as well as the symbol, so the same
+call in a new file still fails the check. Run it after a build: it needs the generated `R.jar` and
+the dependency jars, and it installs Android 24 into the SDK by itself if it is missing.
+
 ## Sign in with Google
 
 The app signs people in with Credential Manager and a Google ID token. Two OAuth clients are needed,

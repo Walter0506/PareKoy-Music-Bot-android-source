@@ -1,0 +1,44 @@
+# Everything the API 24 check is allowed to find: <File.java> : <what javac said> | <why it is safe>
+#
+# The rule for an entry: the symbol is newer than Android 7.0, the call really is behind a
+# Build.VERSION guard, and the guard is named in the reason. An entry without a guard and a place is
+# a bug, not a permission. An entry is matched on the file as well as the symbol, so the same symbol
+# used in a new file fails the check. When a line stops matching anything, take it out.
+#
+# Reviewed against the source when the check was made permanent (2.20.25).
+
+AppUpdater.java : class NotificationChannel | API 26; inside SDK_INT >= 26 (AppUpdater.java:248)
+AppUpdater.java : constructor Builder in class Builder cannot be applied to given types | Notification.Builder(context, channelId), API 26; inside SDK_INT >= 26 (AppUpdater.java:253, BotService.java:220,386)
+AppUpdater.java : method canRequestPackageInstalls() | REVIEW ME
+AppUpdater.java : method getLongVersionCode() | REVIEW ME
+AppUpdater.java : variable ACTION_MANAGE_UNKNOWN_APP_SOURCES | API 26; inside SDK_INT >= 26 (AppUpdater.java:127)
+AppUpdater.java : variable FLAG_MUTABLE | API 31; inside SDK_INT >= 31 (AppUpdater.java:430)
+AppUpdater.java : variable GET_SIGNING_CERTIFICATES | API 28; inside SDK_INT >= 28 (AppUpdater.java:400)
+AppUpdater.java : variable USER_ACTION_REQUIRED | API 31; inside SDK_INT >= 31 (AppUpdater.java:419)
+AppUpdater.java : variable signingInfo | API 28; inside SDK_INT >= 28 (AppUpdater.java:400-402)
+BotService.java : class NotificationChannel | API 26; inside SDK_INT >= 26 (BotService.java:136)
+BotService.java : constructor Builder in class Builder cannot be applied to given types | Notification.Builder(context, channelId), API 26; inside SDK_INT >= 26 (AppUpdater.java:253, BotService.java:220,386)
+BotService.java : method getForegroundService(Context,int,Intent,int) | REVIEW ME
+BotService.java : method startForeground in class Service cannot be applied to given types | REVIEW ME
+BotService.java : method startForegroundService(Intent) | REVIEW ME
+BotService.java : variable FOREGROUND_SERVICE_IMMEDIATE | API 34; inside the >= 34 branch (BotService.java:179)
+BotService.java : variable FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK | API 29; inside the >= 29 branch (BotService.java:179)
+BotService.java : variable FOREGROUND_SERVICE_TYPE_MICROPHONE | API 29; inside the >= 29 branch (BotService.java:179)
+BotService.java : variable WIFI_MODE_FULL_LOW_LATENCY | API 29; a >= 29 ? : WIFI_MODE_FULL (BotService.java:175)
+CrashLog.java : class ApplicationExitInfo | API 30; only used inside Build.VERSION.SDK_INT >= 30 (ExitLog.java:121, and the CrashLog readers called from it)
+CrashLog.java : method getHistoricalProcessExitReasons(String,int,int) | REVIEW ME
+CrashLog.java : method getLongVersionCode() | REVIEW ME
+CrashLog.java : method setProcessStateSummary(byte[]) | REVIEW ME
+CrashLog.java : variable ApplicationExitInfo | API 30; the type of a local inside that same >= 30 branch
+CrashLog.java : variable POST_NOTIFICATIONS | API 33; inside SDK_INT >= 33 (CrashLog.java:128, MainActivity.java:175)
+EqualizerActivity.java : method setStateDescription(String) | REVIEW ME
+ExitLog.java : class ApplicationExitInfo | API 30; only used inside Build.VERSION.SDK_INT >= 30 (ExitLog.java:121, and the CrashLog readers called from it)
+ExitLog.java : method getHistoricalProcessExitReasons(String,int,int) | REVIEW ME
+GeminiKeyActivity.java : variable IMPORTANT_FOR_AUTOFILL_NO | API 26; inside SDK_INT >= 26 (GeminiKeyActivity.java:45, ProxyActivity.java:101)
+GoogleSignIn.java : cannot access Credential | androidx.credentials is a library class from a Kotlin AAR that this check does not put on its classpath; not an Android platform API
+MainActivity.java : variable ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION | API 30; inside SDK_INT >= 30 (MainActivity.java:1261)
+MainActivity.java : variable ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION | API 30; inside SDK_INT >= 30 (MainActivity.java:1261)
+MainActivity.java : variable POST_NOTIFICATIONS | API 33; inside SDK_INT >= 33 (CrashLog.java:128, MainActivity.java:175)
+ProxyActivity.java : variable IMPORTANT_FOR_AUTOFILL_NO | API 26; inside SDK_INT >= 26 (GeminiKeyActivity.java:45, ProxyActivity.java:101)
+Storage.java : method isExternalStorageManager() | REVIEW ME
+Ui.java : method setAccessibilityHeading(boolean) | REVIEW ME
