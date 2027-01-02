@@ -39,18 +39,21 @@ final class GoogleDriveToken {
             Identity.getAuthorizationClient(a).authorize(request)
                     .addOnSuccessListener(new OnSuccessListener<AuthorizationResult>() {
                         @Override public void onSuccess(AuthorizationResult r) {
-                            if (r.hasResolution()) {
-                                try {
+                            // 2.20.21: a listener that throws takes the whole app with it, so every
+                            // way out of here answers the callback instead.
+                            try {
+                                if (r == null) { cb.no(R.string.drive_not_allowed); return; }
+                                if (r.hasResolution()) {
                                     a.startIntentSenderForResult(r.getPendingIntent().getIntentSender(),
                                             RC, null, 0, 0, 0, null);
-                                } catch (Exception e) {
-                                    cb.no(R.string.drive_not_allowed);
+                                    return;
                                 }
-                                return;
+                                String token = r.getAccessToken();
+                                if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
+                                else cb.ok(token);
+                            } catch (Throwable e) {
+                                cb.no(R.string.drive_not_allowed);
                             }
-                            String token = r.getAccessToken();
-                            if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
-                            else cb.ok(token);
                         }
                     })
                     .addOnFailureListener(new OnFailureListener() {
@@ -58,7 +61,10 @@ final class GoogleDriveToken {
                             cb.no(R.string.drive_not_allowed);
                         }
                     });
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            // 2.20.21: Throwable, not Exception. Play Services can fail to load on a phone with an
+            // old or missing copy, and that is an Error, which used to escape this and close the app
+            // (and, in the automatic backup, leave it thinking a backup was still running).
             cb.no(R.string.drive_not_allowed);
         }
     }
@@ -76,16 +82,23 @@ final class GoogleDriveToken {
             Identity.getAuthorizationClient(a).authorize(request)
                     .addOnSuccessListener(new OnSuccessListener<AuthorizationResult>() {
                         @Override public void onSuccess(AuthorizationResult r) {
-                            if (r == null || r.hasResolution()) { cb.no(R.string.drive_not_allowed); return; }
-                            String token = r.getAccessToken();
-                            if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
-                            else cb.ok(token);
+                            try {
+                                if (r == null || r.hasResolution()) { cb.no(R.string.drive_not_allowed); return; }
+                                String token = r.getAccessToken();
+                                if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
+                                else cb.ok(token);
+                            } catch (Throwable e) {
+                                cb.no(R.string.drive_not_allowed);
+                            }
                         }
                     })
                     .addOnFailureListener(new OnFailureListener() {
                         @Override public void onFailure(Exception e) { cb.no(R.string.drive_not_allowed); }
                     });
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            // 2.20.21: Throwable, not Exception. Play Services can fail to load on a phone with an
+            // old or missing copy, and that is an Error, which used to escape this and close the app
+            // (and, in the automatic backup, leave it thinking a backup was still running).
             cb.no(R.string.drive_not_allowed);
         }
     }
@@ -97,7 +110,10 @@ final class GoogleDriveToken {
             String token = r == null ? null : r.getAccessToken();
             if (token == null || token.isEmpty()) cb.no(R.string.drive_not_allowed);
             else cb.ok(token);
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            // 2.20.21: Throwable, not Exception. Play Services can fail to load on a phone with an
+            // old or missing copy, and that is an Error, which used to escape this and close the app
+            // (and, in the automatic backup, leave it thinking a backup was still running).
             cb.no(R.string.drive_not_allowed);
         }
     }

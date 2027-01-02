@@ -59,7 +59,7 @@ final class AutoBackup {
     private static Application app;
     private static Activity screen;
     private static int open;
-    private static boolean busy;
+    private static volatile boolean busy;   // 2.20.21: set and cleared on different threads
     private static final Handler main = new Handler(Looper.getMainLooper());
 
     private static final Runnable tick = new Runnable() {

@@ -1452,7 +1452,18 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         }
         // 2.20.13: a block that was waiting for the song on now to finish, then the block's own
         // next song. A request queued during a block plays first (it was taken by upNext above).
-        if (blockPending != null) { Blocks.Block b = blockPending; blockPending = null; startBlock(b); return; }
+        if (blockPending != null) {
+            // 2.20.21: the song on now can outlast the block's own window, so check the end time
+            // before taking over - a block that has already closed must not start.
+            Blocks.Block b = blockPending;
+            blockPending = null;
+            if (Blocks.over(b, nowMinutes())) {
+                pf.log("Schedule " + b.start() + ": end time passed while waiting, it waits for its next start");
+            } else {
+                startBlock(b);
+                return;
+            }
+        }
         if (blockActive != null && playNextBlockSong()) return;
         if (intQueue != null) { restoreInterrupted(); return; }
         if (autoplay && wasYouTube) { playAutoplay(); return; }
@@ -6542,8 +6553,11 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
 
     private void beginBlock(Blocks.Block b, java.util.List<Map<String, Object>> tracks) {
         if (tracks == null || tracks.isEmpty()) {
+            // 2.20.21: mark the day so it does not retry every twenty seconds, but keep the cursor -
+            // an empty list here can mean the playlist file was not readable yet, and resetting the
+            // cursor to 0 threw away the songs that were left.
             pf.log("Schedule " + b.start() + ": nothing to play");
-            Blocks.mark(blocksFile(), b.id, 0, todayStamp());
+            Blocks.mark(blocksFile(), b.id, b.cursor, todayStamp());
             return;
         }
         blockActive = b;

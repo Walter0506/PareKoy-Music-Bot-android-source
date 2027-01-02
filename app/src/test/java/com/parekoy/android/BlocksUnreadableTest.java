@@ -75,4 +75,24 @@ public class BlocksUnreadableTest {
         Blocks.save(f, new ArrayList<Blocks.Block>());
         assertTrue("an emptied schedule stays emptied", Blocks.load(f).isEmpty());
     }
+
+    @Test public void markingADayKeepsTheCursorWhereItWas() throws Exception {
+        File f = new File(tmp.getRoot(), "schedule4.json");
+        List<Blocks.Block> all = new ArrayList<>();
+        Blocks.Block b = new Blocks.Block();
+        b.id = "b9";
+        b.kind = Blocks.KIND_FILE;
+        b.source = "OPM.json";
+        b.startHour = 9; b.startMinute = 0; b.endHour = 11; b.endMinute = 0;
+        b.on = true;
+        b.cursor = 7;
+        all.add(b);
+        assertTrue(Blocks.save(f, all));
+
+        Blocks.mark(f, "b9", 7, "2026-12-31");   // the playlist was empty: same cursor, new day
+        List<Blocks.Block> back = Blocks.load(f);
+        assertEquals(1, back.size());
+        assertEquals("the leftover songs are still there", 7, back.get(0).cursor);
+        assertEquals("2026-12-31", back.get(0).lastDay);
+    }
 }
