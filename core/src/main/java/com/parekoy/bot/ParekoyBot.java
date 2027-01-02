@@ -6341,7 +6341,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     static String changelogText() {
         // 2.20.22: read the newest lines from the app's own en.txt, which is written with every
         // release. The list below is only what goes out if that file cannot be read.
-        java.util.List<String> fresh = I18n.changelog(10);
+        java.util.List<String> fresh = I18n.changelog(6);   // the last few releases, then the older list below
         StringBuilder b = new StringBuilder("Parekoy Android " + VERSION + "\nWhat's New\n\n");
         if (fresh != null) for (String l : fresh) b.append(l).append("\n\n");
         // The older entries, typed in before the app wrote them into en.txt: kept, so ch still has
