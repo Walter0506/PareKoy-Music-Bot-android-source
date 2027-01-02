@@ -44,6 +44,7 @@ public class Player {
     /** 1.5 fix: a song fading in that sends nothing for this long is dropped; the old one comes back up. */
     static volatile long MIX_STALL_MS = 8000;
     static boolean DEBUG_LIVE = Boolean.getBoolean("parekoy.debuglive");
+    static boolean DEBUG_BEAT = Boolean.getBoolean("parekoy.debugbeat");
     static boolean DEBUG_BLEND = Boolean.getBoolean("parekoy.debugblend");
     static volatile long dbgUntil;
     void dbg(String m) { if (DEBUG_BLEND && System.currentTimeMillis() < dbgUntil) pf.log("DBG " + m); }
@@ -102,13 +103,19 @@ public class Player {
 
     /** Python CROSSFADE_PRELOAD_LEAD: the next song is opened this many seconds before the fade starts. */
     public static final double PRELOAD_LEAD = 10;
+    /** 2.20.18: with beat matching on, the next song opens this much before the end, so a minute of
+     *  its own audio is decoded ahead and its tempo is known before the join. */
+    public static final double PRELOAD_LEAD_BEAT = 60;
     /** Python CROSSFADE_MAX_FADE_IN: the next song's fade-in never takes longer than this. */
     public static final double MAX_FADE_IN = 10;
     /** Blocks the next song may decode ahead while it waits for its turn (64 x 40 ms = 2.56 s). */
     static final int HOLD_BLOCKS = 64;
-    /** 2.20.16: with beat matching on, the next song is kept longer (240 x 40 ms = 9.6 s), because its
-     *  own tempo has to be read from its own audio before the mix starts. */
-    static final int HOLD_BLOCKS_BEAT = 240;
+    /** 2.20.18: with beat matching on, the next song is kept much longer (750 x 40 ms = 30 s, about
+     *  11 MB), because one 8 s window of real music is not enough to be sure of its tempo: thirty
+     *  seconds gives about twenty windows to agree on it. */
+    static final int HOLD_BLOCKS_BEAT = 750;
+    /** 2.20.18: how long a tempo that was read stays good when the windows after it are murky. */
+    static final long BEAT_KEEP_MS = 20000;
     /** 1.5: the blend for a song someone asks for (p, ap, ah, u, radio, nn/bb, n, b, s...): the song
      *  on now plays on at full volume while the new one is looked up and opened, and when the new
      *  song's audio is ready the two cross over in the server's crossfade time (xf). With xf 0 they
@@ -972,6 +979,8 @@ public class Player {
         boolean beatDone;
         /** 2.20.17: the "no join on this song, and why" line has been said once. */
         private boolean noJoinSaid;
+        /** 2.20.18: the request path has already said it is waiting for the beat. */
+        boolean quickBeatSaid;
 
         // 2.20.16: tempo matching of the song coming in, for the length of the mix (see TempoMatch)
         /** The stretch, while this song is coming in over one whose tempo is different. */
@@ -990,8 +999,26 @@ public class Player {
         int envAt, envCount;
         volatile Beats.Result beats;
         long lastBeatAt;
+        int binsSinceBeat;
+        long beatAt;        // 2.20.18: when the tempo now held was read
+        /** 2.20.18: the last few tempos read, so the one the windows agree on is the one used. */
+        final double[] bpmHist = new double[7];
+        int bpmAt, bpmN;
 
-        /** One block of this song's own audio, for the beat. Called on the decode thread. */
+        /** 2.20.18: the tempo most of the last few windows read. */
+    double medianBpm() {
+        if (bpmN == 0) return 0;
+        double[] c = java.util.Arrays.copyOf(bpmHist, bpmN);
+        java.util.Arrays.sort(c);
+        return c[c.length / 2];
+    }
+
+    /** 2.20.18: two readings of a tempo agree when they are within 4 percent (or 3 BPM). */
+    boolean close(double a, double b) {
+        return Math.abs(a - b) <= Math.max(3, Math.abs(b) * 0.04);
+    }
+
+    /** One block of this song's own audio, for the beat. Called on the decode thread. */
         void beatTap(byte[] buf, int frames) {
             if (frames <= 0) return;
             // 2.20.17: the beat envelope is finer than a block now (10 ms bins, four to a block),
@@ -1006,14 +1033,40 @@ public class Player {
                 env[envAt] = (float) Math.sqrt(sum / per);
                 envAt = (envAt + 1) % Beats.WINDOW;
                 if (envCount < Beats.WINDOW) envCount++;
+                binsSinceBeat++;
             }
             long now = System.currentTimeMillis();
-            if (envCount >= Beats.WINDOW && now - lastBeatAt >= 1000) {
+            // 2.20.18: one reading for every second of the song's own audio, not every second of the
+            // clock. The next song is decoded far faster than it plays, so a clock-based throttle
+            // gave two readings for thirty seconds of music; the join then rested on one window.
+            if (envCount >= Beats.WINDOW && binsSinceBeat >= Beats.BIN_HZ && now - lastBeatAt >= 150) {
                 lastBeatAt = now;
+                binsSinceBeat = 0;
                 float[] win = new float[Beats.WINDOW];
                 for (int i = 0; i < Beats.WINDOW; i++) win[i] = env[(envAt + i) % Beats.WINDOW];
                 Beats.Result r = Beats.analyse(win, Beats.WINDOW);
-                beats = r;
+                if (DEBUG_BEAT) pf.log(String.format(java.util.Locale.ROOT,
+                        "DBG beat %s at %.1f s: %.1f BPM conf %.3f stand-out %.1f%s",
+                        track.title, decodedSeconds(), r.bpm, r.confidence, r.standOut, r.confident() ? "" : " (not used)"));
+                // 2.20.18: keep the tempo that was read. Real music is read on maybe half the
+                // windows, so throwing away a good reading because this second's window was murky is
+                // how a join ended up with no tempo at all. A reading that disagrees with the one we
+                // have (a different octave, an intro with no beat) has to come back twice before it
+                // replaces it, so one odd window cannot flip the tempo of the song.
+                if (r.confident()) {
+                    bpmHist[bpmAt] = r.bpm;
+                    bpmAt = (bpmAt + 1) % bpmHist.length;
+                    if (bpmN < bpmHist.length) bpmN++;
+                    double med = medianBpm();
+                    // take this reading only when it is the tempo the recent windows agree on, so one
+                    // odd window (an intro, a drum fill, the other octave) cannot decide the song
+                    if (beats == null || !beats.confident() || close(r.bpm, med)) {
+                        beats = r;
+                        beatAt = now;
+                    }
+                } else if (beats != null && beats.confident() && now - beatAt > BEAT_KEEP_MS) {
+                    beats = null;          // too old to trust any more
+                }
                 // 2.20.17: a song playing at its own tempo sets the tempo of the set, if it has none
                 // or if it was too far from the last one to be matched.
                 if (beatMatch && r.confident() && tempo == null && this == current) setTempo = r.bpm;
@@ -1402,6 +1455,18 @@ public class Player {
             }
             if (q != null && q.quick) {
                 // 1.5 quick blend: start it the moment the new song has audio waiting
+                // 2.20.18: with beat matching on, a song someone asks for waits for the next beat of
+                // the song playing (at most one beat, under a second) and blends in over two beats,
+                // instead of cutting in wherever it happens to arrive. Its own tempo is not known
+                // yet - it starts now - so this is the beat, not the tempo, that is matched.
+                if (!mixing && q.startedFlag && !q.failed && !q.cancelled && beatMatch && !q.quickBeatSaid
+                        && beats != null && beats.confident() && secondsToNextBeat() > 0.10) {
+                    q.quickBeatSaid = true;
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Beat match: %s waits %.2f s for the next beat of %s (%.0f BPM) and blends in on it",
+                            q.track.title, secondsToNextBeat(), track.title, beats.bpm));
+                    return;
+                }
                 if (!mixing && q.startedFlag && !q.failed && !q.cancelled
                         && (q.decodeDone || q.hold.size() >= QUICK_READY_BLOCKS) && beginQuick(q)) {
                     if (resendBlended(q)) { handOver(); return; } // the whole blend went out: this block is never heard
@@ -1455,6 +1520,13 @@ public class Player {
             synchronized (Player.this) {
                 if (incoming != in || in.cancelled || cancelled || current != this) return false;
                 mixLen = Math.max(1, in.blendFrames);
+                if (beatMatch && beats != null && beats.confident()) {
+                    // two beats of the song going out, the same overlap a queued join uses
+                    double beat = beats.beatSeconds();
+                    double want = Math.max(0.6, Math.min(3.0, 2 * beat));
+                    mixLen = (long) (want * SAMPLE_RATE);
+                    in.fadeInLen = mixLen;
+                }
                 mixPos = 0;
                 in.fadeInLen = mixLen;
                 in.fadeInPos = 0;
@@ -1567,8 +1639,11 @@ public class Player {
             }
             double rem = track.duration - decodedSeconds();
             Session in = incoming;
+            // 2.20.18: with beat matching on the next song is opened well ahead, so it is downloaded
+            // and decoded and its tempo is read long before the join, not seconds before it.
+            double lead = beatMatch ? Math.max(PRELOAD_LEAD, PRELOAD_LEAD_BEAT) : PRELOAD_LEAD;
             if (in == null) {
-                if (rem > 0 && rem <= cf + PRELOAD_LEAD) {
+                if (rem > 0 && rem <= cf + lead) {
                     long now = System.currentTimeMillis();
                     if (now - lastNearEnd >= 1000) {
                         lastNearEnd = now;

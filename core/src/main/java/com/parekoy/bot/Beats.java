@@ -29,8 +29,20 @@ public final class Beats {
     /** 48 to 200 BPM. */
     static final int MIN_LAG = 30;    // 100 bins/s / 30 = 3.3 beats a second
     static final int MAX_LAG = 125;   // 100 / 125 = 0.8 beats a second
-    /** Below this the tempo is not trusted and the ordinary crossfade is used. */
-    public static final double MIN_CONFIDENCE = 0.18;
+    /** 2.20.18: below this the tempo is not trusted and the ordinary crossfade is used. The score
+     *  itself is now read against the other lags (see MIN_STANDOUT), so this is only a floor that
+     *  keeps near-silence and pure noise out. */
+    public static final double MIN_CONFIDENCE = 0.06;
+    /** 2.20.18: how far the winning lag stands above the rest of the lags, in deviations. A real
+     *  recording's beat clears this easily; noise does not. */
+    static final double MIN_STANDOUT = 3.0;
+    /** The raw score the peak must reach at all. */
+    static final double MIN_SCORE = 0.06;
+    /** 2.20.18: the octave the tempo is reported in, so the same song always reads the same. */
+    static final double MIN_BPM = 70;
+    /** 2.20.18: how strong the neighbouring octave has to be to move the reading into 70..180. */
+    static final double OCTAVE_RATIO = 0.50;
+    static final double MAX_BPM = 180;
 
     /** What was found. */
     public static final class Result {
@@ -44,6 +56,8 @@ public final class Beats {
         public final double periodF;
         /** Bins from the start of the window to the first beat of the pattern. */
         public final int phase;
+        /** 2.20.18: how far the beat stood above the other lags, in deviations. 0 when not read. */
+        public double standOut;
 
         Result(double bpm, double confidence, int period, int phase) {
             this(bpm, confidence, period, period, phase);
@@ -94,26 +108,46 @@ public final class Beats {
             score[lag] = sum / (energy * (n - lag) / (double) n);
             if (score[lag] > best) best = score[lag];
         }
-        // 2.20.17: a beat at 120 BPM also repeats every two beats, every four. Take the fastest
-        // reading that stands nearly as strong, so a 120 BPM track is not read as 60 - and do it on
-        // the score between lags too, because 120 BPM is 12.5 bins a beat, so its own peak sits
-        // between 12 and 13 and the exact 25 at two beats can easily score higher than either.
+        // 2.20.18: which octave. A beat repeats every two beats and every four, so the strongest
+        // lag is not always the beat itself: bring the reading into the range a DJ would work in
+        // (70 to 180 BPM) whenever the neighbouring octave is nearly as strong. Without this the
+        // same song reads 66 in one window and 133 in the next, and a tempo match then compares two
+        // different octaves and gives up.
         int peak = 0;
         double bestAt = -1e9;
         for (int lag = MIN_LAG; lag <= maxLag; lag++) {
             if (score[lag] > bestAt) { bestAt = score[lag]; peak = lag; }
         }
         if (peak == 0) return new Result(0, 0, 0, 0);
-        double lagF = peak;
-        for (int guard = 0; guard < 4 && lagF / 2 >= MIN_LAG; guard++) {
-            double half = lagF / 2;
-            if (at(score, half) < bestAt * 0.86) break;
-            lagF = half;
+        double lagF = refine(score, peak);
+        for (int guard = 0; guard < 3; guard++) {           // too slow: try the octave above
+            if (bpmOf(lagF) >= MIN_BPM || lagF / 2 < MIN_LAG) break;
+            if (at(score, lagF / 2) < bestAt * OCTAVE_RATIO) break;
+            lagF /= 2;
         }
-        lagF = refine(score, lagF);          // where the peak really is, between two lags
+        for (int guard = 0; guard < 3; guard++) {           // too fast: try the octave below
+            if (bpmOf(lagF) <= MAX_BPM || lagF * 2 > maxLag) break;
+            if (at(score, lagF * 2) < bestAt * OCTAVE_RATIO) break;
+            lagF *= 2;
+        }
+        // 2.20.18: how much the beat stands out, measured against the rest of the lags rather than
+        // against a fixed number. Real recordings score 0.1 to 0.3 on the raw measure, clicks score
+        // 1.0, so a fixed bar either let noise through or turned every real song away.
+        double[] sorted = java.util.Arrays.copyOfRange(score, MIN_LAG, maxLag + 1);
+        java.util.Arrays.sort(sorted);
+        double median = sorted[sorted.length / 2];
+        double mad = 0;
+        for (double v : sorted) mad += Math.abs(v - median);
+        mad /= sorted.length;
+        double spread = Math.max(mad * 1.4826, 1e-4);
+        double standOut = (bestAt - median) / spread;
         int bestLag = Math.max(MIN_LAG, (int) Math.round(lagF));
         double confidence = Math.max(0, Math.min(1, bestAt));
-        if (confidence < MIN_CONFIDENCE) return new Result(0, confidence, bestLag, lagF, 0);
+        if (standOut < MIN_STANDOUT || bestAt < MIN_SCORE) {
+            Result no = new Result(0, confidence, bestLag, lagF, 0);
+            no.standOut = standOut;
+            return no;
+        }
 
         // where the beats fall: the offset that lands on the most onset energy
         int phase = 0;
@@ -127,8 +161,12 @@ public final class Beats {
             if (sum > phaseBest) { phaseBest = sum; phase = p; }
         }
         double bpm = 60.0 * BIN_HZ / lagF;
-        return new Result(bpm, confidence, bestLag, lagF, phase);
+        Result r = new Result(bpm, confidence, bestLag, lagF, phase);
+        r.standOut = standOut;
+        return r;
     }
+
+    static double bpmOf(double lag) { return lag <= 0 ? 0 : 60.0 * BIN_HZ / lag; }
 
     /** The score at a lag that sits between two whole lags, by straight interpolation. */
     static double at(double[] score, double lag) {
