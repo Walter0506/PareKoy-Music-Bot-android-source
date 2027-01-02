@@ -84,12 +84,12 @@ public class ScheduleBlock20Test {
     @Test public void aBlockStartsAtItsTimeAndOnlyOnceADay() {
         LocalDate day = LocalDate.of(2026, 12, 31);
         List<Blocks.Block> all = new ArrayList<>(Arrays.asList(block("a", 14, 30, 16, 0, "OPM", true)));
-        assertNull("not yet", Blocks.due(all, LocalTime.of(14, 29), day));
-        assertEquals("a", Blocks.due(all, LocalTime.of(14, 30), day).id);
-        assertEquals("still inside the window", "a", Blocks.due(all, LocalTime.of(15, 30), day).id);
+        assertNull("not yet", Blocks.due(all, 14 * 60 + 29, day.toString()));
+        assertEquals("a", Blocks.due(all, 14 * 60 + 30, day.toString()).id);
+        assertEquals("still inside the window", "a", Blocks.due(all, 15 * 60 + 30, day.toString()).id);
         all.get(0).lastDay = day.toString();
-        assertNull("it already started today", Blocks.due(all, LocalTime.of(15, 30), day));
-        assertEquals("and tomorrow it is due again", "a", Blocks.due(all, LocalTime.of(14, 30), day.plusDays(1)).id);
+        assertNull("it already started today", Blocks.due(all, 15 * 60 + 30, day.toString()));
+        assertEquals("and tomorrow it is due again", "a", Blocks.due(all, 14 * 60 + 30, day.plusDays(1).toString()).id);
     }
 
     @Test public void theEndTimeClosesTheWindow() {
@@ -97,10 +97,10 @@ public class ScheduleBlock20Test {
         Blocks.Block b = block("a", 14, 30, 16, 0, "OPM", true);
         assertTrue("inside", b.inWindow(15 * 60));
         assertFalse("at the end time it is over", b.inWindow(16 * 60));
-        assertFalse(Blocks.over(b, LocalTime.of(15, 0)));
-        assertTrue(Blocks.over(b, LocalTime.of(16, 0)));
+        assertFalse(Blocks.over(b, 15 * 60));
+        assertTrue(Blocks.over(b, 16 * 60));
         assertNull("a window that already closed does not start late",
-                Blocks.due(new ArrayList<>(Arrays.asList(b)), LocalTime.of(16, 30), day));
+                Blocks.due(new ArrayList<>(Arrays.asList(b)), 16 * 60 + 30, day.toString()));
     }
 
     @Test public void aBlockWhoseTimePassedWhileTheAppWasClosedStillStarts() {
@@ -108,7 +108,7 @@ public class ScheduleBlock20Test {
         // is still open, so it starts now rather than waiting for tomorrow
         LocalDate day = LocalDate.of(2026, 12, 31);
         List<Blocks.Block> all = Arrays.asList(block("a", 14, 30, 16, 0, "OPM", true));
-        assertEquals("a", Blocks.due(all, LocalTime.of(15, 20), day).id);
+        assertEquals("a", Blocks.due(all, 15 * 60 + 20, day.toString()).id);
     }
 
     @Test public void theLatestDueBlockWinsAndOffBlocksAreSkipped() {
@@ -117,10 +117,10 @@ public class ScheduleBlock20Test {
                 block("morning", 6, 0, 9, 0, "Gospel", true),
                 block("noon", 12, 0, 18, 0, "OPM", true),
                 block("off", 13, 0, 17, 0, "Chill", false)));
-        assertEquals("the newest open one takes over", "noon", Blocks.due(all, LocalTime.of(13, 5), day).id);
-        assertEquals("the morning one while noon is not due yet", "morning", Blocks.due(all, LocalTime.of(8, 0), day).id);
+        assertEquals("the newest open one takes over", "noon", Blocks.due(all, 13 * 60 + 5, day.toString()).id);
+        assertEquals("the morning one while noon is not due yet", "morning", Blocks.due(all, 8 * 60, day.toString()).id);
         assertNull("an off block never starts",
-                Blocks.due(Arrays.asList(block("off", 13, 0, 17, 0, "Chill", false)), LocalTime.of(14, 0), day));
+                Blocks.due(Arrays.asList(block("off", 13, 0, 17, 0, "Chill", false)), 14 * 60, day.toString()));
     }
 
     @Test public void aBlockThatRunsPastMidnightStaysOpen() {

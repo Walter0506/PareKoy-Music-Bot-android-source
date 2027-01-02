@@ -4,8 +4,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -178,10 +176,9 @@ public final class Blocks {
      * time passed while the app was closed still starts when the app is back inside the window,
      * and a later block takes over an earlier one.
      */
-    public static Block due(List<Block> blocks, LocalTime now, LocalDate today) {
-        if (blocks == null || now == null) return null;
-        String day = today == null ? "" : today.toString();
-        int nowMin = now.getHour() * 60 + now.getMinute();
+    public static Block due(List<Block> blocks, int nowMin, String today) {
+        if (blocks == null) return null;
+        String day = today == null ? "" : today;
         Block best = null;
         int bestMin = -1;
         for (Block b : blocks) {
@@ -195,9 +192,9 @@ public final class Blocks {
     }
 
     /** True when the block's window has closed, so it plays no more songs until the next start. */
-    public static boolean over(Block b, LocalTime now) {
-        if (b == null || now == null) return false;
-        return !b.inWindow(now.getHour() * 60 + now.getMinute());
+    public static boolean over(Block b, int nowMin) {
+        if (b == null) return false;
+        return !b.inWindow(nowMin);
     }
 
     /** Where the next run starts: the leftover cursor, and 0 (the top) once the playlist is used up. */

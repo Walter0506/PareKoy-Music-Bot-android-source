@@ -1280,6 +1280,27 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
 
     @Override public void started(Player.Session s) { post(() -> onStarted(s)); }
 
+    /** 2.20.20: the minute of the day and today's date, without java.time, which only exists from
+     *  Android 8 and this app runs on Android 7. */
+    static int nowMinutes() {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        return c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE);
+    }
+
+    /** 2.20.20: today as yyyy-mm-dd, the same shape java.time's LocalDate.toString() gave. */
+    static String todayStamp() {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        return String.format(java.util.Locale.ROOT, "%04d-%02d-%02d",
+                c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1,
+                c.get(java.util.Calendar.DAY_OF_MONTH));
+    }
+
+    /** 2.20.19: what the last join did, in plain words, or null when none has happened yet. */
+    public String lastJoin() { return player.lastJoin(); }
+
+    /** 2.20.19: the last few joins, newest first. */
+    public java.util.List<String> joinNotes() { return player.joinNotes(); }
+
     @Override public void nearEnd(Player.Session s, double remaining) { post(() -> onNearEnd(s)); }
 
     @Override public void crossfadeFailed(Player.Session out, Player.Session in, String error) { post(() -> onCrossfadeFailed(in, error)); }
@@ -6465,7 +6486,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         java.io.File f = blocksFile();
         if (f == null) return;
         if (blockActive != null) {
-            if (Blocks.over(blockActive, java.time.LocalTime.now())) {
+            if (Blocks.over(blockActive, nowMinutes())) {
                 // 2.20.13: the end time. No more songs from this block; what is left waits for the
                 // next start time, the song on now plays itself out.
                 pf.log("Schedule " + blockActive.start() + ": end time reached, the rest waits for the next start");
@@ -6474,7 +6495,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             return;
         }
         if (blockPending != null || blockFetching) return;
-        Blocks.Block due = Blocks.due(Blocks.load(f), java.time.LocalTime.now(), java.time.LocalDate.now());
+        Blocks.Block due = Blocks.due(Blocks.load(f), nowMinutes(), todayStamp());
         if (due == null) return;
         if (current != null || player.current() != null) {
             blockPending = due;   // the song on now finishes first
@@ -6522,14 +6543,14 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private void beginBlock(Blocks.Block b, java.util.List<Map<String, Object>> tracks) {
         if (tracks == null || tracks.isEmpty()) {
             pf.log("Schedule " + b.start() + ": nothing to play");
-            Blocks.mark(blocksFile(), b.id, 0, java.time.LocalDate.now().toString());
+            Blocks.mark(blocksFile(), b.id, 0, todayStamp());
             return;
         }
         blockActive = b;
         blockTracks = tracks;
         blockTotal = tracks.size();
         blockCursor = Blocks.nextIndex(b, blockTotal);
-        Blocks.mark(blocksFile(), b.id, blockCursor, java.time.LocalDate.now().toString());
+        Blocks.mark(blocksFile(), b.id, blockCursor, todayStamp());
         pmClear();
         pf.log("Schedule " + b.start() + ": " + blockName(b) + ", " + (blockTotal - blockCursor) + " left");
         sendChannel("\u23F0 " + b.start() + " \u2014 " + blockName(b) + ", " + (blockTotal - blockCursor) + " songs");
@@ -6555,7 +6576,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
      */
     private boolean playNextBlockSong() {
         if (blockActive == null || blockTracks == null) return false;
-        if (Blocks.over(blockActive, java.time.LocalTime.now())) { stopBlock(); return false; }
+        if (Blocks.over(blockActive, nowMinutes())) { stopBlock(); return false; }
         while (blockCursor < blockTotal) {
             Map<String, Object> t = blockTracks.get(blockCursor);
             blockCursor++;

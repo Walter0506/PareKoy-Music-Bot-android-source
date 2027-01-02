@@ -106,7 +106,9 @@ final class GoogleSignIn {
                     .addCredentialOption(option)
                     .build();
             CredentialManager manager = CredentialManager.create(a);
-            manager.getCredentialAsync(a, request, null, a.getMainExecutor(),
+            // 2.20.20: Activity.getMainExecutor() is API 28, so on Android 7 and 8 tapping sign in
+            // threw NoSuchMethodError and closed the app. ContextCompat has done this since API 14.
+            manager.getCredentialAsync(a, request, null, androidx.core.content.ContextCompat.getMainExecutor(a),
                     new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
                         @Override public void onResult(GetCredentialResponse r) {
                             try {
@@ -125,7 +127,8 @@ final class GoogleSignIn {
                                 String tok = g.getIdToken();
                                 remember(a, mail, who, tok, expiryOf(tok));
                                 done.ok(mail, who);
-                            } catch (Exception e) {
+                            } catch (Throwable e) {
+                                SessionLog.add("feedback sign-in result failed: " + e.getClass().getSimpleName() + " " + e.getMessage());
                                 done.no(a.getString(R.string.feedback_sign_in_failed));
                             }
                         }
@@ -144,7 +147,10 @@ final class GoogleSignIn {
                             }
                         }
                     });
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            // 2.20.20: Throwable, not Exception. A missing class or method on an older Android is an
+            // Error, and catching only Exception is how this closed the app instead of saying so.
+            SessionLog.add("feedback sign-in could not start: " + e.getClass().getSimpleName() + " " + e.getMessage());
             done.no(a.getString(R.string.feedback_sign_in_failed));
         }
     }
