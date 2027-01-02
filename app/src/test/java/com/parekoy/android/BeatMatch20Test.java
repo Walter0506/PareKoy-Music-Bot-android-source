@@ -29,23 +29,33 @@ public class BeatMatch20Test {
     }
 
     @Test public void aSteadyBeatIsFoundAndItsTempoIsRight() {
-        // 12 bins a beat at 25 bins a second is 125 BPM
-        float[] env = click(12, 3, Beats.WINDOW);
+        // 50 bins a beat at 100 bins a second is 120 BPM
+        float[] env = click(50, 3, Beats.WINDOW);
         Beats.Result r = Beats.analyse(env, env.length);
         assertTrue("a steady click track is a beat", r.confident());
-        assertEquals("125 BPM", 125, r.bpm, 1);
-        assertEquals("12 bins a beat", 12, r.period);
+        assertEquals("120 BPM", 120, r.bpm, 1);
+        assertEquals("50 bins a beat", 50, r.period);
     }
 
     @Test public void aSlowerBeatTooAndWhereItFalls() {
-        // 17 bins a beat is about 88 BPM
-        float[] env = click(17, 5, Beats.WINDOW);
+        // 68 bins a beat is about 88 BPM
+        float[] env = click(68, 5, Beats.WINDOW);
         Beats.Result r = Beats.analyse(env, env.length);
         assertTrue(r.confident());
         assertEquals(88.2, r.bpm, 1);
         assertEquals("the beats fall on the clicks", 5, r.phase);
         int toNext = Beats.binsToNextBeat(r, env.length);
         assertTrue("the wait is never a whole beat or more", toNext >= 0 && toNext < r.period);
+    }
+
+    @Test public void aBeatBetweenTwoBinsIsNotReadAsHalfTempo() {
+        // 2.20.17: 118 BPM is 50.85 bins a beat at 100 bins a second. It used to come out as 59
+        // (half tempo), which made every tempo match give up.
+        float[] env = click(51, 2, Beats.WINDOW);
+        Beats.Result r = Beats.analyse(env, env.length);
+        assertTrue(r.confident());
+        assertEquals("117.6 BPM, not 58.8", 117.6, r.bpm, 1.5);
+        assertEquals("the beat is not rounded to two beats", true, r.periodF < 60);
     }
 
     @Test public void nothingToFindSaysSoInsteadOfInventingABeat() {

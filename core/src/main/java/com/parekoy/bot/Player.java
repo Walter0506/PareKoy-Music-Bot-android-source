@@ -131,7 +131,29 @@ public class Player {
      */
     private volatile boolean beatMatch = false;
 
-    public void setBeatMatch(boolean on) { beatMatch = on; }
+    public void setBeatMatch(boolean on) {
+        beatMatch = on;
+        if (!on) setTempo = 0;
+    }
+
+    /** 2.20.17: the tempo the set is running at, 0 when there is none yet. Every song that can be
+     *  matched is stretched to this one, so a set keeps one tempo the way a DJ set does, instead of
+     *  only the join being aligned. */
+    private volatile double setTempo;
+
+    /** 2.20.17: the tempo the set is running at, 0 when none. */
+    public double setTempo() { return setTempo; }
+
+    /** 2.20.17: with beat matching on, a join always has an overlap, even when the crossfade is 0:
+     *  a switch that does nothing and says nothing is worse than a short blend. */
+    static final double BEAT_MIN_CF = 2.0;
+
+    /** The crossfade the joins actually use. */
+    public double effectiveCrossfade() {
+        double cf = crossfadeSec;
+        if (cf <= 0 && beatMatch) return BEAT_MIN_CF;
+        return cf;
+    }
 
     public boolean beatMatch() { return beatMatch; }
 
@@ -474,6 +496,7 @@ public class Player {
     }
 
     public synchronized Session play(Track t) {
+        setTempo = 0;   // 2.20.17: a song started by hand begins a new set
         // 0.26: s after x - Python's mpv stays paused, so the next song loads but is held
         userPaused = t.startPaused;
         stopInternal();
@@ -947,6 +970,8 @@ public class Player {
         volatile long blendFrames;
         /** 2.20.15: the mix has begun, so the beat of this song is no longer needed. */
         boolean beatDone;
+        /** 2.20.17: the "no join on this song, and why" line has been said once. */
+        private boolean noJoinSaid;
 
         // 2.20.16: tempo matching of the song coming in, for the length of the mix (see TempoMatch)
         /** The stretch, while this song is coming in over one whose tempo is different. */
@@ -969,21 +994,29 @@ public class Player {
         /** One block of this song's own audio, for the beat. Called on the decode thread. */
         void beatTap(byte[] buf, int frames) {
             if (frames <= 0) return;
-            double sum = 0;
-            for (int f = 0; f < frames; f++) {
-                float l = Dsp.getF(buf, f * FRAME_BYTES);
-                sum += l * (double) l;
+            // 2.20.17: the beat envelope is finer than a block now (10 ms bins, four to a block),
+            // so the tempo is not rounded to the nearest four percent.
+            int per = SAMPLE_RATE / Beats.BIN_HZ;
+            for (int at = 0; at + per <= frames; at += per) {
+                double sum = 0;
+                for (int f = at; f < at + per; f++) {
+                    float l = Dsp.getF(buf, f * FRAME_BYTES);
+                    sum += l * (double) l;
+                }
+                env[envAt] = (float) Math.sqrt(sum / per);
+                envAt = (envAt + 1) % Beats.WINDOW;
+                if (envCount < Beats.WINDOW) envCount++;
             }
-            float rms = (float) Math.sqrt(sum / frames);
-            env[envAt] = rms;
-            envAt = (envAt + 1) % Beats.WINDOW;
-            envCount++;
             long now = System.currentTimeMillis();
             if (envCount >= Beats.WINDOW && now - lastBeatAt >= 1000) {
                 lastBeatAt = now;
                 float[] win = new float[Beats.WINDOW];
                 for (int i = 0; i < Beats.WINDOW; i++) win[i] = env[(envAt + i) % Beats.WINDOW];
-                beats = Beats.analyse(win, Beats.WINDOW);
+                Beats.Result r = Beats.analyse(win, Beats.WINDOW);
+                beats = r;
+                // 2.20.17: a song playing at its own tempo sets the tempo of the set, if it has none
+                // or if it was too far from the last one to be matched.
+                if (beatMatch && r.confident() && tempo == null && this == current) setTempo = r.bpm;
             }
         }
 
@@ -991,7 +1024,7 @@ public class Player {
         double secondsToNextBeat() {
             Beats.Result b = beats;
             if (b == null || !b.confident()) return -1;
-            return Beats.binsToNextBeat(b, Beats.WINDOW) / (double) Beats.BIN_HZ;
+            return Beats.binsToNextBeatF(b, Beats.WINDOW) / (double) Beats.BIN_HZ;
         }
         /** 1.5: a newer request came in during this song's fade: cut what's left of it to this. */
         volatile long hurryFrames;
@@ -1318,7 +1351,33 @@ public class Player {
                 return;
             }
             drainHold();
+            if (tempo != null) { playStretched(buf, frames); return; }   // 2.20.17: synced, all song
             play(buf, frames);
+        }
+
+        /** 2.20.17: this song is running at the tempo of the set. Its own audio goes through the
+         *  stretch for as long as it plays, not only for the mix, so the set keeps one tempo. */
+        private void playStretched(byte[] buf, int frames) throws InterruptedException {
+            if (tIn == null) {
+                tIn = new float[8192 * 2];
+                tProd = new float[8192 * 2];
+            }
+            for (int f = 0; f < frames; f++) {
+                tIn[f * 2] = Dsp.getF(buf, f * FRAME_BYTES);
+                tIn[f * 2 + 1] = Dsp.getF(buf, f * FRAME_BYTES + 4);
+            }
+            tempo.push(tIn, frames);
+            while (tempo.available() >= TempoMatch.HOP && !cancelled && !fadeDone) {
+                int want = Math.min(tProd.length / 2, Math.max(BLOCK_FRAMES, tempo.available()));
+                int got = tempo.produce(tProd, want);
+                if (got <= 0) break;
+                byte[] out = new byte[got * FRAME_BYTES];
+                for (int f = 0; f < got; f++) {
+                    Dsp.putF(out, f * FRAME_BYTES, tProd[f * 2]);
+                    Dsp.putF(out, f * FRAME_BYTES + 4, tProd[f * 2 + 1]);
+                }
+                play(out, got);
+            }
         }
 
         private void drainHold() throws InterruptedException {
@@ -1380,7 +1439,8 @@ public class Player {
                 mix(buf, frames, ib, in);
                 if (mixPos >= mixLen && !in.cancelled && !in.failed && in.startedFlag && !fadeDone) {
                     fadeDone = true;
-                    in.finishTempo();   // 2.20.16: what the stretch did not use plays next, in order
+                    // 2.20.17: the stretch keeps running, so the song coming in stays at the tempo
+                    // of the set until it ends (2.20.16 handed the tempo back here).
                     pf.log("Crossfade: " + track.title + " has faded out");
                 }
             } else if (mixing) {
@@ -1491,8 +1551,20 @@ public class Player {
 
         /** Python's crossfade monitor and _start_fade_ramps, on the decoded position. */
         private void checkCrossfade() {
-            double cf = crossfadeSec;
-            if (cf <= 0 || track.live || track.radio || track.duration <= 0 || mixing) return;
+            double cf = effectiveCrossfade();
+            if (cf <= 0 || track.live || track.radio || track.duration <= 0 || mixing) {
+                // 2.20.17: never silent. When beat matching is on and no join can happen on this
+                // song, say so once, with the reason.
+                if (beatMatch && !mixing && !noJoinSaid && !cancelled) {
+                    noJoinSaid = true;
+                    String why = track.live || track.radio ? "it is a live stream"
+                            : track.duration <= 0 ? "its length is not known"
+                            : "the crossfade is 0";
+                    pf.log("Beat match: no join on " + track.title + ", " + why
+                            + ", so " + (crossfadeSec <= 0 ? "songs change straight over" : "nothing to join on"));
+                }
+                return;
+            }
             double rem = track.duration - decodedSeconds();
             Session in = incoming;
             if (in == null) {
@@ -1531,8 +1603,11 @@ public class Player {
                 double speed = 1;
                 boolean bothKnown = beatMatch && beats != null && beats.confident()
                         && in.beats != null && in.beats.confident();
-                if (bothKnown) {
-                    speed = TempoMatch.speedFor(beats.bpm, in.beats.bpm);
+                // 2.20.17: match to the tempo the set is running at (this song's own tempo, or the
+                // one it was itself matched to), not just to the moment the mix starts.
+                double target = setTempo > 0 ? setTempo : beats == null ? 0 : beats.bpm;
+                if (bothKnown && target > 0) {
+                    speed = TempoMatch.speedFor(target, in.beats.bpm);
                     if (speed != 1) {
                         in.tempo = new TempoMatch(speed);
                         in.tOut = new float[8192 * 2];
@@ -1544,17 +1619,25 @@ public class Player {
                 beatDone = true;
                 if (in.tempo != null) {
                     pf.log(String.format(java.util.Locale.ROOT,
-                            "Tempo match: %.0f BPM into %.0f BPM (%.1f percent %s), %s comes in on the beat, %.1f s overlap",
-                            in.beats.bpm, beats.bpm, Math.abs(speed - 1) * 100, speed > 1 ? "faster" : "slower",
-                            in.track.title, fade));
+                            "Tempo match: %s at %.0f BPM synced to %.0f BPM (%.1f percent %s) and stays there, "
+                                    + "beat-matched join, %.1f s overlap",
+                            in.track.title, in.beats.bpm, target, Math.abs(speed - 1) * 100,
+                            speed > 1 ? "faster" : "slower", fade));
                 } else if (bothKnown) {
                     pf.log(String.format(java.util.Locale.ROOT,
                             "Tempo match skipped: %.0f BPM against %.0f BPM is more than %.0f percent apart, "
                                     + "so %s comes in on the beat at its own tempo, %.1f s overlap",
                             in.beats.bpm, beats.bpm, TempoMatch.MAX_DIFF * 100, in.track.title, fade));
                 } else if (beatMatch && beats != null && beats.confident()) {
-                    pf.log(String.format(java.util.Locale.ROOT, "Beat match: %.0f BPM, %s comes in on the beat, %.1f s overlap",
-                            beats.bpm, in.track.title, fade));
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Beat match: %.0f BPM, %s comes in on the beat at its own tempo (its tempo is %s), %.1f s overlap",
+                            beats.bpm, in.track.title,
+                            in.beats == null ? "not read yet" : String.format(java.util.Locale.ROOT,
+                                    "%.0f BPM", in.beats.bpm), fade));
+                } else if (beatMatch) {
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Beat match: no tempo read from %s (confidence %.2f), so %s comes in with the ordinary crossfade, %.1f s",
+                            track.title, beats == null ? 0.0 : beats.confidence, in.track.title, fade));
                 } else {
                     pf.log(String.format(java.util.Locale.ROOT, "Crossfade: %.1f s left, fading out %s and fading in %s over %.1f s",
                             rem, track.title, in.track.title, fade));

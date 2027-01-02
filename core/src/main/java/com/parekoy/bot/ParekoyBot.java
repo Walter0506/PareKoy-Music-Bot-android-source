@@ -1794,7 +1794,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private void onNearEnd(Player.Session s) {
         if (!running || player.current() != s || current == null || s.track != current) return;
         if (s.track.djGameToken != 0 || s.track.guessGameToken != 0) return;
-        if (player.crossfade() <= 0 || xfItem != null || s.incoming() != null) return;
+        if (player.effectiveCrossfade() <= 0 || xfItem != null || s.incoming() != null) return;   // 2.20.17: beat match always has a join
         if (current.live || current.radio) return;          // Python: a live stream can't fade
         if (intQueue != null) return;                        // Python: the interrupted queue comes back first
         if (loading != null) return;                         // 1.2: another song (b, n, p...) is on its way
