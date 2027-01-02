@@ -72,7 +72,9 @@ public final class ServerStore {
         return out;
     }
 
-    private static void save(Context c, List<ServerProfile> list) {
+    /** 2.20.22: true when the list really reached the disk. commit() reports it, and a phone with no
+     *  room used to lose the server it had just been told about without a word. */
+    private static boolean save(Context c, List<ServerProfile> list) {
         JSONArray a = new JSONArray();
         for (ServerProfile p : list) {
             // 1.9.22: one try around the whole loop meant the first profile that could not be
@@ -82,8 +84,9 @@ public final class ServerStore {
         // 2.20.14: commit, not apply - the save is on disk before the call returns, so a Google
         // sign-in sheet (or anything else that can end the process) cannot lose a server that was
         // just added. Both copies are written together.
-        prefs(c).edit().putString(KEY, a.toString()).commit();
-        copyPrefs(c).edit().putString(COPY, a.toString()).commit();
+        boolean one = prefs(c).edit().putString(KEY, a.toString()).commit();
+        boolean two = copyPrefs(c).edit().putString(COPY, a.toString()).commit();
+        return one && two;
     }
 
     public static synchronized ServerProfile get(Context c, String id) {
@@ -92,14 +95,14 @@ public final class ServerStore {
     }
 
     /** Adds the server, or replaces the saved one with the same id. */
-    public static synchronized void put(Context c, ServerProfile p) {
+    public static synchronized boolean put(Context c, ServerProfile p) {
         List<ServerProfile> list = load(c);
         boolean replaced = false;
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).id.equals(p.id)) { list.set(i, p); replaced = true; break; }
         }
         if (!replaced) list.add(p);
-        save(c, list);
+        return save(c, list);
     }
 
     public static synchronized void delete(Context c, String id) {

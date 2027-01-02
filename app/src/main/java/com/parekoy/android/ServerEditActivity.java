@@ -235,7 +235,12 @@ public class ServerEditActivity extends Activity {
             profile.crossfade = stored.crossfade;                    // xf has no box: keep what it saved
             if (vol == openedVolume) profile.volume = stored.volume; // a v from the chat since then wins
         }
-        ServerStore.put(this, profile);
+        // 2.20.22: do not say it is saved when it is not on the disk. Stay on the screen so the
+        // server the user just typed in is not thrown away.
+        if (!ServerStore.put(this, profile)) {
+            Ui.toast(this, getString(R.string.server_save_failed), Toast.LENGTH_LONG).show();
+            return;
+        }
         Ui.toast(this, getString(R.string.saved, profile.title()), Toast.LENGTH_SHORT).show();
         finish();
     }
