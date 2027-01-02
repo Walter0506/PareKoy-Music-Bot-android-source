@@ -947,6 +947,15 @@ Couldn't keep Wi-Fi awake: {0}
 The phone lost its internet connection
 Android didn't let the bot run as a foreground service: {0}. It may stop when the app isn't on screen.
 Ahangify: the account could not be saved on the phone; it will have to be signed in again
+There is no beat grid for {0} yet.
+Beat grid for {0} is now {1} BPM and it is saved.
+Beat grid for {0} is now {1} BPM but it could not be saved on the phone.
+No beat grid for {0} yet - it is measured while the song plays.
+{0}: {1} BPM, first beat at {2} s, confidence {3}. grid x2 or grid /2 corrects a wrong octave.
+Beat grid: {0} is {1} BPM, first beat at {2} s (confidence {3}, {4} beats read)
+Beat grid: {0} has no grid (confidence {1}), so its joins use the tempo alone
+Beat grid: could not be measured for {0} ({1})
+Beat grid join: {0} at {1} BPM, the mix starts on its next beat in {2} s, overlap {3} beat{4} ({5} s)
 Auto backup: could not work out what changed ({0}), so no automatic backup runs until it can
 Auto backup: the backup to Drive did not go through ({0}), it tries again in a few minutes
 Nickname saved as {0}. It will show the next time the bot connects - the change could not be sent right now.

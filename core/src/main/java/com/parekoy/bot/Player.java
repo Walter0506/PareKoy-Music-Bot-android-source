@@ -113,6 +113,9 @@ public class Player {
     /** 2.20.22: how much of the end of a song is decoded to find where its audio really ends. */
     static final double TAIL_WINDOW_SEC = 30;
 
+    /** 2.20.23: how much of a song is decoded once to find its beat grid. */
+    static final double GRID_WINDOW_SEC = 30;
+
     /** 2.20.22: how long the song coming in takes to reach full level, in the fade shape below. */
     static final double RAMP_IN_SEC = 0.030;
 
@@ -132,6 +135,10 @@ public class Player {
         if (len <= 0) return 0;
         return Math.max(0, 1 - pos / len);
     }
+    /** 2.20.23: the overlap used when there is no usable beat grid. Long enough to cover the fade
+     *  a song often ends with, which one or two beats of overlap does not; a song with less than
+     *  this left is still handled, since the mix is clamped to what remains. */
+    public static final double FALLBACK_MIN_OVERLAP_SEC = 4.0;
     /** Python CROSSFADE_MAX_FADE_IN: the next song's fade-in never takes longer than this. */
     public static final double MAX_FADE_IN = 10;
     /** Blocks the next song may decode ahead while it waits for its turn (64 x 40 ms = 2.56 s). */
@@ -945,6 +952,92 @@ public class Player {
     }
 
     /**
+     * 2.20.23: measures this track's beat grid - the tempo AND where the first beat falls - from a
+     * decoded window, once per track, and keeps it beside the track's other data. A track whose
+     * grid is already known, or which cannot have one (a live stream, a station, an unknown length)
+     * is left alone. Nothing waits for it: until it lands the join behaves as it did before.
+     */
+    /** 2.20.23: for the A/B recording only: measure no grids, so the old join can be heard. */
+    static final boolean NO_GRID = Boolean.getBoolean("parekoy.nogrid");
+
+    private void measureGrid(final Track t) {
+        if (NO_GRID) return;
+        if (t == null || t.grid != null || t.live || t.radio || t.duration <= 0) return;
+        // measured once: a grid already saved for this track is used as it is
+        BeatGrid cached = GridStore.load(pf.workDir(), t);
+        if (cached != null && cached.usable()) { t.grid = cached; return; }
+        Thread th = new Thread(() -> {
+            Process p = null;
+            try {
+                // a window well inside the song, so an intro or a fade-out cannot decide the tempo
+                double start = Math.max(0, Math.min(t.duration * 0.25, t.duration - GRID_WINDOW_SEC - 2));
+                java.util.List<String> a = new java.util.ArrayList<>();
+                a.add("-hide_banner"); a.add("-nostdin"); a.add("-loglevel"); a.add("error");
+                boolean http = t.streamUrl.startsWith("http");
+                if (http) {
+                    a.add("-user_agent"); a.add(t.userAgent.isEmpty() ? BROWSER_UA : t.userAgent);
+                    if (!t.headers.isEmpty()) { a.add("-headers"); a.add(t.headers); }
+                    if (!t.cookies.isEmpty()) { a.add("-cookies"); a.add(t.cookies); }
+                }
+                a.add("-ss"); a.add(String.format(java.util.Locale.ROOT, "%.3f", start));
+                a.add("-i"); a.add(t.streamUrl);
+                a.add("-vn"); a.add("-ac"); a.add("1"); a.add("-ar"); a.add("8000");
+                a.add("-t"); a.add(String.valueOf((int) GRID_WINDOW_SEC));
+                a.add("-f"); a.add("s16le"); a.add("-");
+                p = pf.startFfmpeg(a);
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(1 << 20);
+                byte[] buf = new byte[16384];
+                int n;
+                java.io.InputStream in = p.getInputStream();
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                    if (out.size() > (16 << 20)) break;
+                }
+                byte[] raw = out.toByteArray();
+                short[] pcm = new short[raw.length / 2];
+                for (int i = 0; i < pcm.length; i++) pcm[i] = (short) (((raw[2 * i + 1] & 0xff) << 8) | (raw[2 * i] & 0xff));
+                float[] env = envelope(pcm, 8000);
+                BeatGrid g = BeatGrid.of(env, env.length, start);
+                if (g.usable()) {
+                    t.grid = g;
+                    GridStore.save(pf.workDir(), t, g);
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Beat grid: %s is %.1f BPM, first beat at %.3f s (confidence %.2f, %d beats read)",
+                            t.title, g.bpm, g.anchorSec, g.confidence, env.length / Beats.BIN_HZ));
+                } else {
+                    pf.log(String.format(java.util.Locale.ROOT,
+                            "Beat grid: %s has no grid (confidence %.2f), so its joins use the tempo alone",
+                            t.title, g.confidence));
+                }
+            } catch (Throwable e) {
+                pf.log("Beat grid: could not be measured for " + t.title + " (" + e + ")");
+            } finally {
+                if (p != null) killHard(p);
+            }
+        }, "parekoy-grid");
+        th.setDaemon(true);
+        th.start();
+    }
+
+    /** 2.20.23: the onset envelope of decoded audio, one value every 10 ms, as Beats reads it. */
+    static float[] envelope(short[] pcm, int rate) {
+        if (pcm == null || pcm.length == 0 || rate <= 0) return new float[0];
+        int per = Math.max(1, rate / Beats.BIN_HZ);
+        int bins = pcm.length / per;
+        float[] env = new float[bins];
+        for (int b = 0; b < bins; b++) {
+            double sum = 0;
+            int from = b * per, to = from + per;
+            for (int i = from; i < to; i++) {
+                double v = pcm[i] / 32768.0;
+                sum += v * v;
+            }
+            env[b] = (float) Math.sqrt(sum / per);
+        }
+        return env;
+    }
+
+    /**
      * 2.20.22: measures the silence a song ends with, once per track, in the background. The crossfade
      * cue uses it so a fade is not spent inside encoder padding. Anything that goes wrong leaves the
      * track at 0, which is the old behaviour (the declared length).
@@ -1013,6 +1106,8 @@ public class Player {
         /** The TeamTalk stream; a song that takes over in a crossfade gets the old song's. */
         public volatile int streamId;
         private volatile boolean cancelled;
+        /** 2.20.23: the grid join was already written to the log for this song. */
+        private boolean gridSaid;
         private volatile Process proc;
         private volatile boolean startedFlag;
         // pacing, from TeamTalk's own queue reports
@@ -1268,6 +1363,7 @@ public class Player {
             String error = null;
             boolean level = leveling;
             measureTail(track);   // 2.20.22: find where this song's audio really ends, in the background
+            measureGrid(track);   // 2.20.23: its beat grid, once per track, also in the background
             decodedFrames = (long) (Math.max(0, track.startAt) * SAMPLE_RATE);
             try {
                 int tries = 0;
@@ -1781,12 +1877,31 @@ public class Player {
             // song whose tempo cannot be read, this is the ordinary crossfade, unchanged.
             double fadeWant = cf;
             double startAt = cf;
-            if (beatMatch && in.startedFlag && !in.failed) {
+            BeatGrid grid = track.grid;
+            if (beatMatch && grid != null && grid.usable()) {
+                // 2.20.23: the join is placed from the track's beat grid, not from a live estimate:
+                // the mix starts on a beat of this song and the overlap is a whole number of beats,
+                // so the fade ends on a beat too.
+                double beat = grid.beatSeconds();
+                double toBeat = Math.max(0, grid.nextBeat(decodedSeconds()) - decodedSeconds());
+                int whole = grid.wholeBeats(cf);
+                fadeWant = Math.max(0.6, Math.min(3.0, whole * beat));
+                startAt = fadeWant + toBeat;
+                if (!gridSaid && in.startedFlag) {
+                    gridSaid = true;
+                    joinLog(String.format(java.util.Locale.ROOT,
+                            "Beat grid join: %s at %.1f BPM, the mix starts on its next beat in %.2f s, overlap %d beat%s (%.2f s)",
+                            track.title, grid.bpm, toBeat, whole, whole == 1 ? "" : "s", fadeWant));
+                }
+            } else if (beatMatch && in.startedFlag && !in.failed) {
+                // 2.20.23: with no grid the live estimate only places the start of the mix; the
+                // overlap itself stays long enough to cover the song's own fade-out. A beat or two
+                // of overlap left the quiet tail of a song that ends on a fade bare, which is the
+                // hole the grid closes when it can be read.
                 double toBeat = secondsToNextBeat();
                 Beats.Result b = beats;
                 if (toBeat >= 0 && b != null && b.confident()) {
-                    double beat = b.beatSeconds();
-                    fadeWant = Math.max(0.6, Math.min(3.0, 2 * beat));
+                    fadeWant = Math.max(FALLBACK_MIN_OVERLAP_SEC, cf);
                     startAt = fadeWant + toBeat;
                 }
             }

@@ -10,6 +10,8 @@ public class Track {
     public volatile double duration = 0;
     /** 2.20.22: seconds of silence the file ends with, measured once (-1: not measured yet). */
     public volatile double tailSeconds = -1;
+    /** 2.20.23: the beat grid (tempo and where the first beat falls), measured once and kept. */
+    public volatile BeatGrid grid;
     public String webpageUrl = "";
     public String uploader = "";
     public String userAgent = "";

@@ -2291,6 +2291,9 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             case "dj":
                 djCommand(arg, reply);
                 return;
+            case "grid":                                        // 2.20.23
+                gridCommand(reply, arg);
+                return;
             case "ch": case "changes":
                 reply.say(changelogText());
                 return;
@@ -6338,6 +6341,36 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         }
     }
 
+    /**
+     * 2.20.23: the beat grid of the song on now, and a way to fix it. A tempo estimator sometimes
+     * reads double or half; grid x2 and grid /2 correct that and keep the correction with the track.
+     */
+    private void gridCommand(Replier reply, String arg) {
+        Track t = current;
+        if (t == null) { reply.say("Nothing is playing."); return; }
+        BeatGrid g = t.grid;
+        String a = arg == null ? "" : arg.trim().toLowerCase(Locale.ROOT);
+        boolean doubleIt = a.equals("x2") || a.equals("double");
+        boolean halveIt = a.equals("/2") || a.equals("halve");
+        if (doubleIt || halveIt) {
+            if (g == null || !g.usable()) { reply.say("There is no beat grid for " + t.title + " yet."); return; }
+            BeatGrid ng = g.times(doubleIt ? 2 : 0.5);
+            t.grid = ng;
+            boolean saved = GridStore.save(pf.workDir(), t, ng);
+            pf.log("Beat grid: " + t.title + " corrected to " + String.format(Locale.ROOT, "%.1f", ng.bpm) + " BPM by " + nickOf(0));
+            reply.say(String.format(Locale.ROOT, "Beat grid for %s is now %.1f BPM%s.", t.title, ng.bpm,
+                    saved ? " and it is saved" : " but it could not be saved on the phone"));
+            return;
+        }
+        if (g == null || !g.usable()) {
+            reply.say("No beat grid for " + t.title + " yet - it is measured while the song plays.");
+            return;
+        }
+        reply.say(String.format(Locale.ROOT,
+                "%s: %.1f BPM, first beat at %.2f s, confidence %.2f. grid x2 or grid /2 corrects a wrong octave.",
+                t.title, g.bpm, g.anchorSec, g.confidence));
+    }
+
     static String changelogText() {
         // 2.20.22: read the newest lines from the app's own en.txt, which is written with every
         // release, then the older entries typed in before that file carried them.
@@ -6379,6 +6412,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     static String helpText() {
         return "Parekoy Android " + VERSION + "\n"
                 + "p <song> - play a song now (links too); p alone resumes or restarts the current song\n"
+                + "grid - the beat grid of the song on now; grid x2 or grid /2 fixes a tempo read at the wrong octave\n"
                 + "p <song or YouTube link> - play it now (empties the queue; nn and bb go through the search results); a search with \"live\" plays a live stream\n"
                 + "p alone - resume if paused, or start the song that's playing again\n"
                 + "x - pause or resume\n"
