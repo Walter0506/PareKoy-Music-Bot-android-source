@@ -408,6 +408,49 @@ public final class I18n {
         return b.toString();
     }
 
+    /**
+     * 2.20.22: the newest "New in x:" lines from the bundled en.txt, newest first. The bot's ch
+     * command used to print a list typed into the code, which stopped at 1.9.29 and told every
+     * server the app had not changed since then.
+     */
+    static List<String> changelog(int max) {
+        List<String> out = new ArrayList<>();
+        List<String> lines = readLines("en.txt");
+        if (lines == null) return out;
+        // The file is not in version order (a new line is put next to the one it belongs with), so
+        // the newest are chosen by the version in the line, not by where they sit in the file.
+        java.util.TreeMap<long[], String> byVersion = new java.util.TreeMap<>(
+                new java.util.Comparator<long[]>() {
+                    @Override public int compare(long[] a, long[] b) {
+                        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+                            long x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+                            if (x != y) return x < y ? 1 : -1;   // newest first
+                        }
+                        return 0;
+                    }
+                });
+        for (String l : lines) {
+            if (l == null || !l.startsWith("New in ")) continue;
+            String t = l.trim();
+            int end = t.indexOf(':', 7);
+            String ver = end > 7 ? t.substring(7, end).trim() : "";
+            String[] parts = ver.split("\\.");
+            long[] key = new long[parts.length];
+            boolean ok = parts.length > 0;
+            for (int i = 0; i < parts.length; i++) {
+                try { key[i] = Long.parseLong(parts[i].trim()); }
+                catch (NumberFormatException e) { ok = false; break; }
+            }
+            if (!ok) continue;
+            byVersion.put(key, t);
+        }
+        for (String t : byVersion.values()) {
+            out.add(t);
+            if (out.size() >= max) break;
+        }
+        return out;
+    }
+
     static List<String> readLines(String name) {
         List<String> out = new ArrayList<>();
         try (InputStream in = I18n.class.getResourceAsStream("/com/parekoy/bot/i18n/" + name)) {

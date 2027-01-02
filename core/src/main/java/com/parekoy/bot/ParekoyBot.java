@@ -3912,8 +3912,14 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         cfg.nickname = name;
         pf.saveNickname(name);
         int id = 0;
-        try { id = tt.doChangeNickname(bmp(name)); } catch (Throwable ignored) { }
+        try { id = tt.doChangeNickname(bmp(name)); }
+        catch (Throwable e) { pf.log("Nickname change could not be sent: " + e); }
         pf.log("Nickname set: " + name + (id > 0 ? "" : " (not connected, used from the next log in)"));
+        if (id <= 0) {
+            // 2.20.22: the nickname is saved either way, but say plainly that it is not live yet.
+            reply.say("Nickname saved as " + name + ". It will show the next time the bot connects - the change could not be sent right now.");
+            return;
+        }
         reply.say(arg.trim().isEmpty() ? "\u21A9 Nickname back to " + name + "."
                 : "\u2705 Nickname changed to " + name + ".");
     }
@@ -6333,7 +6339,18 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     static String changelogText() {
-        return "Parekoy Android " + VERSION + "\nWhat's New\n\n"
+        // 2.20.22: read the newest lines from the app's own en.txt, which is written with every
+        // release. The list below is only what goes out if that file cannot be read.
+        java.util.List<String> fresh = I18n.changelog(10);
+        StringBuilder b = new StringBuilder("Parekoy Android " + VERSION + "\nWhat's New\n\n");
+        if (fresh != null) for (String l : fresh) b.append(l).append("\n\n");
+        // The older entries, typed in before the app wrote them into en.txt: kept, so ch still has
+        // the whole history, after the newest lines.
+        b.append(LEGACY_CHANGELOG);
+        return b.toString();
+    }
+
+    private static final String LEGACY_CHANGELOG = ""
                 + "New in 1.9.29: stopping cancels a song lookup in progress; slow server logins and channel joins time out clearly; playlist and saved settings are more reliable.\n\n"
                 + "New in 1.9.28: xn <search or XNXX URL> and ph <search or Pornhub URL> search and play adult videos from private messages; nn and bb move through the results. DJ mode shows Parekoy radio and the DJ name in status, not the track title.\n\n"
                 + "New in 1.9.13: Guess the Song has 20-second rounds, session-wide no-repeat, a scoreboard and a 10-point win. Gemini mute/voice selection and text voice commands. DJ uses local-time genre slots, no-repeat tracks, encrypted recorded cues, and eight randomized ordered talk-show topics per DJ.\n\n"
@@ -6358,7 +6375,6 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 + "New in 1.6: cleaner, fuller sound, above all with the equalizer: every preset re-tuned and kept as loud as Flat, a smoother Dolby Atmos-style preset (an effect, not real Atmos), and no more crackle or crunch at v70 to v100\n\n"
                 + "New in 1.5.1: no more silence with a short crossfade (xf 0 to 3); a slow or broken new song never fades the music out; t shows the right time during a fade\n\n"
                 + "New in 1.5: anything that starts a new song or station (p, u, ap, ah, rf, nn, bb, n, b, s...) never stops the music: the song playing keeps going until the new one is ready, then fades out as the new one fades in, over your crossfade time (xf)\n\n";
-    }
 
     static String helpText() {
         return "Parekoy Android " + VERSION + "\n"
@@ -8084,7 +8100,13 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             }
         }
         int back = prev > 0 && prev != cid ? prev : tt.getRootChannelID();
-        try { tt.doMoveUser(u.nUserID, back); } catch (Throwable ignored) { }
+        // 2.20.22: someone who walked into a locked channel is moved back out. If that move does not
+        // go out they are still inside a channel they should not be in, so it is logged and the owner
+        // is told, instead of failing without a word.
+        int moved = 0;
+        try { moved = tt.doMoveUser(u.nUserID, back); }
+        catch (Throwable e) { pf.log("Locked channel: could not move user " + u.nUserID + " out - " + e); }
+        boolean stillInside = moved <= 0;
         long key = ((long) cid << 32) | (u.nUserID & 0xffffffffL);
         synchronized (chanLock) {
             if (!joinPending.add(key)) return;
@@ -8092,7 +8114,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         }
         String name = userLabel(u);
         sendPrivate(u.nUserID, "This channel is locked. I've asked " + lc.ownerName + " if you can come in. Please wait.");
-        sendPrivate(lc.owner, name + " wants to join your locked channel.\nReply with:\n1/Y \u2014 Allow\n2/N \u2014 Deny");
+        sendPrivate(lc.owner, name + " wants to join your locked channel.\nReply with:\n1/Y \u2014 Allow\n2/N \u2014 Deny"
+                + (stillInside ? "\n\u26A0 I could not move them out of the channel - they are still inside it." : ""));
     }
 
     /** Python _handle_re_join_confirm: the owner's Y/N (1/2) for the oldest waiting request. */
@@ -8117,10 +8140,22 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             User u = new User();
             if (lc == null) { reply.say("The channel isn't locked anymore."); return true; }
             if (!tt.getUser(req[0], u)) { reply.say("That person has logged out."); return true; }
-            lc.names.add(plainName(u.szUsername));
-            lc.names.add(plainName(u.szNickname));
         }
-        try { tt.doMoveUser(req[0], req[1]); } catch (Throwable ignored) { }
+        // 2.20.22: only say they were moved in when the move actually went out, and only then add
+        // them to the locked channel's names.
+        int cmd = 0;
+        try { cmd = tt.doMoveUser(req[0], req[1]); }
+        catch (Throwable e) { pf.log("Locked channel: move-in failed for user " + req[0] + " - " + e); }
+        if (cmd <= 0) {
+            reply.say("\u274C They were allowed, but the move did not go through - nothing changed. Try again when the bot is connected.");
+            return true;
+        }
+        LockedChan lc2 = lockedChans.get(req[1]);
+        User u2 = new User();
+        if (lc2 != null && tt.getUser(req[0], u2)) {
+            lc2.names.add(plainName(u2.szUsername));
+            lc2.names.add(plainName(u2.szNickname));
+        }
         reply.say("Allowed. They've been moved in.");
         sendPrivate(req[0], "Your request was approved. Welcome in!");
         return true;
