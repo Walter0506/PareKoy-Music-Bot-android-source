@@ -100,8 +100,9 @@ final class FeedbackStore {
         if (item.time <= 0) item.time = System.currentTimeMillis();
         all.add(item);
         while (all.size() > MAX) all.remove(0);
-        write(f, all);
-        return item.id;
+        // 2.20.22: null when it could not be written, so the screen can say so instead of promising
+        // that what was typed is saved.
+        return write(f, all) ? item.id : null;
     }
 
     /** A stable, unique id: the time plus a counter, so two items made in the same millisecond differ. */
@@ -141,12 +142,15 @@ final class FeedbackStore {
         return found;
     }
 
-    private static void write(File f, List<Item> all) {
-        if (f == null) return;
+    private static boolean write(File f, List<Item> all) {
+        if (f == null) return false;
         File dir = f.getParentFile();
         if (dir != null && !dir.isDirectory()) dir.mkdirs();
         try (Writer w = new OutputStreamWriter(new FileOutputStream(f, false), StandardCharsets.UTF_8)) {
             for (Item i : all) w.write(i.line() + "\n");
-        } catch (IOException ignored) { }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 }

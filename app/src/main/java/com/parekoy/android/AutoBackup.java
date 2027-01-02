@@ -174,9 +174,12 @@ final class AutoBackup {
                             String id = DriveApi.find(token);
                             DriveApi.save(token, json, id);
                             done(c, System.currentTimeMillis(), print);
-                        } catch (Throwable ignored) {
+                        } catch (Throwable e) {
                             // offline, or Google said no: the change stays pending and the next
-                            // check tries again. Never a dialog, never a notification.
+                            // check tries again. Never a dialog, never a notification - but it is
+                            // written to the app log, at most once an hour, so a backup that keeps
+                            // failing can be seen instead of looking like nothing changed (2.20.22).
+                            noteUploadFailure(e);
                         } finally {
                             busy = false;
                         }
@@ -219,8 +222,32 @@ final class AutoBackup {
             one(b, "mail", Backup.globalSettings(c));
             return hash(b.toString());
         } catch (Throwable e) {
+            // 2.20.22: this runs on the main thread every five minutes. A failure here used to be
+            // silent, and a silent one looks exactly like "nothing changed", so the automatic backup
+            // stopped for good without a word. It still does not back up, but it says so in the log.
+            notePrintFailure(e);
             return "";
         }
+    }
+
+    private static volatile long lastPrintError, lastUploadError;
+
+    private static void noteUploadFailure(Throwable e) {
+        long now = System.currentTimeMillis();
+        if (now - lastUploadError < 60 * 60 * 1000L) return;
+        lastUploadError = now;
+        try {
+            if (app != null) BotManager.get(app).appLog("Auto backup: the backup to Drive did not go through (" + e + "), it tries again in a few minutes");
+        } catch (Throwable ignored) { }
+    }
+
+    private static void notePrintFailure(Throwable e) {
+        long now = System.currentTimeMillis();
+        if (now - lastPrintError < 60 * 60 * 1000L) return;
+        lastPrintError = now;
+        try {
+            if (app != null) BotManager.get(app).appLog("Auto backup: could not work out what changed (" + e + "), so no automatic backup runs until it can");
+        } catch (Throwable ignored) { }
     }
 
     private static void files(StringBuilder b, String tag, File dir, String suffix) {

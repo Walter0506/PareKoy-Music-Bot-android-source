@@ -210,7 +210,12 @@ public class FeedbackActivity extends Activity {
         item.lang = Lang.code(this);
         // 2.20.1: the words are written down first, always. Nothing typed is lost if the phone is
         // offline, if the sign-in has run out, or if the script cannot be reached.
-        FeedbackStore.add(FeedbackStore.file(getFilesDir()), item);
+        // 2.20.22: only clear the box and promise it is saved when it really was written.
+        if (FeedbackStore.add(FeedbackStore.file(getFilesDir()), item) == null) {
+            status.setText(R.string.feedback_save_failed);
+            Speak.say(this, status, getString(R.string.feedback_save_failed));
+            return;
+        }
         text.setText("");
         refresh();
         if (GoogleSignIn.token(this).isEmpty() && GoogleSignIn.canSignIn()) {
