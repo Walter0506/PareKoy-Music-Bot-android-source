@@ -1455,12 +1455,20 @@ public class Player {
                     if (cancelled) break;
                     if (fadeDone) break; // 1.5: faded out into the next song (a station too: no reconnect)
                     if (track.radio && (r.bytes > 0 || startedFlag)) {
+                        if (manifestEnded(track, r.exit, r.err) && !cancelled && !fadeDone) {
+                            // 2.20.25: a manifest that reached its end is over, not dropped: opening
+                            // it again would replay the channel from the beginning.
+                            pf.log("Channel: the manifest ended after " + (int) decodedSeconds()
+                                    + " s; not opening it again");
+                            break;
+                        }
                         // The station dropped. Like the Python bot's live restart: open it again,
                         // up to 10 times in a row (a restart that plays a minute resets the count).
                         if (System.currentTimeMillis() - t0 > 60000) liveRestarts = 0;
                         if (liveRestarts < LIVE_RESTARTS) {
                             liveRestarts++;
-                            pf.log("Radio stream dropped" + (r.err.isEmpty() ? "" : " (" + r.err + ")")
+                            pf.log((track.dash ? "Channel stream dropped" : "Radio stream dropped")
+                                    + (r.err.isEmpty() ? "" : " (" + r.err + ")")
                                     + "; reconnecting, try " + liveRestarts + " of " + LIVE_RESTARTS);
                             firstInsert = 0;
                             lastFed = lastRead = System.currentTimeMillis() + 3000; // reconnecting, not stalled
@@ -1663,7 +1671,7 @@ public class Player {
                 at.exit = 0;
                 at.closingCrash = true;
             }
-            synchronized (errTail) { at.err = pickError(errTail); }
+            synchronized (errTail) { at.err = plainStreamError(pickError(errTail)); }
             // 1.9.1: keep this run (command line and its last lines) for the crash log, and put a
             // real crash of the decoder in the log with both, since Android's crash record has neither
             List<String> tail;
@@ -2516,6 +2524,63 @@ public class Player {
     }
 
     /** ffmpeg's error, short: "Server returned 403 Forbidden..." instead of the long link. */
+    /** 2.20.25: an address with its query string and fragment cut off, so a token inside a link can
+     *  never reach the channel, the status or the log. */
+    static String safeUrl(String url) {
+        if (url == null) return "";
+        String u = url.trim();
+        int cut = u.length();
+        int q = u.indexOf('?');
+        if (q >= 0 && q < cut) cut = q;
+        int h = u.indexOf('#');
+        if (h >= 0 && h < cut) cut = h;
+        return u.substring(0, cut);
+    }
+
+    /** 2.20.25: a line with every address inside it cut down to scheme, host and path. A channel
+     *  name or a title goes through this before it is said or written down, so no part of a query
+     *  string - an auth token, a session id - can be shown to the people in the channel. */
+    static String safeText(String line) {
+        if (line == null) return "";
+        StringBuilder b = new StringBuilder();
+        int i = 0;
+        while (i < line.length()) {
+            int s = httpAt(line, i);
+            if (s < 0) { b.append(line, i, line.length()); break; }
+            b.append(line, i, s);
+            int e = s;
+            while (e < line.length() && !Character.isWhitespace(line.charAt(e))) e++;
+            b.append(safeUrl(line.substring(s, e)));
+            i = e;
+        }
+        return b.toString();
+    }
+
+    private static int httpAt(String s, int from) {
+        int a = s.indexOf("http://", from), b = s.indexOf("https://", from);
+        if (a < 0) return b;
+        if (b < 0) return a;
+        return Math.min(a, b);
+    }
+
+    /** 2.20.25: a channel that plays a manifest: when it ends cleanly the content is over, so it is
+     *  not opened again from the start. A drop (an error, a broken connection) still reconnects. */
+    static boolean manifestEnded(Track t, int exit, String err) {
+        return t != null && t.dash && exit == 0 && (err == null || err.isEmpty());
+    }
+
+    /** 2.20.25: plain words for the one ffmpeg failure a TV channel really hits: a stream that
+     *  carries video and no audio at all. Everything else is left as ffmpeg said it. */
+    static String plainStreamError(String err) {
+        if (err == null) return null;
+        String e = err.toLowerCase(java.util.Locale.ROOT);
+        if (e.contains("does not contain any stream") || e.contains("matches no streams")
+                || e.contains("unconnected output") || e.contains("could not find audio")
+                || e.contains("no audio stream") || e.contains("audio:0") && e.contains("invalid"))
+            return "that channel has video but no audio track";
+        return err;
+    }
+
     static String pickError(List<String> lines) {
         String best = "";
         for (String l : lines) {

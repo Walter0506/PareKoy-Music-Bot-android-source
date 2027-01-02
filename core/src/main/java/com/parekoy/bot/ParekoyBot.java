@@ -1353,7 +1353,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 && (t.request.npId == null || t.request.npId.equals(YouTube.videoId(t.webpageUrl)));
         if (t.request != null) { t.request.npSaid = false; t.request.npId = null; }   // a replay says it again
         if (s.isQuick()) { blendTrack = t; blendFrom = player.current() != s ? player.current() : null; blendReply = notify; }
-        if (notify != null && !said) notify.say(t.guessGameToken != 0 ? "Guess the song!" : (current.announce != null ? current.announce : "Now Playing: " + current.title));
+        if (notify != null && !said) notify.say(Player.safeText(t.guessGameToken != 0 ? "Guess the song!" : (current.announce != null ? current.announce : "Now Playing: " + current.title)));
         current.announce = null;
         refreshStatus();
         prefetch();
@@ -1403,7 +1403,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 playItem(req, r, false);
                 return;
             }
-            if (r != null) r.say("\u274C Could not play " + s.track.title + (error == null || error.isEmpty() ? "" : ": " + error));
+            if (r != null) r.say(Player.safeText("\u274C Could not play " + s.track.title + (error == null || error.isEmpty() ? "" : ": " + error)));
             loading = null;
             loadingReply = null;
             afterFailure(req != null ? req : s.track);
@@ -3839,7 +3839,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         Iptv.Playlist pl = tvOpen.get(uid);
         if (pl == null) return;
         Iptv.Channel ch = pl.channels.get(n - 1);
-        pf.log("IPTV: " + pl.name + " - " + ch.name + " (" + ch.url + ")");
+        pf.log(Player.safeText("IPTV: " + pl.name + " - " + ch.name + " (" + ch.url + ")"));
         reply.say("\uD83D\uDCFA " + ch.name + " - opening...");
         playAnyLink(uid, pl.name, ch.url, reply, false);
     }
@@ -3863,7 +3863,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     }
 
     private void changeStatus(String text) {
-        String s = text == null ? "" : text;
+        // 2.20.25: the status is seen by everyone in the channel, so no address in it keeps its query string
+        String s = text == null ? "" : Player.safeText(text);
         if (s.length() > 500) s = s.substring(0, 500);
         tt.doChangeStatus(cfg.statusMode, bmp(s));
     }
@@ -4220,7 +4221,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         loading = t;
         loadingReply = reply;
         if (loadStartedAt == 0) loadStartedAt = System.currentTimeMillis();
-        pf.log("Radio: starting " + st.name + " (" + chk.kind + ", " + chk.url + ")");
+        pf.log(Player.safeText("Radio: starting " + st.name + " (" + chk.kind + ", " + chk.url + ")"));
         startFound(t); // 1.5: blends in over what's playing
     }
 
@@ -4266,7 +4267,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             }
             radioFails = 0;
             loadStartedAt = 0;
-            if (r != null) r.say("\u274C Could not play " + s.track.title + (error == null || error.isEmpty() ? "" : ": " + error));
+            if (r != null) r.say(Player.safeText("\u274C Could not play " + s.track.title + (error == null || error.isEmpty() ? "" : ": " + error)));
             refreshStatus();
             return;
         }
@@ -5339,8 +5340,8 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
     private Track resolveLink(Track req) throws Exception {
         String url = req.query;
         Radio.Check chk = Radio.checkStream(url, 8000, 0);
-        if (chk.ok) pf.log("u: " + url + " answered as " + chk.kind + (chk.ctype.isEmpty() ? "" : " (" + chk.ctype
-                + (chk.length >= 0 ? ", " + chk.length + " bytes" : ", no length") + (chk.icy ? ", icy" : "") + ")"));
+        if (chk.ok) pf.log(Player.safeText("u: " + url + " answered as " + chk.kind + (chk.ctype.isEmpty() ? "" : " (" + chk.ctype
+                + (chk.length >= 0 ? ", " + chk.length + " bytes" : ", no length") + (chk.icy ? ", icy" : "") + ")")));
         else pf.log("u: stream check: " + chk.reason + "; trying yt-dlp");
         String ct = chk.ctype;
         boolean media = ct.startsWith("audio/") || ct.startsWith("video/") || ct.contains("ogg")
@@ -5375,6 +5376,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                 String name = req.title == null ? "" : req.title.trim();
                 r.title = name.isEmpty() ? url : name; r.station = r.title; r.webpageUrl = url;
                 r.streamUrl = chk.url; r.userAgent = chk.ua;
+                r.dash = "dash".equals(chk.kind);
                 return r;
             }
             String m = e.getMessage() == null ? "" : e.getMessage();

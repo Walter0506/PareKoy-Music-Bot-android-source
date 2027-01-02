@@ -956,6 +956,7 @@ Beat grid: {0} is {1} BPM, first beat at {2} s (confidence {3}, {4} beats read)
 Beat grid: {0} has no grid (confidence {1}), so its joins use the tempo alone
 Beat grid: could not be measured for {0} ({1})
 No beat grid for {0} (confidence {1}), so its joins use the tempo alone.
+that channel has video but no audio track
 Beat grid join: {0} at {1} BPM, the mix starts on its next beat in {2} s, overlap {3} beat{4} ({5} s)
 Auto backup: could not work out what changed ({0}), so no automatic backup runs until it can
 Auto backup: the backup to Drive did not go through ({0}), it tries again in a few minutes

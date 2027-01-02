@@ -115,4 +115,46 @@ public class Dash224Test {
             assertFalse("a page must not be taken for a stream", c.ok);
         } finally { s.close(); }
     }
+
+    @Test public void aStreamWithNoAudioSaysSoInPlainWords() {
+        assertEquals("that channel has video but no audio track",
+                Player.plainStreamError("Output file #0 does not contain any stream"));
+        assertEquals("that channel has video but no audio track",
+                Player.plainStreamError("Stream map '0:a' matches no streams."));
+        assertEquals("Server returned 404 Not Found", Player.plainStreamError("Server returned 404 Not Found"));
+        assertEquals("Invalid data found when processing input",
+                Player.plainStreamError("Invalid data found when processing input"));
+    }
+
+    @Test public void anAddressInAChannelLineLosesItsQueryString() {
+        String line = "Player: http://136.239.158.30:6610/001/2/ch9/manifest.mpd?AuthInfo=SECRET&NeedJITP=1&JITPMediaType=DASH 17:08";
+        String out = Player.safeText(line);
+        assertFalse(out, out.contains("SECRET"));
+        assertFalse(out, out.contains("AuthInfo"));
+        assertFalse(out, out.contains("?"));
+        assertTrue(out, out.contains("http://136.239.158.30:6610/001/2/ch9/manifest.mpd"));
+        assertTrue(out, out.contains("17:08"));
+    }
+
+    @Test public void aChannelNameIsLeftExactlyAsItIs() {
+        assertEquals("BBC One HD", Player.safeText("BBC One HD"));
+        assertEquals("Now Playing: Song Title", Player.safeText("Now Playing: Song Title"));
+        assertEquals("", Player.safeText(null));
+    }
+
+    @Test public void twoAddressesInOneLineAreBothCut() {
+        String out = Player.safeText("a https://x.test/a.m3u8?token=1 b http://y.test/b.mpd?k=2");
+        assertEquals("a https://x.test/a.m3u8 b http://y.test/b.mpd", out);
+    }
+
+    @Test public void aManifestThatEndsIsNotOpenedAgain() {
+        Track dash = track("http://h/manifest.mpd", true);
+        dash.dash = true;
+        assertTrue(Player.manifestEnded(dash, 0, ""));
+        assertTrue(Player.manifestEnded(dash, 0, null));
+        assertFalse("a drop still reconnects", Player.manifestEnded(dash, 1, ""));
+        assertFalse("an error still reconnects", Player.manifestEnded(dash, 0, "connection reset"));
+        Track radio = track("http://h/live.mp3", true);
+        assertFalse("a radio stream is not a manifest", Player.manifestEnded(radio, 0, ""));
+    }
 }
