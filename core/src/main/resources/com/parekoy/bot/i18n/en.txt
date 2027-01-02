@@ -945,6 +945,13 @@ Couldn't keep the phone awake: {0}
 Couldn't keep Wi-Fi awake: {0}
 The phone lost its internet connection
 Android didn't let the bot run as a foreground service: {0}. It may stop when the app isn't on screen.
+Ahangify: the account could not be saved on the phone; it will have to be signed in again
+Auto backup: could not work out what changed ({0}), so no automatic backup runs until it can
+Auto backup: the backup to Drive did not go through ({0}), it tries again in a few minutes
+Nickname saved as {0}. It will show the next time the bot connects - the change could not be sent right now.
+❌ They were allowed, but the move did not go through - nothing changed. Try again when the bot is connected.
+Locked channel: could not move user {0} out - {1}
+Schedule {0}: end time passed while waiting, it waits for its next start
 Android restarted the app
 Background service error: {0}
 Not reconnecting by itself again: it was tried {0} times in a row. Press Start.
