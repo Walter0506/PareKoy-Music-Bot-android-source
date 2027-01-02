@@ -106,6 +106,9 @@ public class Player {
     /** 2.20.18: with beat matching on, the next song opens this much before the end, so a minute of
      *  its own audio is decoded ahead and its tempo is known before the join. */
     public static final double PRELOAD_LEAD_BEAT = 60;
+    /** 2.20.19: how long the song going out takes to glide into the tempo of the next one. It ends
+     *  where the mix starts, so the join is on a tempo both songs already share. */
+    public static final double GLIDE_SEC = 10;
     /** Python CROSSFADE_MAX_FADE_IN: the next song's fade-in never takes longer than this. */
     public static final double MAX_FADE_IN = 10;
     /** Blocks the next song may decode ahead while it waits for its turn (64 x 40 ms = 2.56 s). */
@@ -137,6 +140,27 @@ public class Player {
      * it on for that server.
      */
     private volatile boolean beatMatch = false;
+
+    /** 2.20.19: the last few joins in plain words, newest first, for the main screen and the send
+     *  button. The log has always had them; this is the same line kept where a user can see it. */
+    private final java.util.ArrayDeque<String> joinNotes = new java.util.ArrayDeque<>();
+
+    public void joinNote(String line) {
+        synchronized (joinNotes) {
+            joinNotes.addFirst(line);
+            while (joinNotes.size() > 8) joinNotes.removeLast();
+        }
+    }
+
+    /** The last join, or null when none has happened yet. */
+    public String lastJoin() {
+        synchronized (joinNotes) { return joinNotes.isEmpty() ? null : joinNotes.peekFirst(); }
+    }
+
+    /** The last few joins, newest first. */
+    public java.util.List<String> joinNotes() {
+        synchronized (joinNotes) { return new java.util.ArrayList<>(joinNotes); }
+    }
 
     public void setBeatMatch(boolean on) {
         beatMatch = on;
@@ -982,6 +1006,13 @@ public class Player {
         /** 2.20.18: the request path has already said it is waiting for the beat. */
         boolean quickBeatSaid;
 
+        // 2.20.19: the song going out glides into the tempo of the one coming in, over its last
+        // seconds, so the change is heard before the switch instead of only at it.
+        double glideTarget;      // the speed it is gliding to, 0 when there is no glide
+        double glideFrom;        // where in the song the glide started, seconds
+        double glideLen;         // how long it lasts, seconds
+        long lastGlideDbg;
+
         // 2.20.16: tempo matching of the song coming in, for the length of the mix (see TempoMatch)
         /** The stretch, while this song is coming in over one whose tempo is different. */
         TempoMatch tempo;
@@ -1005,7 +1036,13 @@ public class Player {
         final double[] bpmHist = new double[7];
         int bpmAt, bpmN;
 
-        /** 2.20.18: the tempo most of the last few windows read. */
+        /** 2.20.19: a join line goes to the log and to the list the main screen shows. */
+    void joinLog(String line) {
+        pf.log(line);
+        joinNote(line);
+    }
+
+    /** 2.20.18: the tempo most of the last few windows read. */
     double medianBpm() {
         if (bpmN == 0) return 0;
         double[] c = java.util.Arrays.copyOf(bpmHist, bpmN);
@@ -1410,7 +1447,15 @@ public class Player {
 
         /** 2.20.17: this song is running at the tempo of the set. Its own audio goes through the
          *  stretch for as long as it plays, not only for the mix, so the set keeps one tempo. */
+        /** 2.20.19: where the glide is, 0 to 1. */
+        private double glideProgress() {
+            if (glideTarget == 0 || glideLen <= 0) return 0;
+            double p = (decodedSeconds() - glideFrom) / glideLen;
+            return p < 0 ? 0 : p > 1 ? 1 : p;
+        }
+
         private void playStretched(byte[] buf, int frames) throws InterruptedException {
+            if (glideTarget != 0) tempo.setSpeed(1 + (glideTarget - 1) * glideProgress());
             if (tIn == null) {
                 tIn = new float[8192 * 2];
                 tProd = new float[8192 * 2];
@@ -1462,7 +1507,7 @@ public class Player {
                 if (!mixing && q.startedFlag && !q.failed && !q.cancelled && beatMatch && !q.quickBeatSaid
                         && beats != null && beats.confident() && secondsToNextBeat() > 0.10) {
                     q.quickBeatSaid = true;
-                    pf.log(String.format(java.util.Locale.ROOT,
+                    joinLog(String.format(java.util.Locale.ROOT,
                             "Beat match: %s waits %.2f s for the next beat of %s (%.0f BPM) and blends in on it",
                             q.track.title, secondsToNextBeat(), track.title, beats.bpm));
                     return;
@@ -1632,7 +1677,7 @@ public class Player {
                     String why = track.live || track.radio ? "it is a live stream"
                             : track.duration <= 0 ? "its length is not known"
                             : "the crossfade is 0";
-                    pf.log("Beat match: no join on " + track.title + ", " + why
+                    joinLog("Beat match: no join on " + track.title + ", " + why
                             + ", so " + (crossfadeSec <= 0 ? "songs change straight over" : "nothing to join on"));
                 }
                 return;
@@ -1667,6 +1712,37 @@ public class Player {
                     startAt = fadeWant + toBeat;
                 }
             }
+            // 2.20.19: the glide. Over the last seconds before the mix, the song going out is played
+            // slower or faster, smoothly, until it sits on the tempo of the one coming in, so the join
+            // lands on a tempo both already share and the change is heard before the switch.
+            if (DEBUG_BEAT && beatMatch && !mixing && rem <= startAt + GLIDE_SEC && rem > 0
+                    && System.currentTimeMillis() - lastGlideDbg > 1000) {
+                lastGlideDbg = System.currentTimeMillis();
+                pf.log(String.format(java.util.Locale.ROOT,
+                        "DBG glide check: rem %.1f startAt %.1f in.beats %s out.beats %s glideTarget %.2f",
+                        rem, startAt, in.beats == null ? "null" : String.format(java.util.Locale.ROOT, "%.0f/%.2f", in.beats.bpm, in.beats.confidence),
+                        beats == null ? "null" : String.format(java.util.Locale.ROOT, "%.0f/%.2f", beats.bpm, beats.confidence), glideTarget));
+            }
+            if (beatMatch && !mixing && in.startedFlag && !in.failed && in.beats != null
+                    && in.beats.confident() && beats != null && beats.confident()
+                    && glideTarget == 0 && rem > startAt && rem <= startAt + GLIDE_SEC) {
+                double now = beats.bpm * (tempo != null ? tempo.speed() : 1);
+                double v = TempoMatch.speedFor(in.beats.bpm, now);
+                if (v != 1) {
+                    glideTarget = v;
+                    glideFrom = decodedSeconds();
+                    glideLen = Math.max(1, rem - startAt);
+                    if (tempo == null) {
+                        tempo = new TempoMatch(1.0);
+                        tOut = new float[8192 * 2];
+                        tIn = new float[BLOCK_BYTES / FRAME_BYTES * 2];
+                        tProd = new float[8192 * 2];
+                    }
+                    joinLog(String.format(java.util.Locale.ROOT,
+                            "Tempo glide: %s goes from %.0f BPM to %.0f BPM over %.0f s, so the join lands on a tempo both already share",
+                            track.title, now, in.beats.bpm, glideLen));
+                }
+            }
             if (rem <= startAt && in.startedFlag && !in.failed) {
                 double fade = Math.max(0.5, Math.min(fadeWant, rem));
                 mixLen = (long) (fade * SAMPLE_RATE);
@@ -1680,7 +1756,7 @@ public class Player {
                         && in.beats != null && in.beats.confident();
                 // 2.20.17: match to the tempo the set is running at (this song's own tempo, or the
                 // one it was itself matched to), not just to the moment the mix starts.
-                double target = setTempo > 0 ? setTempo : beats == null ? 0 : beats.bpm;
+                double target = beats == null ? 0 : beats.bpm * (tempo != null ? tempo.speed() : 1);
                 if (bothKnown && target > 0) {
                     speed = TempoMatch.speedFor(target, in.beats.bpm);
                     if (speed != 1) {
@@ -1693,24 +1769,24 @@ public class Player {
                 mixing = true;
                 beatDone = true;
                 if (in.tempo != null) {
-                    pf.log(String.format(java.util.Locale.ROOT,
+                    joinLog(String.format(java.util.Locale.ROOT,
                             "Tempo match: %s at %.0f BPM synced to %.0f BPM (%.1f percent %s) and stays there, "
                                     + "beat-matched join, %.1f s overlap",
                             in.track.title, in.beats.bpm, target, Math.abs(speed - 1) * 100,
                             speed > 1 ? "faster" : "slower", fade));
                 } else if (bothKnown) {
-                    pf.log(String.format(java.util.Locale.ROOT,
+                    joinLog(String.format(java.util.Locale.ROOT,
                             "Tempo match skipped: %.0f BPM against %.0f BPM is more than %.0f percent apart, "
                                     + "so %s comes in on the beat at its own tempo, %.1f s overlap",
                             in.beats.bpm, beats.bpm, TempoMatch.MAX_DIFF * 100, in.track.title, fade));
                 } else if (beatMatch && beats != null && beats.confident()) {
-                    pf.log(String.format(java.util.Locale.ROOT,
+                    joinLog(String.format(java.util.Locale.ROOT,
                             "Beat match: %.0f BPM, %s comes in on the beat at its own tempo (its tempo is %s), %.1f s overlap",
                             beats.bpm, in.track.title,
                             in.beats == null ? "not read yet" : String.format(java.util.Locale.ROOT,
                                     "%.0f BPM", in.beats.bpm), fade));
                 } else if (beatMatch) {
-                    pf.log(String.format(java.util.Locale.ROOT,
+                    joinLog(String.format(java.util.Locale.ROOT,
                             "Beat match: no tempo read from %s (confidence %.2f), so %s comes in with the ordinary crossfade, %.1f s",
                             track.title, beats == null ? 0.0 : beats.confidence, in.track.title, fade));
                 } else {

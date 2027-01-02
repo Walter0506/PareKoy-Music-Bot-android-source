@@ -26,8 +26,10 @@ public final class TempoMatch {
     /** Input held for the search: frames, 0.34 s at 48 kHz. */
     private static final int CAP = 16384;
 
-    /** Input frames used for one output frame: 1.05 is the song playing 5 percent faster. */
-    private final double inPerOut;
+    /** Input frames used for one output frame: 1.05 is the song playing 5 percent faster. It can be
+     *  changed while the stretch runs, which is how the song going out glides into the tempo of the
+     *  one coming in (2.20.19). */
+    private double inPerOut;
 
     private final float[] win = new float[FRAME];
     private final float[] acc = new float[FRAME * 2];
@@ -46,6 +48,14 @@ public final class TempoMatch {
      * @param speed how much faster than its own tempo the song plays during the mix: 1.05 is five
      *              percent faster, 0.95 five percent slower. Must be 0.9 to 1.1.
      */
+    /** 2.20.19: move the stretch to a new speed, for a glide that lasts seconds. */
+    public void setSpeed(double speed) {
+        if (speed >= 0.9 && speed <= 1.1) inPerOut = speed;
+    }
+
+    /** The speed it is running at now. */
+    public double speed() { return inPerOut; }
+
     public TempoMatch(double speed) {
         if (!(speed >= 0.9 && speed <= 1.1)) throw new IllegalArgumentException("speed " + speed);
         this.inPerOut = speed;
