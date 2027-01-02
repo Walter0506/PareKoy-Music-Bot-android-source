@@ -80,7 +80,12 @@ public class ProxyActivity extends Activity {
         save = Ui.primaryButton(this, getString(R.string.save), v -> {
             ProxyBridge.Settings ns = read(on.isChecked());
             if (ns.on && !ns.usable()) { result.setText(R.string.proxy_need_host); return; }
-            ProxyStore.save(this, ns);
+            // 2.20.22: say it could not be saved instead of claiming it was.
+            if (!ProxyStore.save(this, ns)) {
+                result.setText(R.string.proxy_save_failed);
+                Speak.say(this, result, getString(R.string.proxy_save_failed));
+                return;
+            }
             Ui.toast(this, ns.on ? getString(R.string.proxy_saved_on) : getString(R.string.proxy_saved_off), android.widget.Toast.LENGTH_LONG).show();
             finish();
         });

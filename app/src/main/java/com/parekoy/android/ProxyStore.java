@@ -22,10 +22,13 @@ final class ProxyStore {
                 p.getString("host", ""), p.getInt("port", 0), p.getString("user", ""), p.getString("pass", ""));
     }
 
-    static void save(Context c, ProxyBridge.Settings s) {
-        prefs(c).edit().putBoolean("on", s.on).putString("type", s.type).putString("host", s.host)
-                .putInt("port", s.port).putString("user", s.user).putString("pass", s.pass).apply();
+    /** 2.20.22: true when the settings really reached the disk. It was apply() with the result
+     *  thrown away, and the screen said "saved" either way. */
+    static boolean save(Context c, ProxyBridge.Settings s) {
+        boolean ok = prefs(c).edit().putBoolean("on", s.on).putString("type", s.type).putString("host", s.host)
+                .putInt("port", s.port).putString("user", s.user).putString("pass", s.pass).commit();
         ProxyBridge.configure(s);
+        return ok;
     }
 
     /** At app start: the saved proxy, before anything goes to YouTube. */
