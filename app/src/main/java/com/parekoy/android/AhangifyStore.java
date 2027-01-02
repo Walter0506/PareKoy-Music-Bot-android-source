@@ -26,7 +26,19 @@ final class AhangifyStore {
         a.name = p.getString("name", "");
         Ahangify.cookiesFromText(a, p.getString("cookies", ""));
         Ahangify.setAccount(a);
-        Ahangify.saver = acc -> prefs(app).edit().putString("user", acc.user).putString("pass", acc.pass)
-                .putString("name", acc.name).putString("cookies", Ahangify.cookiesToText(acc)).apply();
+        // 2.20.22: commit and check. This runs when the login changes, and an apply() that quietly
+        // failed left the account looking signed in until the next start, when it was gone.
+        Ahangify.saver = acc -> {
+            boolean ok = prefs(app).edit().putString("user", acc.user).putString("pass", acc.pass)
+                    .putString("name", acc.name).putString("cookies", Ahangify.cookiesToText(acc)).commit();
+            if (!ok) {
+                try { botLog(app, "Ahangify: the account could not be saved on the phone; it will have to be signed in again"); }
+                catch (Throwable ignored) { }
+            }
+        };
+    }
+
+    private static void botLog(Context c, String line) {
+        try { BotManager.get(c).appLog(line); } catch (Throwable ignored) { }
     }
 }

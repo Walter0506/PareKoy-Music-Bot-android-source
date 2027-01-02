@@ -703,7 +703,11 @@ public class MainActivity extends Activity implements BotManager.Listener {
                 .setSingleChoiceItems(items, sel, (d, which) -> {
                     d.dismiss();
                     String code = codes[which];
-                    Lang.choose(this, code);   // reads the file again, also when it's the same language
+                    // reads the file again, also when it's the same language; 2.20.22: say so when
+                    // the choice could not be written, instead of quietly going back next start
+                    if (!Lang.choose(this, code)) {
+                        Ui.toast(this, getString(R.string.language_save_failed), android.widget.Toast.LENGTH_LONG).show();
+                    }
                     recreate();   // every screen opened from now on is in the new language
                 })
                 .setNegativeButton(R.string.cancel, null)

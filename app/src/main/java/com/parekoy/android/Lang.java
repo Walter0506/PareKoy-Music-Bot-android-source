@@ -107,9 +107,12 @@ public final class Lang {
         return s == null || s.isEmpty() ? "en" : s;
     }
 
-    static void choose(Context c, String code) {
-        prefs(c).edit().putString(PREF, code == null || code.isEmpty() ? "en" : code).commit();
+    /** 2.20.22: true when the choice reached the disk. It used to be thrown away, so a language
+     *  that could not be written went back to the old one at the next start with no word. */
+    static boolean choose(Context c, String code) {
+        boolean ok = prefs(c).edit().putString(PREF, code == null || code.isEmpty() ? "en" : code).commit();
         loadFolder(c);
+        return ok;
     }
 
     private static volatile String cached;

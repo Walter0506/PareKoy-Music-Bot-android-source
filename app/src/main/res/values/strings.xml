@@ -175,6 +175,7 @@
     <string name="err_port">Ports go from 1 to 65535.</string>
     <string name="err_volume">Volume goes from 0 to 250.</string>
     <string name="saved">Saved %1$s.</string>
+    <string name="eq_save_failed">The equalizer settings could not be saved on the phone, so they will go back to the last saved ones next time. Check the phone storage.</string>
     <string name="server_save_failed">The server could not be saved on the phone. Nothing was changed. Check the phone storage and try again.</string>
 
     <!-- 0.6 main screen: server list -->
@@ -345,6 +346,7 @@ Please send it to the developer so it can be fixed.</string>
     <string name="h_ahangify_pass">Your Ahangify password. It stays on this phone.</string>
     <!-- 1.9: languages -->
     <string name="language">Language</string>
+    <string name="language_save_failed">The language could not be saved on the phone, so it will go back to the old one next time. Check the phone storage.</string>
     <string name="language_folder_help">English is built in. To add a language, put its translation file in %1$s (copy template.txt there, rename it, for example fa.txt, and translate it). Lines that aren\'t translated stay in English.</string>
     <string name="f_bot_language">Bot language</string>
     <string name="h_bot_language">The language of the bot\'s messages on this server: English, or a translation file from the Parekoy language folder. Commands stay in English. The cl command changes it too.</string>

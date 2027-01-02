@@ -107,7 +107,11 @@ public class EqualizerActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        EqStore.save(this, settings);
+        // 2.20.22: only speaks up when it failed - a tuning that could not be written would
+        // otherwise be gone at the next start without a word.
+        if (!EqStore.save(this, settings)) {
+            Ui.toast(this, getString(R.string.eq_save_failed), android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     /** Plays the change on every server at once, like Python's on_eq. */

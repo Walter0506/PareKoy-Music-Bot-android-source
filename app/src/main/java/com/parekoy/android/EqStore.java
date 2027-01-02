@@ -27,8 +27,10 @@ final class EqStore {
         Equalizer.set(Equalizer.Settings.fromJson(prefs(c).getString(KEY, "")));
     }
 
-    static synchronized void save(Context c, Equalizer.Settings s) {
-        prefs(c).edit().putString(KEY, s.toJson()).commit();
+    /** 2.20.22: true when the settings really reached the disk, so the screen can say when a tuning
+     *  is going to be lost instead of letting it vanish at the next start. */
+    static synchronized boolean save(Context c, Equalizer.Settings s) {
+        return prefs(c).edit().putString(KEY, s.toJson()).commit();
     }
 
     /** For the screen tests: forget that the settings were loaded. */
