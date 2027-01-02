@@ -559,7 +559,7 @@ public final class Wattpad {
            .append("    <dc:date>").append(esc(s.createDate, false)).append("</dc:date>\n")
            .append("    <meta name=\"modified\" content=\"").append(esc(s.modifyDate, true)).append("\"></meta>\n")
            .append("    <dc:language>").append(esc(s.language, false)).append("</dc:language>\n")
-           .append("    <meta name=\"tags\" content=\"").append(esc(String.join(", ", s.tags), true)).append("\"></meta>\n")
+           .append("    <meta name=\"tags\" content=\"").append(esc(Compat.join(", ", s.tags), true)).append("\"></meta>\n")
            .append("    <meta name=\"mature\" content=\"").append(s.mature ? 1 : 0).append("\"></meta>\n")
            .append("    <meta name=\"completed\" content=\"").append(s.completed ? 1 : 0).append("\"></meta>\n");
         if (hasCover) opf.append("    <meta name=\"cover\" content=\"cover-img\"></meta>\n");

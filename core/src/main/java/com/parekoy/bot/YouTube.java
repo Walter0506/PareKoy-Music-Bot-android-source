@@ -224,8 +224,8 @@ public final class YouTube {
         req.put("op", "ytmauto");
         req.put("v", videoId);
         req.put("title", title == null ? "" : title);
-        req.put("played", String.join(",", played));
-        req.put("avoid", String.join("|", avoidArtists));
+        req.put("played", Compat.join(",", played));
+        req.put("avoid", Compat.join("|", avoidArtists));
         List<MixEntry> l = ytmCall(pf, req);
         return l.isEmpty() ? null : l.get(0);
     }

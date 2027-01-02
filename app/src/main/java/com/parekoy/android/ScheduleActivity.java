@@ -305,7 +305,11 @@ public class ScheduleActivity extends Activity {
         } else {
             for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(b.id)) all.set(i, b);
         }
-        Blocks.save(scheduleFile(), all);
+        // 2.20.21: say so when the write failed, instead of claiming it was saved.
+        if (!Blocks.save(scheduleFile(), all)) {
+            Toast.makeText(this, getString(R.string.sched_save_failed), Toast.LENGTH_LONG).show();
+            return;
+        }
         editing = null;
         refresh();
         Toast.makeText(this, getString(R.string.sched_saved, b.start(), b.end()), Toast.LENGTH_LONG).show();
@@ -328,7 +332,10 @@ public class ScheduleActivity extends Activity {
                 .setPositiveButton(R.string.sched_delete, (d, w) -> {
                     List<Blocks.Block> all = Blocks.load(scheduleFile());
                     for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).id.equals(b.id)) all.remove(i);
-                    Blocks.save(scheduleFile(), all);
+                    if (!Blocks.save(scheduleFile(), all)) {
+                        Toast.makeText(this, getString(R.string.sched_save_failed), Toast.LENGTH_LONG).show();
+                        return;
+                    }
                     refresh();
                     Toast.makeText(this, getString(R.string.sched_deleted, b.start()), Toast.LENGTH_SHORT).show();
                 })
@@ -339,7 +346,11 @@ public class ScheduleActivity extends Activity {
     void setOn(Blocks.Block block, boolean on) {
         List<Blocks.Block> all = Blocks.load(scheduleFile());
         for (Blocks.Block b : all) if (b.id.equals(block.id)) b.on = on;
-        Blocks.save(scheduleFile(), all);
+        if (!Blocks.save(scheduleFile(), all)) {
+            Toast.makeText(this, getString(R.string.sched_save_failed), Toast.LENGTH_LONG).show();
+            refresh();
+            return;
+        }
         refresh();
     }
 }

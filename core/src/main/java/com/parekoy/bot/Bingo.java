@@ -538,7 +538,7 @@ public final class Bingo {
             if (host.online(uid)) still.add(uid); else left.add(nickOf(uid));
         }
         if (!left.isEmpty()) {
-            sayOwner("Heads up: " + String.join(", ", left) + " just left, so I removed them from the list.");
+            sayOwner("Heads up: " + Compat.join(", ", left) + " just left, so I removed them from the list.");
             setup.chosen.clear();
             setup.chosen.addAll(still);
         }

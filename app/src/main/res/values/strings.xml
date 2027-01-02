@@ -80,6 +80,7 @@
     <string name="sched_delete_confirm">Delete the block from %1$s to %2$s? The playlist itself stays.</string>
     <string name="sched_deleted">Block at %1$s deleted.</string>
     <string name="sched_saved">Block saved: %1$s to %2$s.</string>
+    <string name="sched_save_failed">The schedule could not be saved, so nothing was changed. Check the phone storage and try again.</string>
     <string name="sched_times_same">The start and end time are the same. Pick a different end time.</string>
     <string name="f_notice_channel">Post notices in this channel</string>
     <string name="h_notice_channel">When you publish a notice, the bot also writes it in the channel of this server, once for each notice, as long as the bot is connected here. Servers with this off never see it.</string>

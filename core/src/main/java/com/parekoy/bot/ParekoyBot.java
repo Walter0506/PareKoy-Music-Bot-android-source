@@ -3021,7 +3021,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (cmd.equals("jailed")) {
             List<String> l = jail.list();
             if (l.isEmpty()) { reply.say("No one is in jail."); return; }
-            reply.say("In jail: " + String.join("; ", l));
+            reply.say("In jail: " + Compat.join("; ", l));
             return;
         }
         String[] a = arg.isEmpty() ? new String[0] : arg.split("\\s+", 3);
@@ -3172,7 +3172,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             StringBuilder b = new StringBuilder("People are scattered across multiple channels:");
             for (int i = 0; i < sources.size(); i++) {
                 BringSource s = sources.get(i);
-                b.append('\n').append(i + 1).append(". ").append(s.name).append(": ").append(String.join(", ", s.names));
+                b.append('\n').append(i + 1).append(". ").append(s.name).append(": ").append(Compat.join(", ", s.names));
             }
             if (!reverse) b.append('\n').append(sources.size() + 1).append(". Move ALL of them to you");
             b.append("\nReply with the number of your choice.");
@@ -3234,12 +3234,12 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
             List<String> names = new ArrayList<>();
             for (BringSource s : sources) { all.addAll(s.uids); names.addAll(s.names); }
             int moved = moveUsersTo(all, st.targetCid);
-            reply.say("\u2705 Brought " + moved + " user(s) from all channels to your channel: " + String.join(", ", names));
+            reply.say("\u2705 Brought " + moved + " user(s) from all channels to your channel: " + Compat.join(", ", names));
             pf.log("Bring: " + nickOf(uid) + " chose 'move all' — " + moved + " users moved to channel " + st.targetCid + ".");
         } else if (choice >= 1 && choice <= sources.size()) {
             BringSource s = sources.get(choice - 1);
             int moved = moveUsersTo(s.uids, st.targetCid);
-            reply.say("\u2705 Brought " + moved + " user(s) from '" + s.name + "' to your channel: " + String.join(", ", s.names));
+            reply.say("\u2705 Brought " + moved + " user(s) from '" + s.name + "' to your channel: " + Compat.join(", ", s.names));
             pf.log("Bring: " + nickOf(uid) + " chose '" + s.name + "' — " + moved + " users moved to channel " + st.targetCid + ".");
         } else {
             reply.say("That number isn't one of the choices — the bring request was cancelled. Please run the command again.");
@@ -6650,7 +6650,11 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         if (a.equals("off")) {
             if (!isAdmin(uid)) { reply.say("\u26D4 Access denied."); return; }
             if (all.isEmpty()) { reply.say("Nothing is scheduled."); return; }
-            Blocks.save(f, new java.util.ArrayList<Blocks.Block>());
+            // 2.20.21: only say it is cleared when the file was actually written.
+            if (!Blocks.save(f, new java.util.ArrayList<Blocks.Block>())) {
+                reply.say("\u26D4 The schedule could not be saved, so nothing was cleared.");
+                return;
+            }
             stopBlock();
             pf.log("Schedule cleared by admin " + uid);
             reply.say("\u23F0 Schedule cleared.");
@@ -7459,7 +7463,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
         final String seedTitle = current != null ? current.title : lastPlayedTitle;
         final boolean ytmPick = ytm;
         pf.log("Autoplay: finding a song related to " + (current != null ? current.title : lastPlayedTitle)
-                + (recent.isEmpty() ? "" : " (not by: " + String.join(", ", recent) + ")"));
+                + (recent.isEmpty() ? "" : " (not by: " + Compat.join(", ", recent) + ")"));
         prefetcher.submit(() -> {
             Track found = null;
             String err = null;
@@ -7524,7 +7528,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                     how = "the Mix, playing one again";
                 }
                 if (!sameSong.isEmpty())
-                    pf.log("Autoplay skipped " + sameSong.size() + " other upload(s) of songs that already played: " + String.join(" | ", sameSong));
+                    pf.log("Autoplay skipped " + sameSong.size() + " other upload(s) of songs that already played: " + Compat.join(" | ", sameSong));
                 if (pick == null) throw new Exception("no related song left that wasn't played already");
                 pf.log("Autoplay chose from " + how + ": " + pick.title + " [artist: " + SongKey.artist(pick.title, pick.channel) + "]");
                 found = YouTube.resolve(pf, "https://www.youtube.com/watch?v=" + pick.id, true);
@@ -8513,7 +8517,7 @@ public class ParekoyBot implements Runnable, Player.Sink, Player.Listener {
                     List<String> names = new ArrayList<>();
                     for (String a : foundBy) if (!names.contains(a)) names.add(a);
                     String joined = names.size() == 1 ? names.get(0)
-                            : String.join(", ", names.subList(0, names.size() - 1)) + " and " + names.get(names.size() - 1);
+                            : Compat.join(", ", names.subList(0, names.size() - 1)) + " and " + names.get(names.size() - 1);
                     ann.append("Shared Playlist \u2014 here are the requests of ").append(joined).append(':');
                     for (int i = 0; i < found.size(); i++)
                         ann.append('\n').append(i + 1).append(". \"").append(found.get(i).title).append("\" (").append(foundBy.get(i)).append(')');

@@ -53,7 +53,7 @@ public final class Iptv {
             if (!m3u && !json) continue;
             if (!f.isFile()) continue;
             String text;
-            try { text = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8); }
+            try { text = new String(Compat.readAllBytes(f), java.nio.charset.StandardCharsets.UTF_8); }
             catch (Exception e) { continue; }
             List<Channel> ch = json ? parseJson(text) : parse(text);
             if (ch.isEmpty()) continue;

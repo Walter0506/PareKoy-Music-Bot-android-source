@@ -173,9 +173,9 @@ public final class SongKey {
                     if (!s.equals(s0)) artistSeen = true;
                 }
             }
-            String s2 = String.join(" ", NOISE.matcher(s).replaceAll(" ").trim().split("\\s+")).trim();
+            String s2 = Compat.join(" ", NOISE.matcher(s).replaceAll(" ").trim().split("\\s+")).trim();
             if (s2.isEmpty() || onlyVersionWords(s2)) continue;
-            String s3 = String.join(" ", YEAR.matcher(s2).replaceAll(" ").trim().split("\\s+")).trim();
+            String s3 = Compat.join(" ", YEAR.matcher(s2).replaceAll(" ").trim().split("\\s+")).trim();
             s = !s3.isEmpty() && !onlyVersionWords(s3) ? s3 : s2;
             if (!s.isEmpty() && !CONNECTORS.contains(s)) parts.add(s);
         }
@@ -190,7 +190,7 @@ public final class SongKey {
         for (String p : parts) for (String w : p.split(" ")) if (!w.isEmpty() && !CONNECTORS.contains(w)) words.add(w);
         if (!artist.isEmpty() && (artistSeen || parts.size() == 1))
             for (String w : artistWords.split(" ")) if (!w.isEmpty() && !CONNECTORS.contains(w)) words.add(w);
-        if (words.size() >= 2) out.add("w:" + String.join(" ", words));
+        if (words.size() >= 2) out.add("w:" + Compat.join(" ", words));
         return out;
     }
 

@@ -607,7 +607,7 @@ public final class Premium {
         parts.add(talking ? "\uD83D\uDDE3\uFE0F Talking" : "\uD83D\uDD08 Not speaking");
         if (muted) parts.add("\uD83D\uDD07 Muted");
         if (u.szStatusMsg != null && !u.szStatusMsg.isEmpty()) parts.add("MSG: " + u.szStatusMsg);
-        return name + "  [" + String.join(" | ", parts) + "]";
+        return name + "  [" + Compat.join(" | ", parts) + "]";
     }
 
     /** The channel tree, channels first then their users, in Python's order (by name). */

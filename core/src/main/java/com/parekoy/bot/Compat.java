@@ -30,4 +30,28 @@ final class Compat {
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
         }
     }
+
+    /** 2.20.21: String.join is Android 8 and up, so on Android 7 every call to it threw
+     *  NoSuchMethodError and closed the app. This is the same thing with plain java. */
+    static String join(String sep, Iterable<?> parts) {
+        StringBuilder b = new StringBuilder();
+        if (parts != null) {
+            for (Object o : parts) {
+                if (b.length() > 0) b.append(sep);
+                b.append(o);
+            }
+        }
+        return b.toString();
+    }
+
+    static String join(String sep, Object[] parts) {
+        StringBuilder b = new StringBuilder();
+        if (parts != null) {
+            for (int i = 0; i < parts.length; i++) {
+                if (i > 0) b.append(sep);
+                b.append(parts[i]);
+            }
+        }
+        return b.toString();
+    }
 }

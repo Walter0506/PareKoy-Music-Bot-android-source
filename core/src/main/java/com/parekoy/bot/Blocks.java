@@ -3,7 +3,6 @@ package com.parekoy.bot;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -87,11 +86,16 @@ public final class Blocks {
         synchronized (LOCK) { return loadUnlocked(f); }
     }
 
+    /** 2.20.21: a file we could not read must never be saved over with an empty list, which is
+     *  what used to happen when the read threw (on Android 7 the read itself threw, and every
+     *  block start then wrote the schedule away). */
+    private static final java.util.Set<String> UNREADABLE = new java.util.HashSet<>();
+
     private static List<Block> loadUnlocked(File f) {
         List<Block> out = new ArrayList<>();
         if (f == null || !f.isFile()) return out;
         try {
-            String text = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+            String text = new String(Compat.readAllBytes(f), StandardCharsets.UTF_8);
             Object o = Json.parse(text);
             if (!(o instanceof Map)) return out;
             Object list = ((Map<?, ?>) o).get("blocks");
@@ -116,7 +120,9 @@ public final class Blocks {
                 if (!validTime(b.startHour, b.startMinute) || !validTime(b.endHour, b.endMinute)) continue;
                 out.add(b);
             }
+            UNREADABLE.remove(f.getPath());
         } catch (Throwable ignored) {
+            UNREADABLE.add(f.getPath());
             return out;
         }
         out.sort((a, b) -> a.startMin() != b.startMin()
@@ -127,12 +133,14 @@ public final class Blocks {
 
     private static boolean validTime(int h, int m) { return h >= 0 && h <= 23 && m >= 0 && m <= 59; }
 
-    public static void save(File f, List<Block> blocks) {
-        synchronized (LOCK) { saveUnlocked(f, blocks); }
+    public static boolean save(File f, List<Block> blocks) {
+        synchronized (LOCK) { return saveUnlocked(f, blocks); }
     }
 
-    private static void saveUnlocked(File f, List<Block> blocks) {
-        if (f == null) return;
+    private static boolean saveUnlocked(File f, List<Block> blocks) {
+        if (f == null) return false;
+        // 2.20.21: never write an empty schedule over a file that could not be read.
+        if (blocks.isEmpty() && UNREADABLE.contains(f.getPath())) return false;
         try {
             File parent = f.getParentFile();
             if (parent != null && !parent.isDirectory()) parent.mkdirs();
@@ -140,8 +148,10 @@ public final class Blocks {
             try (FileOutputStream o = new FileOutputStream(tmp)) {
                 o.write(toJson(blocks).getBytes(StandardCharsets.UTF_8));
             }
-            if (!tmp.renameTo(f)) tmp.delete();
-        } catch (Throwable ignored) { }
+            if (!tmp.renameTo(f)) { tmp.delete(); return false; }
+            UNREADABLE.remove(f.getPath());
+            return true;
+        } catch (Throwable ignored) { return false; }
     }
 
     /**
