@@ -8,6 +8,8 @@ public class Track {
     public boolean keepTitle;
     public String id = "";
     public volatile double duration = 0;
+    /** 2.20.22: seconds of silence the file ends with, measured once (-1: not measured yet). */
+    public volatile double tailSeconds = -1;
     public String webpageUrl = "";
     public String uploader = "";
     public String userAgent = "";

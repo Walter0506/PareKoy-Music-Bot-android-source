@@ -109,6 +109,29 @@ public class Player {
     /** 2.20.19: how long the song going out takes to glide into the tempo of the next one. It ends
      *  where the mix starts, so the join is on a tempo both songs already share. */
     public static final double GLIDE_SEC = 10;
+
+    /** 2.20.22: how much of the end of a song is decoded to find where its audio really ends. */
+    static final double TAIL_WINDOW_SEC = 30;
+
+    /** 2.20.22: how long the song coming in takes to reach full level, in the fade shape below. */
+    static final double RAMP_IN_SEC = 0.030;
+
+    /**
+     * 2.20.22: the fade shape, from TG Drop Deck. The song coming in is at full level after 30 ms and
+     * the one going out rides down across the whole overlap. Deliberately not equal-power: with an
+     * equal-power curve the old song sounds like it is playing out while the new one fades in, which
+     * is what their users complained about.
+     */
+    static double fadeInGain(double pos, double len) {
+        double ramp = Math.min(len, Math.max(1, RAMP_IN_SEC * SAMPLE_RATE));
+        if (pos >= ramp) return 1;
+        return Math.max(0, pos / ramp);
+    }
+
+    static double fadeOutGain(double pos, double len) {
+        if (len <= 0) return 0;
+        return Math.max(0, 1 - pos / len);
+    }
     /** Python CROSSFADE_MAX_FADE_IN: the next song's fade-in never takes longer than this. */
     public static final double MAX_FADE_IN = 10;
     /** Blocks the next song may decode ahead while it waits for its turn (64 x 40 ms = 2.56 s). */
@@ -921,6 +944,57 @@ public class Player {
         return b.toString();
     }
 
+    /**
+     * 2.20.22: measures the silence a song ends with, once per track, in the background. The crossfade
+     * cue uses it so a fade is not spent inside encoder padding. Anything that goes wrong leaves the
+     * track at 0, which is the old behaviour (the declared length).
+     */
+    private void measureTail(final Track t) {
+        if (t == null || t.tailSeconds >= 0 || t.live || t.radio || t.duration <= 0) return;
+        t.tailSeconds = 0;                       // claim it, so two sessions do not both measure
+        Thread th = new Thread(() -> {
+            double tail = 0;
+            Process p = null;
+            try {
+                java.util.List<String> a = new java.util.ArrayList<>();
+                a.add("-hide_banner"); a.add("-nostdin"); a.add("-loglevel"); a.add("error");
+                boolean http = t.streamUrl.startsWith("http");
+                if (http) {
+                    a.add("-user_agent"); a.add(t.userAgent.isEmpty() ? BROWSER_UA : t.userAgent);
+                    if (!t.headers.isEmpty()) { a.add("-headers"); a.add(t.headers); }
+                    if (!t.cookies.isEmpty()) { a.add("-cookies"); a.add(t.cookies); }
+                }
+                a.add("-ss"); a.add(String.format(java.util.Locale.ROOT, "%.3f",
+                        Math.max(0, t.duration - TAIL_WINDOW_SEC)));
+                a.add("-i"); a.add(t.streamUrl);
+                a.add("-vn"); a.add("-ac"); a.add("1"); a.add("-ar"); a.add("8000");
+                a.add("-t"); a.add(String.valueOf((int) TAIL_WINDOW_SEC + 5));
+                a.add("-f"); a.add("s16le"); a.add("-");
+                p = pf.startFfmpeg(a);
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(1 << 20);
+                byte[] buf = new byte[16384];
+                int n;
+                java.io.InputStream in = p.getInputStream();
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                    if (out.size() > (8 << 20)) break;   // never let a bad file fill the memory
+                }
+                byte[] raw = out.toByteArray();
+                short[] pcm = new short[raw.length / 2];
+                for (int i = 0; i < pcm.length; i++) pcm[i] = (short) (((raw[2 * i + 1] & 0xff) << 8) | (raw[2 * i] & 0xff));
+                tail = Silence.tailSeconds(pcm, 8000);
+                if (tail > 0) dbg("tail " + t.title + ": " + String.format(java.util.Locale.ROOT, "%.2f", tail) + " s of silence at the end");
+            } catch (Throwable ignored) {
+                tail = 0;
+            } finally {
+                if (p != null) killHard(p);
+                t.tailSeconds = tail;
+            }
+        }, "parekoy-tail");
+        th.setDaemon(true);
+        th.start();
+    }
+
     static boolean crashExit(int code) {
         return (code > 128 && code < 128 + 32 && code != 128 + 9 && code != 128 + 15)
                 || code == 4 || code == 6 || code == 7 || code == 8 || code == 11;
@@ -1193,6 +1267,7 @@ public class Player {
         @Override public void run() {
             String error = null;
             boolean level = leveling;
+            measureTail(track);   // 2.20.22: find where this song's audio really ends, in the background
             decodedFrames = (long) (Math.max(0, track.startAt) * SAMPLE_RATE);
             try {
                 int tries = 0;
@@ -1682,7 +1757,10 @@ public class Player {
                 }
                 return;
             }
-            double rem = track.duration - decodedSeconds();
+            // 2.20.22: cue from where the audio really ends, not from the declared length, which
+            // counts the padding and silence a downloaded file carries at its end.
+            double tail = track.tailSeconds > 0 ? Math.min(track.tailSeconds, Math.max(0, track.duration - 5)) : 0;
+            double rem = track.duration - tail - decodedSeconds();
             Session in = incoming;
             // 2.20.18: with beat matching on the next song is opened well ahead, so it is downloaded
             // and decoded and its tempo is read long before the join, not seconds before it.
@@ -1800,7 +1878,7 @@ public class Player {
         private void rampIn(byte[] b, int frames) {
             long pos = fadeInPos, len = fadeInLen;
             for (int f = 0; f < frames; f++) {
-                double g = Math.sin(Math.PI / 2 * Math.min(1.0, (pos + f) / (double) len));
+                double g = fadeInGain(pos + f, len);
                 int i = f * FRAME_BYTES;
                 Dsp.putF(b, i, (float) (Dsp.getF(b, i) * g));
                 Dsp.putF(b, i + 4, (float) (Dsp.getF(b, i + 4) * g));
@@ -1817,12 +1895,12 @@ public class Player {
             // yet (a slow stream, or the burst sent again outrunning ffmpeg), the old song goes on at
             // the volume it's at, so the blend never fades into silence and keeps its full length.
             for (int f = 0; f < frames; f++) {
-                float go = (float) Math.cos(Math.PI / 2 * Math.min(1.0, (mixPos + Math.min(f, inFrames)) / (double) mixLen));
+                float go = (float) fadeOutGain(mixPos + Math.min(f, inFrames), mixLen);
                 int i = f * FRAME_BYTES;
                 float l = Dsp.getF(b, i) * go;
                 float r = Dsp.getF(b, i + 4) * go;
                 if (f < inFrames) {
-                    float gi = (float) Math.sin(Math.PI / 2 * Math.min(1.0, (ip + f) / (double) il));
+                    float gi = (float) fadeInGain(ip + f, il);
                     l += Dsp.getF(ib, i) * gi;
                     r += Dsp.getF(ib, i + 4) * gi;
                 }
@@ -1936,7 +2014,7 @@ public class Player {
         /** Mixing, but the next song was dropped: just finish fading this one out. */
         private void fadeOutOnly(byte[] b, int frames) {
             for (int f = 0; f < frames; f++) {
-                double go = Math.cos(Math.PI / 2 * Math.min(1.0, (mixPos + f) / (double) Math.max(1, mixLen)));
+                double go = fadeOutGain(mixPos + f, Math.max(1, mixLen));
                 int i = f * FRAME_BYTES;
                 Dsp.putF(b, i, (float) (Dsp.getF(b, i) * go));
                 Dsp.putF(b, i + 4, (float) (Dsp.getF(b, i + 4) * go));
